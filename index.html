@@ -135,6 +135,41 @@
     }
 
   </style>
+
+
+<style id="aomsamut-mobile-toolbar-v2">
+.studio-preview-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;margin:10px 0 14px;padding:12px;border:1px solid var(--lab-line,#303036);border-radius:16px;background:var(--lab-panel,#17171b)}
+.studio-control-group{display:flex;align-items:center;gap:10px;min-width:0}
+.studio-control-label{flex:0 0 auto;color:var(--lab-muted,#96969f);font:600 10px/1.2 ui-monospace,monospace;letter-spacing:.14em}
+.studio-view-options,.studio-scene-options{display:flex;align-items:center;gap:6px;min-width:0}
+.studio-preview-controls .view-mode-btn,.studio-preview-controls .scene-btn{min-height:38px;padding:8px 13px;border:1px solid var(--lab-line,#303036);border-radius:10px;background:var(--lab-bg,#101014);color:var(--lab-muted,#a0a0a8);font-size:12px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.studio-preview-controls .view-mode-btn.is-selected,.studio-preview-controls .scene-btn.is-selected{background:var(--lab-accent,#f04b32);border-color:var(--lab-accent,#f04b32);color:#fff}
+.studio-action-row{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.studio-quality-btn,.studio-upload-btn{min-height:38px;padding:8px 12px;border:1px solid var(--lab-line,#303036);border-radius:10px;background:var(--lab-bg,#101014);font-size:11px;font-weight:600;white-space:nowrap}
+.studio-quality-btn{color:var(--lab-accent,#f04b32);font-family:ui-monospace,monospace;text-transform:uppercase}
+.studio-upload-btn{background:var(--lab-card,#202026);color:var(--lab-ink,#eee)}
+.studio-scene-group{grid-column:1/-1;align-items:flex-start}
+.studio-scene-options{flex-wrap:wrap}
+.studio-key-hint{grid-column:1/-1;color:var(--lab-muted,#96969f);font:10px ui-monospace,monospace}
+@media(max-width:700px){
+ .studio-preview-controls{grid-template-columns:minmax(0,1fr);gap:10px;padding:10px;margin:8px 0 12px}
+ .studio-control-group{display:block}
+ .studio-control-label{display:block;margin:0 0 7px 2px}
+ .studio-view-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .studio-preview-controls .view-mode-btn{width:100%;min-width:0;min-height:42px;padding:8px 4px;font-size:12px}
+ .studio-action-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:7px}
+ .studio-quality-btn,.studio-upload-btn{width:100%;min-width:0;min-height:42px;padding:8px 6px;font-size:11px}
+ .studio-scene-group{grid-column:auto}
+ .studio-scene-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .studio-preview-controls .scene-btn{width:100%;min-width:0;min-height:42px;padding:8px 5px;font-size:12px;white-space:normal;line-height:1.2}
+ .studio-key-hint{display:none}
+}
+@media(max-width:360px){
+ .studio-preview-controls .view-mode-btn{font-size:11px}
+ .studio-quality-btn,.studio-upload-btn{font-size:10px}
+ .studio-preview-controls .scene-btn{font-size:11px}
+}
+</style>
 </head>
 <body class="bg-lab-bg text-lab-ink font-sans antialiased selection:bg-lab-accent selection:text-white min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
   <!-- Top Darkroom Header -->
@@ -267,37 +302,34 @@
     <!-- CENTER COLUMN: Live Photo Preview Stage + Split Slider + XMP Inspector -->
     <section class="lg:col-span-5 min-h-0 lg:h-full flex flex-col gap-4 lg:overflow-y-auto overscroll-contain pr-0.5">
       <div class="rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-3">
-        <!-- View Mode, Render Quality & Upload Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center flex-wrap gap-1">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-lab-muted mr-0.5">View:</span>
-            <button type="button" data-view-mode="split" class="view-mode-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-accent text-white transition whitespace-nowrap">Split</button>
-            <button type="button" data-view-mode="full" class="view-mode-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">Full Film</button>
-            <button type="button" data-view-mode="grid4" class="view-mode-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">4-Up Grid</button>
+        <!-- Compact Preview Controls: responsive desktop and phone layout -->
+        <section class="studio-preview-controls" aria-label="Preview controls">
+          <div class="studio-control-group">
+            <div class="studio-control-label">VIEW</div>
+            <div class="studio-view-options">
+              <button type="button" data-view-mode="split" class="view-mode-btn is-selected">Split</button>
+              <button type="button" data-view-mode="full" class="view-mode-btn">Full Film</button>
+              <button type="button" data-view-mode="grid4" class="view-mode-btn">4-Up Grid</button>
+            </div>
           </div>
 
-          <div class="flex items-center gap-1.5">
-            <button id="renderQualityBtn" type="button" title="Toggle Fast Preview vs High-Quality Render" class="px-2 py-1 rounded-lg text-[10px] font-mono uppercase bg-lab-panel hover:bg-lab-card text-lab-accent border border-lab-line transition whitespace-nowrap">
-              Mode: High-Q
-            </button>
-            <button id="uploadPhotoTriggerBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line cursor-pointer transition whitespace-nowrap">
-              Upload Photo(s)
-            </button>
+          <div class="studio-action-row">
+            <button id="renderQualityBtn" type="button" title="Toggle Fast Preview vs High-Quality Render" class="studio-quality-btn">Mode: High-Q</button>
+            <button id="uploadPhotoTriggerBtn" type="button" class="studio-upload-btn">Upload Photo(s)</button>
             <input id="customPhotoInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif" multiple class="hidden" />
           </div>
-        </div>
 
-        <!-- Scene Switcher -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center flex-wrap gap-1">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-lab-muted mr-0.5">Scene:</span>
-            <button type="button" data-scene="coastal" class="scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-accent text-white transition whitespace-nowrap">Coastal Street</button>
-            <button type="button" data-scene="sunset" class="scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">Golden Sunset</button>
-            <button type="button" data-scene="portrait" class="scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">Warm Portrait</button>
-            <button type="button" data-scene="mono" class="scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">Mono Study</button>
+          <div class="studio-control-group studio-scene-group">
+            <div class="studio-control-label">SCENE</div>
+            <div class="studio-scene-options">
+              <button type="button" data-scene="coastal" class="scene-btn is-selected">Coastal Street</button>
+              <button type="button" data-scene="sunset" class="scene-btn">Golden Sunset</button>
+              <button type="button" data-scene="portrait" class="scene-btn">Warm Portrait</button>
+              <button type="button" data-scene="mono" class="scene-btn">Mono Study</button>
+            </div>
           </div>
-          <span class="text-[10px] font-mono text-lab-muted hidden xl:inline whitespace-nowrap">Space: Before/After · R: Reset</span>
-        </div>
+          <span class="studio-key-hint">Space: Before/After · R: Reset</span>
+        </section>
 
         <!-- Interactive Split-Comparison Preview Stage -->
         <div id="dropStage" class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-lab-bg border border-lab-line select-none group">
@@ -2711,9 +2743,7 @@ ${curveNodes}
         state.viewMode = mode;
         document.querySelectorAll('.view-mode-btn').forEach((btn) => {
           const active = btn.dataset.viewMode === mode;
-          btn.className = active
-            ? 'view-mode-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-accent text-white transition whitespace-nowrap'
-            : 'view-mode-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap';
+          btn.className = active ? 'view-mode-btn is-selected' : 'view-mode-btn';
         });
 
         const handle = document.getElementById('splitHandle');
@@ -2779,9 +2809,7 @@ ${curveNodes}
                 state.scene = sc.id;
                 document.querySelectorAll('.scene-btn').forEach((btn) => {
                   const active = btn.dataset.scene === sc.id;
-                  btn.className = active
-                    ? 'scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-accent text-white transition whitespace-nowrap'
-                    : 'scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap';
+                  btn.className = active ? 'scene-btn is-selected' : 'scene-btn';
                 });
                 const metaEl = document.getElementById('sceneMetaLabel');
                 if (metaEl) metaEl.textContent = SCENE_META[sc.id] || SCENE_META.coastal;
