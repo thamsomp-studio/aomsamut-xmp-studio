@@ -92,6 +92,12 @@
     #toneCurveCanvas, #splitHandle { touch-action: none; }
     #dropStage, #headerActions { min-width: 0; }
 
+    /* Film library can collapse to keep the mobile editing workspace compact. */
+    #filmStockLibrary.is-collapsed > :not(:first-child) { display:none !important; }
+    #toggleFilmLibraryBtn { min-height:36px; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+    #filmLibraryChevron { transition:transform .18s ease; }
+    #filmStockLibrary:not(.is-collapsed) #filmLibraryChevron { transform:rotate(180deg); }
+
     @media (max-width: 767px) {
       html, body { width: 100%; min-width: 320px; overflow-x: hidden; }
       body { display:flex !important; flex-direction:column !important; min-height:100vh; min-height:100dvh; height:auto !important; overflow:visible !important; }
@@ -197,15 +203,18 @@
   <main class="flex-1 min-h-0 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:overflow-hidden">
 
     <!-- LEFT COLUMN: Preset Library (Starters + 35mm Film Stocks + Saved Custom) -->
-    <aside class="lg:col-span-3 min-h-0 lg:h-full rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-3.5 lg:overflow-y-auto overscroll-contain">
-      <div class="flex items-center justify-between">
-        <div>
+    <aside id="filmStockLibrary" class="lg:col-span-3 min-h-0 lg:h-full rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-3.5 lg:overflow-y-auto overscroll-contain">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
           <h2 class="text-xs font-bold uppercase tracking-widest text-lab-ink">Film Stock Library</h2>
           <p id="libraryCountLabel" class="text-[11px] text-lab-muted mt-0.5">25 Built-in 35mm Presets</p>
         </div>
-        <button id="resetToBaseBtn" type="button" class="text-[11px] font-medium text-lab-accent hover:underline whitespace-nowrap">
-          Reset Stock
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="resetToBaseBtn" type="button" class="text-[11px] font-medium text-lab-accent hover:underline whitespace-nowrap">Reset Stock</button>
+          <button id="toggleFilmLibraryBtn" type="button" aria-expanded="true" class="rounded-lg px-3 py-2 text-[11px] font-semibold bg-lab-panel border border-lab-line text-lab-ink whitespace-nowrap">
+            <span id="filmLibraryToggleLabel">Hide</span><span id="filmLibraryChevron" aria-hidden="true"> ▾</span>
+          </button>
+        </div>
       </div>
 
       <!-- Category Filter Tabs -->
@@ -4323,7 +4332,35 @@ ${curveNodes}
         });
       }
 
+      function bindFilmLibraryCollapse() {
+        const library = document.getElementById('filmStockLibrary');
+        const toggle = document.getElementById('toggleFilmLibraryBtn');
+        const label = document.getElementById('filmLibraryToggleLabel');
+        if (!library || !toggle || !label) return;
+
+        const mobileQuery = window.matchMedia('(max-width: 767px)');
+        const setCollapsed = (collapsed) => {
+          library.classList.toggle('is-collapsed', collapsed);
+          toggle.setAttribute('aria-expanded', String(!collapsed));
+          label.textContent = collapsed ? 'Show presets' : 'Hide';
+        };
+
+        // On phones, start compact to keep the photo and editing controls easier to reach.
+        setCollapsed(mobileQuery.matches);
+        toggle.addEventListener('click', () => {
+          setCollapsed(!library.classList.contains('is-collapsed'));
+        });
+        const handleViewportChange = (event) => {
+          // Apply the compact default when switching into phone layout; preserve manual choice otherwise.
+          if (event.matches) setCollapsed(true);
+          else setCollapsed(false);
+        };
+        if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', handleViewportChange);
+        else if (mobileQuery.addListener) mobileQuery.addListener(handleViewportChange);
+      }
+
       function init() {
+        bindFilmLibraryCollapse();
         mountAllSliders();
         syncIdentityInputsFromState();
         renderPresetButtons();
