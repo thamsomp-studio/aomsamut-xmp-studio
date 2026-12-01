@@ -170,6 +170,33 @@
  .studio-preview-controls .scene-btn{font-size:11px}
 }
 </style>
+
+<style id="aomsamut-mobile-scene-hide-fullwidth-preview-v1">
+/* Mobile refinement: keep scene selection available on desktop, hide it on phones.
+   Let the preview use the full device width without nested card padding. */
+@media (max-width: 700px) {
+  .studio-scene-group { display: none !important; }
+  main { padding-left: 0 !important; padding-right: 0 !important; }
+  main > section:has(#dropStage) { padding-left: 0 !important; padding-right: 0 !important; }
+  main > section:has(#dropStage) > div:has(> #dropStage) {
+    width: 100% !important; max-width: 100% !important;
+    padding-left: 0 !important; padding-right: 0 !important;
+    border-left: 0 !important; border-right: 0 !important;
+    border-radius: 0 !important; background: transparent !important;
+    gap: 10px !important;
+  }
+  .studio-preview-controls {
+    margin: 8px 12px 10px !important;
+    border-radius: 14px !important;
+  }
+  #dropStage {
+    width: 100% !important; max-width: 100% !important;
+    max-height: none !important; aspect-ratio: 4 / 3 !important;
+    border-left: 0 !important; border-right: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+</style>
 </head>
 <body class="bg-lab-bg text-lab-ink font-sans antialiased selection:bg-lab-accent selection:text-white min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
   <!-- Top Darkroom Header -->
