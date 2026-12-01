@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- AOMSAMUT XMP STUDIO V3 · Reference Lab build -->
+<!-- AOMSAMUT XMP STUDIO V3 · Reference Match 2.0 build -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -196,7 +196,7 @@
               Lightroom / Camera Raw
             </span>
           </div>
-          <p class="text-[11px] text-lab-muted truncate">35mm Film Stock &amp; Darkroom Preset Designer · V3 Reference Lab · Film Image Engine · XMP Exporter</p>
+          <p class="text-[11px] text-lab-muted truncate">35mm Film Stock &amp; Darkroom Preset Designer · V3 Reference Match 2.0 · Film Image Engine · XMP Exporter</p>
         </div>
       </div>
 
@@ -499,12 +499,27 @@
             <span id="matchStrengthValue" class="font-mono text-lab-ink tabular-nums">100%</span>
           </div>
           <input id="matchStrengthSlider" type="range" min="0" max="100" step="1" value="100" class="lab-slider" />
+          <div class="space-y-1">
+            <label for="matchRecipeSelect" class="block text-[10px] font-mono uppercase tracking-widest text-lab-muted">Match Recipe</label>
+            <select id="matchRecipeSelect" class="w-full rounded-lg bg-lab-bg border border-lab-line px-2.5 py-2 text-xs text-lab-ink">
+              <option value="complete">Complete Look · colour, tone &amp; film character</option>
+              <option value="film">Film Character · grain, halation, curves &amp; texture</option>
+              <option value="colour">Colour &amp; Tone · exposure, HSL &amp; colour response</option>
+            </select>
+          </div>
           <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
             <span class="text-lab-muted uppercase">Transfer Mode:</span>
             <div class="inline-flex rounded-lg bg-lab-bg border border-lab-line p-0.5">
-              <button type="button" data-match-mode="relative" class="match-mode-btn px-2 py-0.5 rounded bg-lab-accent text-white transition">Relative Mood</button>
-              <button type="button" data-match-mode="absolute" class="match-mode-btn px-2 py-0.5 rounded text-lab-muted hover:text-lab-ink transition">Absolute</button>
+              <button type="button" data-match-mode="relative" class="match-mode-btn px-2 py-0.5 rounded bg-lab-accent text-white transition">Scene Adaptive</button>
+              <button type="button" data-match-mode="absolute" class="match-mode-btn px-2 py-0.5 rounded text-lab-muted hover:text-lab-ink transition">Reference Fidelity</button>
             </div>
+          </div>
+          <div class="rounded-lg border border-lab-line bg-lab-bg/70 px-2.5 py-2 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Target-aware matching</span>
+              <span id="matchTargetFit" class="text-[10px] font-mono text-lab-muted">Waiting for target photo</span>
+            </div>
+            <p id="matchTargetNote" class="text-[10px] leading-relaxed text-lab-muted">Upload a target photo and a reference. The studio will compare their tonal and colour distributions before applying the look.</p>
           </div>
           <div class="flex items-center justify-between gap-2 pt-0.5">
             <span id="matchLookStatusLabel" class="text-[10px] font-mono text-lab-muted truncate">Ready · Pick 1+ reference photos</span>
@@ -517,6 +532,11 @@
               <div><div class="text-[9px] text-lab-muted uppercase">Contrast</div><div id="refMetricContrast" class="text-xs font-mono text-lab-ink">—</div></div>
               <div><div class="text-[9px] text-lab-muted uppercase">Colour</div><div id="refMetricColour" class="text-xs font-mono text-lab-ink">—</div></div>
               <div><div class="text-[9px] text-lab-muted uppercase">Highlight</div><div id="refMetricHighlight" class="text-xs font-mono text-lab-ink">—</div></div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 border-t border-lab-line/60">
+              <div><div class="text-[9px] text-lab-muted uppercase">White balance</div><div id="refMetricWB" class="text-xs font-mono text-lab-ink">—</div></div>
+              <div><div class="text-[9px] text-lab-muted uppercase">Skin-tone pixels*</div><div id="refMetricSkin" class="text-xs font-mono text-lab-ink">—</div></div>
+              <div><div class="text-[9px] text-lab-muted uppercase">Edge detail</div><div id="refMetricDetail" class="text-xs font-mono text-lab-ink">—</div></div>
             </div>
             <div class="space-y-1">
               <div class="flex justify-between text-[9px] text-lab-muted"><span>Tonal range</span><span id="refMetricRange">—</span></div><div class="h-1.5 rounded-full bg-lab-panel overflow-hidden"><div id="refMetricRangeBar" class="h-full rounded-full bg-lab-accent" style="width:0%"></div></div>
@@ -1320,6 +1340,7 @@
         redoStack: [],
         matchStrength: 100,
         matchMode: 'relative',
+        matchRecipe: 'complete',
         lastMatchedFull: null
       };
 
@@ -3497,6 +3518,7 @@ ${curveNodes}
         let shL = 0, shCount = 0, hiL = 0, hiCount = 0;
         let shR = 0, shG = 0, shB = 0, shColorCount = 0;
         let hiR = 0, hiG = 0, hiB = 0, hiColorCount = 0;
+        let sumR = 0, sumG = 0, sumB = 0, skinLikeCount = 0;
 
         const hslAcc = {};
         const hslCenters = { red: 0, orange: 32, yellow: 60, green: 125, aqua: 180, blue: 230 };
@@ -3538,6 +3560,7 @@ ${curveNodes}
             sumL += l01;
             sumL2 += l01 * l01;
             sumSat += sat;
+            sumR += r; sumG += g; sumB += b;
 
             if (l01 < 0.32) {
               shL += l01; shCount++;
@@ -3568,6 +3591,8 @@ ${curveNodes}
               else if (maxC === g) hueDeg = ((b - r) / d + 2) * 60;
               else hueDeg = ((r - g) / d + 4) * 60;
               hueDeg = (((hueDeg % 360) + 360) % 360);
+              // Broad skin-colour proxy for diagnostics only; this is not face detection.
+              if (hueDeg <= 50 && sat >= 0.12 && sat <= 0.68 && l01 >= 0.18 && l01 <= 0.92) skinLikeCount++;
 
               HSL_CHANNELS.forEach((ch) => {
                 const wt = hueWeight(hueDeg - hslCenters[ch], 42);
@@ -3584,6 +3609,10 @@ ${curveNodes}
         const meanL = sumL / pixelCount;
         const stdL = Math.sqrt(Math.max(0, sumL2 / pixelCount - meanL * meanL));
         const meanSat = sumSat / pixelCount;
+        const meanR = sumR / pixelCount, meanG = sumG / pixelCount, meanB = sumB / pixelCount;
+        const wbWarmth = (meanR - meanB) / 255;
+        const wbTint = (meanG - (meanR + meanB) * 0.5) / 255;
+        const skinLikeRatio = skinLikeCount / pixelCount;
         const avgShadowL = shCount > 0 ? shL / shCount : 0.16;
         const avgHighlightL = hiCount > 0 ? hiL / hiCount : 0.82;
 
@@ -3647,6 +3676,13 @@ ${curveNodes}
             hsl[ch].hue = Math.round(Math.min(25, Math.max(-25, (chSat - 0.35) * 35 * skinGuard)));
           }
         });
+        // Preserve natural warm skin-like colours by moderating red/orange shifts when present.
+        if (skinLikeRatio > 0.035) {
+          ['red','orange'].forEach((ch) => {
+            hsl[ch].hue = Math.round(hsl[ch].hue * 0.72);
+            hsl[ch].sat = Math.round(hsl[ch].sat * 0.78);
+          });
+        }
 
         // 256-bin quantiles avoid repeatedly sorting thousands of samples.
         const percentile = (arr, q) => {
@@ -3703,7 +3739,13 @@ ${curveNodes}
           highlight: Math.round(highlightEnergy), tonalRange: Math.round(tonalRange),
           texture: Math.round(textureScore), halation: Math.round(highlightEnergy),
           p05: Number(p05.toFixed(3)), p50: Number(p50.toFixed(3)), p95: Number(p95.toFixed(3)),
-          clippedHighlights: Number((highlightClipRatio * 100).toFixed(2)), suggestedV3
+          clippedHighlights: Number((highlightClipRatio * 100).toFixed(2)),
+          whiteBalance: wbWarmth, tint: wbTint,
+          skinLike: Number((skinLikeRatio * 100).toFixed(1)),
+          edgeDetail: Number(Math.min(100, Math.max(0, avgDiff * 1100)).toFixed(1)),
+          meanRGB: { r: Number(meanR.toFixed(1)), g: Number(meanG.toFixed(1)), b: Number(meanB.toFixed(1)) },
+          shadowDepth: Number(Math.max(0, Math.min(100, (1 - avgShadowL) * 100)).toFixed(1)),
+          suggestedV3
         };
 
         const params = normalizeParams({
@@ -3785,7 +3827,7 @@ ${curveNodes}
           ? analyses[0].label
           : `${count}-Photo Mood (${analyses[0].label})`;
 
-        const metricKeys = ['exposure','contrast','colour','highlight','tonalRange','texture','halation','clippedHighlights','p05','p50','p95'];
+        const metricKeys = ['exposure','contrast','colour','highlight','tonalRange','texture','halation','clippedHighlights','p05','p50','p95','whiteBalance','tint','skinLike','edgeDetail','shadowDepth'];
         const referenceMetrics = {};
         metricKeys.forEach((key) => {
           const values = analyses.map((a) => Number(a.referenceMetrics?.[key])).filter(Number.isFinite);
@@ -3814,10 +3856,15 @@ ${curveNodes}
         const exposureScale = isRelative ? 0.35 : 1.0;
         const extremeScale = isRelative ? 0.6 : 1.0;
         const scaledParams = {};
+        const recipe = state.matchRecipe || 'complete';
+        const isFilmKey = (k) => k.startsWith('V3') || /^Grain/.test(k) || /^Vignette/.test(k) || k.startsWith('SplitToning') || k.startsWith('Parametric');
+        const isColourKey = (k) => !k.startsWith('V3Grain') && !k.startsWith('V3Halation') && !/^Grain/.test(k) && !/^Vignette/.test(k);
         ALL_SLIDERS.forEach((s) => {
           const k = s.key;
           const baseV = Number(DEFAULT_PARAMS[k] ?? 0);
           let targetV = Number(fullLook.params[k] ?? baseV);
+          if (recipe === 'film' && !isFilmKey(k)) targetV = baseV;
+          if (recipe === 'colour' && !isColourKey(k)) targetV = baseV;
           if (k === 'Exposure2012') targetV *= exposureScale;
           if (k === 'Whites2012' || k === 'Blacks2012') targetV *= extremeScale;
           if (isRelative && k.startsWith('V3')) targetV = baseV + (targetV - baseV) * 0.72;
@@ -3827,10 +3874,11 @@ ${curveNodes}
 
         const scaledHsl = createDefaultHsl();
         HSL_CHANNELS.forEach((ch) => {
+          const useHsl = recipe !== 'film';
           scaledHsl[ch] = {
-            hue: Math.round((fullLook.hsl[ch]?.hue || 0) * t),
-            sat: Math.round((fullLook.hsl[ch]?.sat || 0) * t),
-            lum: Math.round((fullLook.hsl[ch]?.lum || 0) * t)
+            hue: useHsl ? Math.round((fullLook.hsl[ch]?.hue || 0) * t) : 0,
+            sat: useHsl ? Math.round((fullLook.hsl[ch]?.sat || 0) * t) : 0,
+            lum: useHsl ? Math.round((fullLook.hsl[ch]?.lum || 0) * t) : 0
           };
         });
 
@@ -3874,7 +3922,7 @@ ${curveNodes}
         const setBar = (id, value) => { const el = document.getElementById(id); if (el) el.style.width = `${Math.max(0, Math.min(100, Number(value) || 0))}%`; };
         if (!metrics) {
           setText('referenceAnalysisCount', 'No reference loaded');
-          ['refMetricExposure','refMetricContrast','refMetricColour','refMetricHighlight','refMetricRange','refMetricTexture','refMetricHalation'].forEach((id) => setText(id, '—'));
+          ['refMetricExposure','refMetricContrast','refMetricColour','refMetricHighlight','refMetricRange','refMetricTexture','refMetricHalation','refMetricWB','refMetricSkin','refMetricDetail'].forEach((id) => setText(id, '—'));
           ['refMetricRangeBar','refMetricTextureBar','refMetricHalationBar'].forEach((id) => setBar(id, 0));
           return;
         }
@@ -3886,11 +3934,93 @@ ${curveNodes}
         setText('refMetricRange', `${Math.round(metrics.tonalRange || 0)} / 100`);
         setText('refMetricTexture', `${Math.round(metrics.texture || 0)} / 100`);
         setText('refMetricHalation', `${Math.round(metrics.halation || 0)} / 100`);
+        const wb = Number(metrics.whiteBalance || 0);
+        setText('refMetricWB', `${wb > 0.012 ? 'Warm' : wb < -0.012 ? 'Cool' : 'Neutral'} · ${Number(metrics.tint || 0) > 0.012 ? 'Green' : Number(metrics.tint || 0) < -0.012 ? 'Magenta' : 'Balanced'}`);
+        setText('refMetricSkin', `${Number(metrics.skinLike || 0).toFixed(1)}%*`);
+        setText('refMetricDetail', `${Number(metrics.edgeDetail || 0).toFixed(0)} / 100`);
         setBar('refMetricRangeBar', metrics.tonalRange);
         setBar('refMetricTextureBar', metrics.texture);
         setBar('refMetricHalationBar', metrics.halation);
         const note = document.getElementById('referenceAnalysisNote');
-        if (note) note.textContent = `Tonal percentiles P05 ${Number(metrics.p05 ?? 0).toFixed(2)} · P50 ${Number(metrics.p50 ?? 0).toFixed(2)} · P95 ${Number(metrics.p95 ?? 1).toFixed(2)} · clipped highlights ${Number(metrics.clippedHighlights || 0).toFixed(2)}%. Grain and halation are inferred suggestions, not recovered camera metadata.`;
+        if (note) note.textContent = `Tonal percentiles P05 ${Number(metrics.p05 ?? 0).toFixed(2)} · P50 ${Number(metrics.p50 ?? 0.5).toFixed(2)} · P95 ${Number(metrics.p95 ?? 1).toFixed(2)} · clipped highlights ${Number(metrics.clippedHighlights || 0).toFixed(2)}%. *Skin-tone pixels are a broad colour-range estimate, not face detection. White balance, detail, grain and halation are visual estimates, not recovered capture metadata.`;
+      }
+
+
+      // Reference Match 3.0: compensate for differences between the active target
+      // and the reference before applying the reference's visual style.
+      function buildTargetAwareReferenceLook(fullLook) {
+        const targetImg = getActiveSourceImage();
+        const noteEl = document.getElementById('matchTargetNote');
+        const fitEl = document.getElementById('matchTargetFit');
+        if (!targetImg || !fullLook || !fullLook.referenceMetrics) {
+          if (fitEl) fitEl.textContent = 'Reference only';
+          if (noteEl) noteEl.textContent = 'No target photo is loaded yet. The reference look will be applied as a general preset; upload a target photo for scene-aware compensation.';
+          return fullLook;
+        }
+
+        const targetAnalysis = analyzeSingleReferenceImage(targetImg, 'Active target');
+        if (!targetAnalysis) return fullLook;
+        const ref = fullLook.referenceMetrics || {};
+        const tgt = targetAnalysis.referenceMetrics || {};
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        const mix = state.matchMode === 'absolute' ? 1 : 0.52;
+        const out = {
+          ...fullLook,
+          params: { ...fullLook.params },
+          hsl: cloneData(fullLook.hsl),
+          curves: cloneData(fullLook.curves),
+          targetMetrics: tgt
+        };
+
+        // Match the target's tonal distribution toward the reference without
+        // blindly copying the reference's exposure onto a differently exposed scene.
+        const refMedian = Number(ref.p50 ?? 0.5);
+        const tgtMedian = Number(tgt.p50 ?? 0.5);
+        const medianEv = clamp(Math.log2((refMedian + 0.035) / (tgtMedian + 0.035)), -1.4, 1.4);
+        const rangeDelta = clamp((Number(ref.tonalRange ?? 50) - Number(tgt.tonalRange ?? 50)) * 0.42, -22, 22);
+        const refShadow = Number(ref.p05 ?? 0.05), tgtShadow = Number(tgt.p05 ?? 0.05);
+        const refHighlight = Number(ref.p95 ?? 0.95), tgtHighlight = Number(tgt.p95 ?? 0.95);
+        out.params.Exposure2012 = clamp(Number(out.params.Exposure2012 || 0) + medianEv * mix, -5, 5);
+        out.params.Contrast2012 = clamp(Number(out.params.Contrast2012 || 0) + rangeDelta * mix, -100, 100);
+        out.params.Shadows2012 = clamp(Number(out.params.Shadows2012 || 0) + clamp((refShadow - tgtShadow) * 95, -28, 28) * mix, -100, 100);
+        out.params.Highlights2012 = clamp(Number(out.params.Highlights2012 || 0) + clamp((tgtHighlight - refHighlight) * 90, -30, 30) * mix, -100, 100);
+        out.params.Saturation = clamp(Number(out.params.Saturation || 0) + clamp((Number(ref.colour || 0) - Number(tgt.colour || 0)) * 0.32, -18, 18) * mix, -100, 100);
+        out.params.Vibrance = clamp(Number(out.params.Vibrance || 0) + clamp((Number(ref.colour || 0) - Number(tgt.colour || 0)) * 0.2, -12, 12) * mix, -100, 100);
+
+        // Apply the reference's channel character as a differential, not an
+        // absolute replacement, to better preserve the target scene.
+        HSL_CHANNELS.forEach((ch) => {
+          ['hue','sat','lum'].forEach((axis) => {
+            const refValue = Number(fullLook.hsl?.[ch]?.[axis] || 0);
+            const targetValue = Number(targetAnalysis.hsl?.[ch]?.[axis] || 0);
+            const limit = axis === 'hue' ? 35 : 65;
+            out.hsl[ch][axis] = Math.round(clamp((refValue - targetValue) * mix, -limit, limit));
+          });
+        });
+
+        // Differential RGB curves: transfer only the curve character that differs
+        // between reference and target, avoiding a second full curve on top.
+        ['rgb','red','green','blue'].forEach((channel) => {
+          const refPts = fullLook.curves?.[channel] || [];
+          const tgtPts = targetAnalysis.curves?.[channel] || [];
+          const pts = out.curves?.[channel] || refPts;
+          out.curves[channel] = pts.map((pt, idx) => {
+            const rp = refPts[idx] || pt;
+            const tp = tgtPts[idx] || { x: pt.x, y: pt.x };
+            const differential = Number(rp.y) - Number(tp.y);
+            return { x: pt.x, y: Number(clamp(Number(pt.x) + differential * mix, 0, 1).toFixed(3)) };
+          });
+        });
+
+        const medianGap = Math.abs(refMedian - tgtMedian);
+        const rangeGap = Math.abs(Number(ref.tonalRange || 0) - Number(tgt.tonalRange || 0));
+        const colourGap = Math.abs(Number(ref.colour || 0) - Number(tgt.colour || 0));
+        const fit = Math.round(clamp(100 - (medianGap * 85 + rangeGap * 0.42 + colourGap * 0.32), 0, 100));
+        if (fitEl) fitEl.textContent = `${fit}% tonal/colour similarity`;
+        if (noteEl) noteEl.textContent = state.matchMode === 'absolute'
+          ? 'Reference Fidelity: stronger target-aware correction toward the reference tonal and colour distribution. This is an estimate, not a pixel-identical transfer.'
+          : 'Scene Adaptive: gentler correction that borrows the reference look while retaining more of the target photo’s original scene character.';
+        return out;
       }
 
       function applyReferenceLookFromFiles(files) {
@@ -3909,6 +4039,7 @@ ${curveNodes}
           const valid = analyses.filter(Boolean);
           if (!valid.length) return;
           const combined = combineReferenceLooks(valid);
+          const targetAware = buildTargetAwareReferenceLook(combined);
           renderReferenceAnalysis(combined.referenceMetrics, combined.referenceCount || valid.length);
           state.lastMatchedFull = combined;
           state.matchStrength = 100;
@@ -3925,7 +4056,7 @@ ${curveNodes}
           state.baseCurves = cloneData(combined.curves);
           state.baseMonochrome = combined.monochrome;
 
-          const scaled = scaleMatchedLookByStrength(combined, state.matchStrength, state.matchMode);
+          const scaled = scaleMatchedLookByStrength(targetAware, state.matchStrength, state.matchMode);
           applyScaledMatchedLookToState(scaled);
           showToast(
             valid.length === 1
@@ -4265,6 +4396,19 @@ ${curveNodes}
           if (files && files.length) applyReferenceLookFromFiles(files);
         });
 
+        const matchRecipeSelect = document.getElementById('matchRecipeSelect');
+        if (matchRecipeSelect) {
+          matchRecipeSelect.value = state.matchRecipe || 'complete';
+          matchRecipeSelect.addEventListener('change', () => {
+            state.matchRecipe = matchRecipeSelect.value;
+            if (state.lastMatchedFull) {
+              const scaled = scaleMatchedLookByStrength(buildTargetAwareReferenceLook(state.lastMatchedFull), state.matchStrength, state.matchMode);
+              applyScaledMatchedLookToState(scaled);
+              const status = document.getElementById('matchLookStatusLabel');
+              if (status) status.textContent = `${state.lastMatchedFull.name} · ${matchRecipeSelect.options[matchRecipeSelect.selectedIndex].text.split(' · ')[0]}`;
+            }
+          });
+        }
         const matchStrengthSlider = document.getElementById('matchStrengthSlider');
         const matchStrengthValue = document.getElementById('matchStrengthValue');
         if (matchStrengthSlider) {
@@ -4273,7 +4417,7 @@ ${curveNodes}
             state.matchStrength = Number(matchStrengthSlider.value);
             if (matchStrengthValue) matchStrengthValue.textContent = `${Math.round(state.matchStrength)}%`;
             if (state.lastMatchedFull) {
-              const scaled = scaleMatchedLookByStrength(state.lastMatchedFull, state.matchStrength, state.matchMode);
+              const scaled = scaleMatchedLookByStrength(buildTargetAwareReferenceLook(state.lastMatchedFull), state.matchStrength, state.matchMode);
               applyScaledMatchedLookToState(scaled);
             }
           });
@@ -4290,10 +4434,10 @@ ${curveNodes}
                 : 'match-mode-btn px-2 py-0.5 rounded text-lab-muted hover:text-lab-ink transition';
             });
             if (state.lastMatchedFull) {
-              const scaled = scaleMatchedLookByStrength(state.lastMatchedFull, state.matchStrength, state.matchMode);
+              const scaled = scaleMatchedLookByStrength(buildTargetAwareReferenceLook(state.lastMatchedFull), state.matchStrength, state.matchMode);
               applyScaledMatchedLookToState(scaled);
             }
-            showToast(`Match Mode: ${state.matchMode === 'relative' ? 'Relative Mood' : 'Absolute'}`);
+            showToast(`Match Mode: ${state.matchMode === 'relative' ? 'Scene Adaptive' : 'Reference Fidelity'}`);
           });
         });
 
