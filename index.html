@@ -83,45 +83,6 @@
       mix-blend-mode: overlay;
       transition: opacity 0.15s ease;
     }
-
-    /* AOMSAMUT Mobile Mode: touch-first controls and focused workspace panels */
-    .mobile-workspace-nav { display:none; }
-    .mobile-mode-toggle { display:none; }
-    @media (max-width: 767px) {
-      .mobile-mode-toggle { display:inline-flex; align-items:center; }
-      body { min-height:100dvh; overflow-x:hidden; }
-      body > header { position:sticky; top:0; }
-      body > header > div { padding-left:12px !important; padding-right:12px !important; }
-      body > header button { min-height:40px; }
-      main { padding:12px !important; gap:12px !important; }
-      main > aside, main > section { min-width:0; width:100%; }
-      main .rounded-2xl { border-radius:16px; }
-      main input:not([type=checkbox]):not([type=radio]):not([type=range]), main select, main textarea { min-height:44px; font-size:16px !important; max-width:100%; }
-      main input[type=range] { height:10px !important; touch-action:pan-y; }
-      main input[type=range]::-webkit-slider-thumb { width:24px !important; height:24px !important; }
-      main input[type=range]::-moz-range-thumb { width:24px !important; height:24px !important; }
-      main button { min-height:38px; }
-      #dropStage { aspect-ratio: 4 / 5 !important; max-height:68dvh; }
-      #previewCanvas, #originalCanvas { object-fit:contain !important; }
-      #statusToast { left:12px; right:12px; bottom:76px; max-width:none; }
-      .mobile-workspace-nav { display:flex; position:fixed; z-index:45; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); padding:6px; gap:6px; border:1px solid #35353d; border-radius:18px; background:rgba(20,20,23,.96); backdrop-filter:blur(16px); box-shadow:0 10px 35px rgba(0,0,0,.4); }
-      .mobile-workspace-nav button { flex:1; min-height:48px; border-radius:12px; color:#a4a4ad; font:600 11px Inter,system-ui,sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
-      .mobile-workspace-nav button span { font-size:17px; line-height:18px; }
-      .mobile-workspace-nav button[aria-selected="true"] { background:#e84b2e; color:white; }
-      body.mobile-mode { padding-bottom:78px; }
-      body.mobile-mode main { display:block !important; min-height:0; }
-      body.mobile-mode main > aside, body.mobile-mode main > section { display:none !important; }
-      body.mobile-mode main > #mobileLibraryPanel[data-mobile-active="true"],
-      body.mobile-mode main > #mobilePreviewPanel[data-mobile-active="true"],
-      body.mobile-mode main > #mobileAdjustPanel[data-mobile-active="true"] { display:flex !important; margin-bottom:12px; }
-      body.mobile-mode main > #mobilePreviewPanel[data-mobile-active="true"] { display:flex !important; }
-    }
-    @media (min-width: 768px) {
-      .mobile-workspace-nav { display:none !important; }
-      body.mobile-mode main { display:grid !important; }
-      body.mobile-mode main > aside, body.mobile-mode main > section { display:flex !important; }
-    }
-
   </style>
 </head>
 <body class="bg-lab-bg text-lab-ink font-sans antialiased selection:bg-lab-accent selection:text-white min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
@@ -146,7 +107,6 @@
       </div>
 
       <div class="flex items-center flex-wrap gap-1.5">
-        <button id="mobileModeToggle" type="button" aria-pressed="false" class="mobile-mode-toggle px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-lab-panel text-lab-accent border border-lab-accent/40 transition whitespace-nowrap">Mobile Mode: OFF</button>
         <button id="undoBtn" type="button" disabled title="Undo (Ctrl/Cmd+Z)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card disabled:opacity-40 disabled:pointer-events-none text-lab-ink border border-lab-line transition flex items-center gap-1 whitespace-nowrap">
           <span>Undo</span>
           <span id="undoCountBadge" class="font-mono text-[10px] text-lab-muted">0</span>
@@ -192,7 +152,7 @@
   <main class="flex-1 min-h-0 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:overflow-hidden">
 
     <!-- LEFT COLUMN: Preset Library (Starters + 35mm Film Stocks + Saved Custom) -->
-    <aside id="mobileLibraryPanel" class="lg:col-span-3 min-h-0 lg:h-full rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-3.5 lg:overflow-y-auto overscroll-contain">
+    <aside class="lg:col-span-3 min-h-0 lg:h-full rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-3.5 lg:overflow-y-auto overscroll-contain">
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-xs font-bold uppercase tracking-widest text-lab-ink">Film Stock Library</h2>
@@ -576,51 +536,9 @@
     </aside>
   </main>
 
-  <nav id="mobileWorkspaceNav" class="mobile-workspace-nav" aria-label="Mobile workspace">
-    <button type="button" data-mobile-panel="library" aria-selected="false"><span>▦</span>Presets</button>
-    <button type="button" data-mobile-panel="preview" aria-selected="true"><span>◫</span>Photo</button>
-    <button type="button" data-mobile-panel="adjust" aria-selected="false"><span>☷</span>Adjust</button>
-  </nav>
-
   <script>
     (function () {
       'use strict';
-
-      // Mobile workspace navigation: same editor and state, focused panels for small screens.
-      const mobilePanels = {
-        library: document.getElementById('mobileLibraryPanel'),
-        preview: document.getElementById('mobilePreviewPanel'),
-        adjust: document.getElementById('mobileAdjustPanel')
-      };
-      let mobilePanel = 'preview';
-      function setMobilePanel(name) {
-        if (!mobilePanels[name]) return;
-        mobilePanel = name;
-        Object.entries(mobilePanels).forEach(([key, el]) => {
-          if (el) el.dataset.mobileActive = key === name ? 'true' : 'false';
-        });
-        document.querySelectorAll('[data-mobile-panel]').forEach(btn => {
-          btn.setAttribute('aria-selected', btn.dataset.mobilePanel === name ? 'true' : 'false');
-        });
-        if (name === 'preview' && typeof renderPreviewStage === 'function') {
-          requestAnimationFrame(() => renderPreviewStage());
-        }
-      }
-      const mobileToggle = document.getElementById('mobileModeToggle');
-      const mobileNav = document.getElementById('mobileWorkspaceNav');
-      function setMobileMode(on) {
-        document.body.classList.toggle('mobile-mode', !!on);
-        if (mobileToggle) {
-          mobileToggle.textContent = `Mobile Mode: ${on ? 'ON' : 'OFF'}`;
-          mobileToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-        }
-        if (mobileNav) mobileNav.setAttribute('aria-hidden', on ? 'false' : 'true');
-        if (on) setMobilePanel(mobilePanel);
-      }
-      mobileToggle?.addEventListener('click', () => setMobileMode(!document.body.classList.contains('mobile-mode')));
-      document.querySelectorAll('[data-mobile-panel]').forEach(btn => btn.addEventListener('click', () => setMobilePanel(btn.dataset.mobilePanel)));
-      if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) setMobileMode(true);
-      else setMobileMode(false);
 
       const STORAGE_KEY = 'aomsamut_xmp_studio_custom_presets_v1';
       const AOMSAMUT_STUDIO_VERSION = '3.0.0';
