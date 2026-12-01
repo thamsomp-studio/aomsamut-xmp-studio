@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- AOMSAMUT XMP STUDIO V3 · Reference Lab · Mobile Optimized -->
+<!-- AOMSAMUT XMP STUDIO V3 · Reference Lab build -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOMSAMUT XMP STUDIO V3 · Mobile Optimized</title>
+  <title>AOMSAMUT XMP STUDIO V3 · Reference Lab</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -84,119 +84,100 @@
       transition: opacity 0.15s ease;
     }
 
-    /* AOMSAMUT V3 mobile layout and touch support */
-    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    button, input, select, textarea { font: inherit; }
-    button, [role="button"], input[type="checkbox"], input[type="range"], select { -webkit-tap-highlight-color: transparent; }
+    /* Mobile layout: preserve the approved desktop design and only widen the photo stage. */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    button, input, select { max-width: 100%; }
     canvas { max-width: 100%; }
-    #toneCurveCanvas, #splitHandle { touch-action: none; }
-    #dropStage, #headerActions { min-width: 0; }
-
-    /* Film library can collapse to keep the mobile editing workspace compact. */
-    #filmStockLibrary.is-collapsed > :not(:first-child) { display:none !important; }
-    #toggleFilmLibraryBtn { min-height:36px; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
-    #filmLibraryChevron { transition:transform .18s ease; }
-    #filmStockLibrary:not(.is-collapsed) #filmLibraryChevron { transform:rotate(180deg); }
 
     @media (max-width: 767px) {
-      html, body { width: 100%; min-width: 320px; overflow-x: hidden; }
-      body { display:flex !important; flex-direction:column !important; min-height:100vh; min-height:100dvh; height:auto !important; overflow:visible !important; }
-      header { position:relative; }
-      header > div { display:flex !important; flex-direction:column !important; align-items:stretch !important; padding:12px !important; gap:12px !important; }
-      header > div > div:first-child { width:100%; }
-      header > div > div:first-child p { white-space:normal; line-height:1.4; }
-      #headerActions { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:7px !important; }
-      #headerActions button { min-width:0; min-height:44px; padding:9px 7px !important; justify-content:center; white-space:normal !important; line-height:1.2; font-size:11px !important; }
-      #headerActions #exportXmpBtn, #headerActions #exportZipBtn { grid-column:span 2; }
-      main { display:flex !important; flex-direction:column !important; align-items:stretch !important; width:100% !important; max-width:100% !important; min-height:0 !important; padding:10px !important; gap:12px !important; overflow:visible !important; }
-      main > aside, main > section { display:flex; width:100% !important; max-width:100% !important; min-width:0 !important; height:auto !important; min-height:0 !important; overflow:visible !important; box-sizing:border-box; padding:12px !important; }
-      #dropStage { width:100%; max-height:58svh; aspect-ratio:4/3; touch-action:pan-y; }
-      #previewCanvas, #originalCanvas, #filmFrameOverlay { width:100%; height:100%; }
-      #splitHandle { width:26px !important; background:transparent !important; }
-      #splitHandle::before { content:""; position:absolute; left:12px; top:0; bottom:0; width:2px; background:rgba(242,242,240,.92); box-shadow:0 0 10px rgba(0,0,0,.8); }
-      #splitHandle > div { width:34px; height:34px; }
-      .view-mode-btn, .scene-btn, .lib-tab, .lib-tag-btn, .match-mode-btn, .curve-ch-btn, .curve-shape-btn { min-height:36px; }
-      input:not([type="range"]):not([type="checkbox"]):not([type="file"]), select, textarea { min-height:42px; font-size:16px !important; max-width:100%; }
-      input[type="range"].lab-slider { height:8px; padding:8px 0; touch-action:pan-y; }
-      input[type="range"].lab-slider::-webkit-slider-thumb { width:22px; height:22px; }
-      input[type="range"].lab-slider::-moz-range-thumb { width:22px; height:22px; }
-      #toneCurveCanvas { width:100%; height:190px; touch-action:none; }
-      #histogramCanvas { height:72px; }
-      #xmpCodeOutput { height:190px; max-width:100%; }
-      #batchStripContainer { max-width:100%; -webkit-overflow-scrolling:touch; }
-      #statusToast { left:12px !important; right:12px !important; bottom:calc(12px + env(safe-area-inset-bottom)) !important; max-width:none !important; }
-      #filmFrameLab label, .grid { min-width:0; }
-      img, canvas, pre { max-width:100%; }
-    }
-    @media (min-width:768px) and (max-width:1023px) {
-      main { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
-      main > aside:first-child { grid-column:1 / -1; }
-      main > section, main > aside:last-child { min-width:0; }
+      body { min-width: 0; width: 100%; }
+      header > div { align-items: flex-start; }
+      header > div > div:last-child {
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+      }
+      header > div > div:last-child > button { flex: 0 0 auto; }
+
+      main {
+        display: flex !important;
+        flex-direction: column;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        gap: 12px !important;
+        overflow-x: clip !important;
+      }
+      main > aside, main > section {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      /* Film library is compact by default; expand only when needed. */
+      #mobileLibraryToggle { display: inline-flex !important; align-items: center; justify-content: center; }
+      #presetSearchInput { min-width: 0; }
+      #presetTagFilterBar { overflow-x: auto; flex-wrap: nowrap !important; padding-bottom: 3px; }
+      #presetTagFilterBar button { flex: 0 0 auto; }
+      #startersSection, #stocksSection, #customPresetsSection,
+      #presetSearchInput, #presetTagFilterBar,
+      aside[aria-label="Film Stock Library"] > .grid {
+        transition: opacity .15s ease;
+      }
+      #filmLibrary.mobile-library-collapsed > :not(:first-child) { display: none !important; }
+      #filmLibrary.mobile-library-collapsed { padding-bottom: 12px; }
+
+      /* The scene selector is intentionally hidden on phones. */
+      #sceneSwitcher { display: none !important; }
+
+      /* Keep the controls in their panel. Only the preview itself bleeds to viewport edges. */
+      #dropStage {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        margin-left: calc(50% - 50vw) !important;
+        margin-right: calc(50% - 50vw) !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-radius: 0 !important;
+        aspect-ratio: 4 / 3;
+      }
+      #dropStage canvas { width: 100%; height: 100%; }
+      #dropStage #beforeClipLayer { width: 100%; }
+      #dropStage #sceneMetaLabel { max-width: 62%; }
+
+      /* Compact, aligned control rows; no element may force page-wide overflow. */
+      #dropStage ~ * { min-width: 0; }
+      #batchStripContainer {
+        max-width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      #batchStripContainer > * { flex: 0 0 auto; }
+      #grid4SlotSelects { max-width: 100%; }
+      #filmFrameLab, #filmFrameLab * { min-width: 0; }
+      #filmFrameLab .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      #activePresetFolderPill { white-space: normal; text-align: center; }
+      #xmpCodeOutput { max-width: 100%; }
+
+      /* Sliders and editor panels stay within the phone viewport. */
+      main > aside:last-child { overflow: visible; }
+      main > aside:last-child .grid { min-width: 0; }
+      #hslChannelTabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      #hslChannelTabs button { min-width: 0; padding-left: 2px; padding-right: 2px; }
+      #toneCurveCanvas, #histogramCanvas { max-width: 100%; }
     }
 
+    @media (min-width: 768px) {
+      #filmLibrary #mobileLibraryToggle { display: none !important; }
+    }
   </style>
-
-
-<style id="aomsamut-mobile-toolbar-v2">
-.studio-preview-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;margin:10px 0 14px;padding:12px;border:1px solid var(--lab-line,#303036);border-radius:16px;background:var(--lab-panel,#17171b)}
-.studio-control-group{display:flex;align-items:center;gap:10px;min-width:0}
-.studio-control-label{flex:0 0 auto;color:var(--lab-muted,#96969f);font:600 10px/1.2 ui-monospace,monospace;letter-spacing:.14em}
-.studio-view-options,.studio-scene-options{display:flex;align-items:center;gap:6px;min-width:0}
-.studio-preview-controls .view-mode-btn,.studio-preview-controls .scene-btn{min-height:38px;padding:8px 13px;border:1px solid var(--lab-line,#303036);border-radius:10px;background:var(--lab-bg,#101014);color:var(--lab-muted,#a0a0a8);font-size:12px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
-.studio-preview-controls .view-mode-btn.is-selected,.studio-preview-controls .scene-btn.is-selected{background:var(--lab-accent,#f04b32);border-color:var(--lab-accent,#f04b32);color:#fff}
-.studio-action-row{display:flex;justify-content:flex-end;align-items:center;gap:8px}
-.studio-quality-btn,.studio-upload-btn{min-height:38px;padding:8px 12px;border:1px solid var(--lab-line,#303036);border-radius:10px;background:var(--lab-bg,#101014);font-size:11px;font-weight:600;white-space:nowrap}
-.studio-quality-btn{color:var(--lab-accent,#f04b32);font-family:ui-monospace,monospace;text-transform:uppercase}
-.studio-upload-btn{background:var(--lab-card,#202026);color:var(--lab-ink,#eee)}
-.studio-scene-group{grid-column:1/-1;align-items:flex-start}
-.studio-scene-options{flex-wrap:wrap}
-.studio-key-hint{grid-column:1/-1;color:var(--lab-muted,#96969f);font:10px ui-monospace,monospace}
-@media(max-width:700px){
- .studio-preview-controls{grid-template-columns:minmax(0,1fr);gap:10px;padding:10px;margin:8px 0 12px}
- .studio-control-group{display:block}
- .studio-control-label{display:block;margin:0 0 7px 2px}
- .studio-view-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- .studio-preview-controls .view-mode-btn{width:100%;min-width:0;min-height:42px;padding:8px 4px;font-size:12px}
- .studio-action-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:7px}
- .studio-quality-btn,.studio-upload-btn{width:100%;min-width:0;min-height:42px;padding:8px 6px;font-size:11px}
- .studio-scene-group{grid-column:auto}
- .studio-scene-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- .studio-preview-controls .scene-btn{width:100%;min-width:0;min-height:42px;padding:8px 5px;font-size:12px;white-space:normal;line-height:1.2}
- .studio-key-hint{display:none}
-}
-@media(max-width:360px){
- .studio-preview-controls .view-mode-btn{font-size:11px}
- .studio-quality-btn,.studio-upload-btn{font-size:10px}
- .studio-preview-controls .scene-btn{font-size:11px}
-}
-</style>
-
-<style id="aomsamut-mobile-scene-hide-fullwidth-preview-v1">
-/* Mobile refinement: keep scene selection available on desktop, hide it on phones.
-   Let the preview use the full device width without nested card padding. */
-@media (max-width: 700px) {
-  .studio-scene-group { display: none !important; }
-  main { padding-left: 0 !important; padding-right: 0 !important; }
-  main > section:has(#dropStage) { padding-left: 0 !important; padding-right: 0 !important; }
-  main > section:has(#dropStage) > div:has(> #dropStage) {
-    width: 100% !important; max-width: 100% !important;
-    padding-left: 0 !important; padding-right: 0 !important;
-    border-left: 0 !important; border-right: 0 !important;
-    border-radius: 0 !important; background: transparent !important;
-    gap: 10px !important;
-  }
-  .studio-preview-controls {
-    margin: 8px 12px 10px !important;
-    border-radius: 14px !important;
-  }
-  #dropStage {
-    width: 100% !important; max-width: 100% !important;
-    max-height: none !important; aspect-ratio: 4 / 3 !important;
-    border-left: 0 !important; border-right: 0 !important;
-    border-radius: 0 !important;
-  }
-}
-</style>
 </head>
 <body class="bg-lab-bg text-lab-ink font-sans antialiased selection:bg-lab-accent selection:text-white min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
   <!-- Top Darkroom Header -->
@@ -219,7 +200,7 @@
         </div>
       </div>
 
-      <div id="headerActions" class="flex items-center flex-wrap gap-1.5">
+      <div class="flex items-center flex-wrap gap-1.5">
         <button id="undoBtn" type="button" disabled title="Undo (Ctrl/Cmd+Z)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card disabled:opacity-40 disabled:pointer-events-none text-lab-ink border border-lab-line transition flex items-center gap-1 whitespace-nowrap">
           <span>Undo</span>
           <span id="undoCountBadge" class="font-mono text-[10px] text-lab-muted">0</span>
@@ -265,16 +246,16 @@
   <main class="flex-1 min-h-0 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:overflow-hidden">
 
     <!-- LEFT COLUMN: Preset Library (Starters + 35mm Film Stocks + Saved Custom) -->
-    <aside id="filmStockLibrary" class="lg:col-span-3 min-h-0 lg:h-full rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-3.5 lg:overflow-y-auto overscroll-contain">
+    <aside id="filmLibrary" aria-label="Film Stock Library" class="lg:col-span-3 min-h-0 lg:h-full rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-3.5 lg:overflow-y-auto overscroll-contain">
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <h2 class="text-xs font-bold uppercase tracking-widest text-lab-ink">Film Stock Library</h2>
           <p id="libraryCountLabel" class="text-[11px] text-lab-muted mt-0.5">25 Built-in 35mm Presets</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="resetToBaseBtn" type="button" class="text-[11px] font-medium text-lab-accent hover:underline whitespace-nowrap">Reset Stock</button>
-          <button id="toggleFilmLibraryBtn" type="button" aria-expanded="true" class="rounded-lg px-3 py-2 text-[11px] font-semibold bg-lab-panel border border-lab-line text-lab-ink whitespace-nowrap">
-            <span id="filmLibraryToggleLabel">Hide</span><span id="filmLibraryChevron" aria-hidden="true"> ▾</span>
+          <button id="mobileLibraryToggle" type="button" aria-expanded="false" class="hidden text-[11px] font-semibold text-lab-accent border border-lab-accent/40 rounded-lg px-3 py-2">Show stocks</button>
+          <button id="resetToBaseBtn" type="button" class="text-[11px] font-medium text-lab-accent hover:underline whitespace-nowrap">
+          Reset Stock
           </button>
         </div>
       </div>
@@ -329,34 +310,37 @@
     <!-- CENTER COLUMN: Live Photo Preview Stage + Split Slider + XMP Inspector -->
     <section class="lg:col-span-5 min-h-0 lg:h-full flex flex-col gap-4 lg:overflow-y-auto overscroll-contain pr-0.5">
       <div class="rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-3">
-        <!-- Compact Preview Controls: responsive desktop and phone layout -->
-        <section class="studio-preview-controls" aria-label="Preview controls">
-          <div class="studio-control-group">
-            <div class="studio-control-label">VIEW</div>
-            <div class="studio-view-options">
-              <button type="button" data-view-mode="split" class="view-mode-btn is-selected">Split</button>
-              <button type="button" data-view-mode="full" class="view-mode-btn">Full Film</button>
-              <button type="button" data-view-mode="grid4" class="view-mode-btn">4-Up Grid</button>
-            </div>
+        <!-- View Mode, Render Quality & Upload Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center flex-wrap gap-1">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-lab-muted mr-0.5">View:</span>
+            <button type="button" data-view-mode="split" class="view-mode-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-accent text-white transition whitespace-nowrap">Split</button>
+            <button type="button" data-view-mode="full" class="view-mode-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">Full Film</button>
+            <button type="button" data-view-mode="grid4" class="view-mode-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">4-Up Grid</button>
           </div>
 
-          <div class="studio-action-row">
-            <button id="renderQualityBtn" type="button" title="Toggle Fast Preview vs High-Quality Render" class="studio-quality-btn">Mode: High-Q</button>
-            <button id="uploadPhotoTriggerBtn" type="button" class="studio-upload-btn">Upload Photo(s)</button>
+          <div class="flex items-center gap-1.5">
+            <button id="renderQualityBtn" type="button" title="Toggle Fast Preview vs High-Quality Render" class="px-2 py-1 rounded-lg text-[10px] font-mono uppercase bg-lab-panel hover:bg-lab-card text-lab-accent border border-lab-line transition whitespace-nowrap">
+              Mode: High-Q
+            </button>
+            <button id="uploadPhotoTriggerBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line cursor-pointer transition whitespace-nowrap">
+              Upload Photo(s)
+            </button>
             <input id="customPhotoInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif" multiple class="hidden" />
           </div>
+        </div>
 
-          <div class="studio-control-group studio-scene-group">
-            <div class="studio-control-label">SCENE</div>
-            <div class="studio-scene-options">
-              <button type="button" data-scene="coastal" class="scene-btn is-selected">Coastal Street</button>
-              <button type="button" data-scene="sunset" class="scene-btn">Golden Sunset</button>
-              <button type="button" data-scene="portrait" class="scene-btn">Warm Portrait</button>
-              <button type="button" data-scene="mono" class="scene-btn">Mono Study</button>
-            </div>
+        <!-- Scene Switcher (hidden on phones to save space) -->
+        <div id="sceneSwitcher" class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center flex-wrap gap-1">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-lab-muted mr-0.5">Scene:</span>
+            <button type="button" data-scene="coastal" class="scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-accent text-white transition whitespace-nowrap">Coastal Street</button>
+            <button type="button" data-scene="sunset" class="scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">Golden Sunset</button>
+            <button type="button" data-scene="portrait" class="scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">Warm Portrait</button>
+            <button type="button" data-scene="mono" class="scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">Mono Study</button>
           </div>
-          <span class="studio-key-hint">Space: Before/After · R: Reset</span>
-        </section>
+          <span class="text-[10px] font-mono text-lab-muted hidden xl:inline whitespace-nowrap">Space: Before/After · R: Reset</span>
+        </div>
 
         <!-- Interactive Split-Comparison Preview Stage -->
         <div id="dropStage" class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-lab-bg border border-lab-line select-none group">
@@ -2004,9 +1988,7 @@ ${curveNodes}
       function getPreviewDimensions(img) {
         const rawW = Math.max(2, img.naturalWidth || img.width || 800);
         const rawH = Math.max(2, img.naturalHeight || img.height || 600);
-        const mobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
-        const deviceCap = mobile ? (state.highQualityPreview ? 720 : 420) : (state.highQualityPreview ? MAX_PREVIEW_DIM : FAST_PREVIEW_DIM);
-        const cap = Math.min(deviceCap, MAX_PREVIEW_DIM);
+        const cap = state.highQualityPreview ? MAX_PREVIEW_DIM : FAST_PREVIEW_DIM;
         const scale = Math.min(1, cap / Math.max(rawW, rawH));
         return {
           width: Math.max(2, Math.round(rawW * scale)),
@@ -2027,8 +2009,7 @@ ${curveNodes}
           const ctx = origCanvas.getContext('2d');
           ctx.drawImage(customImg, 0, 0, w, h);
         } else {
-          const mobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
-          const w = mobile ? (state.highQualityPreview ? 520 : 360) : (state.highQualityPreview ? 720 : 480);
+          const w = state.highQualityPreview ? 720 : 480;
           const h = Math.round(w * 0.75);
           drawSceneToCanvas(origCanvas, state.scene, w, h);
         }
@@ -2581,7 +2562,6 @@ ${curveNodes}
             return;
           }
 
-          canvas.setPointerCapture?.(e.pointerId);
           pushUndoState();
           if (hit >= 0) {
             draggingIdx = hit;
@@ -2611,14 +2591,12 @@ ${curveNodes}
           onParamsMutated({ fast: true });
         });
 
-        const finishCurveDrag = () => {
+        window.addEventListener('pointerup', () => {
           if (draggingIdx >= 0) {
             draggingIdx = -1;
             commitFullStateUpdate();
           }
-        };
-        window.addEventListener('pointerup', finishCurveDrag);
-        window.addEventListener('pointercancel', finishCurveDrag);
+        });
 
         document.querySelectorAll('.curve-ch-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -2770,7 +2748,9 @@ ${curveNodes}
         state.viewMode = mode;
         document.querySelectorAll('.view-mode-btn').forEach((btn) => {
           const active = btn.dataset.viewMode === mode;
-          btn.className = active ? 'view-mode-btn is-selected' : 'view-mode-btn';
+          btn.className = active
+            ? 'view-mode-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-accent text-white transition whitespace-nowrap'
+            : 'view-mode-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap';
         });
 
         const handle = document.getElementById('splitHandle');
@@ -2836,7 +2816,9 @@ ${curveNodes}
                 state.scene = sc.id;
                 document.querySelectorAll('.scene-btn').forEach((btn) => {
                   const active = btn.dataset.scene === sc.id;
-                  btn.className = active ? 'scene-btn is-selected' : 'scene-btn';
+                  btn.className = active
+                    ? 'scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-accent text-white transition whitespace-nowrap'
+                    : 'scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap';
                 });
                 const metaEl = document.getElementById('sceneMetaLabel');
                 if (metaEl) metaEl.textContent = SCENE_META[sc.id] || SCENE_META.coastal;
@@ -3156,8 +3138,9 @@ ${curveNodes}
           updateFromClientX(e.clientX);
         });
 
-        window.addEventListener('pointerup', () => { dragging = false; });
-        window.addEventListener('pointercancel', () => { dragging = false; });
+        window.addEventListener('pointerup', () => {
+          dragging = false;
+        });
 
         handle.addEventListener('keydown', (e) => {
           if (state.viewMode !== 'split') return;
@@ -4387,35 +4370,30 @@ ${curveNodes}
         });
       }
 
-      function bindFilmLibraryCollapse() {
-        const library = document.getElementById('filmStockLibrary');
-        const toggle = document.getElementById('toggleFilmLibraryBtn');
-        const label = document.getElementById('filmLibraryToggleLabel');
-        if (!library || !toggle || !label) return;
-
-        const mobileQuery = window.matchMedia('(max-width: 767px)');
-        const setCollapsed = (collapsed) => {
-          library.classList.toggle('is-collapsed', collapsed);
-          toggle.setAttribute('aria-expanded', String(!collapsed));
-          label.textContent = collapsed ? 'Show presets' : 'Hide';
-        };
-
-        // On phones, start compact to keep the photo and editing controls easier to reach.
-        setCollapsed(mobileQuery.matches);
-        toggle.addEventListener('click', () => {
-          setCollapsed(!library.classList.contains('is-collapsed'));
-        });
-        const handleViewportChange = (event) => {
-          // Apply the compact default when switching into phone layout; preserve manual choice otherwise.
-          if (event.matches) setCollapsed(true);
-          else setCollapsed(false);
-        };
-        if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', handleViewportChange);
-        else if (mobileQuery.addListener) mobileQuery.addListener(handleViewportChange);
-      }
-
       function init() {
-        bindFilmLibraryCollapse();
+        const library = document.getElementById('filmLibrary');
+        const libraryToggle = document.getElementById('mobileLibraryToggle');
+        if (library && libraryToggle) {
+          const mobile = window.matchMedia('(max-width: 767px)');
+          const syncLibraryMode = () => {
+            if (mobile.matches) {
+              library.classList.add('mobile-library-collapsed');
+              libraryToggle.textContent = 'Show stocks';
+              libraryToggle.setAttribute('aria-expanded', 'false');
+            } else {
+              library.classList.remove('mobile-library-collapsed');
+              libraryToggle.textContent = 'Hide stocks';
+              libraryToggle.setAttribute('aria-expanded', 'true');
+            }
+          };
+          syncLibraryMode();
+          mobile.addEventListener?.('change', syncLibraryMode);
+          libraryToggle.addEventListener('click', () => {
+            const collapsed = library.classList.toggle('mobile-library-collapsed');
+            libraryToggle.textContent = collapsed ? 'Show stocks' : 'Hide stocks';
+            libraryToggle.setAttribute('aria-expanded', String(!collapsed));
+          });
+        }
         mountAllSliders();
         syncIdentityInputsFromState();
         renderPresetButtons();
@@ -4426,17 +4404,6 @@ ${curveNodes}
         bindFilmFrameLab();
         setSplitPosition(state.splitPos);
         updateHistoryButtons();
-        let resizeRaf = 0;
-        const refreshForViewport = () => {
-          if (resizeRaf) cancelAnimationFrame(resizeRaf);
-          resizeRaf = requestAnimationFrame(() => {
-            resizeRaf = 0;
-            renderPreviewStage();
-            renderToneCurveEditor();
-          });
-        };
-        window.addEventListener('resize', refreshForViewport, { passive:true });
-        window.addEventListener('orientationchange', refreshForViewport, { passive:true });
         commitFullStateUpdate();
       }
 
