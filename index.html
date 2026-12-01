@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- AOMSAMUT XMP STUDIO V3 · Reference Lab build -->
+<!-- AOMSAMUT XMP STUDIO V3 · Reference Lab · Mobile Optimized -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOMSAMUT XMP STUDIO V3 · Reference Lab</title>
+  <title>AOMSAMUT XMP STUDIO V3 · Mobile Optimized</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -83,6 +83,51 @@
       mix-blend-mode: overlay;
       transition: opacity 0.15s ease;
     }
+
+    /* AOMSAMUT V3 mobile layout and touch support */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    button, input, select, textarea { font: inherit; }
+    button, [role="button"], input[type="checkbox"], input[type="range"], select { -webkit-tap-highlight-color: transparent; }
+    canvas { max-width: 100%; }
+    #toneCurveCanvas, #splitHandle { touch-action: none; }
+    #dropStage, #headerActions { min-width: 0; }
+
+    @media (max-width: 767px) {
+      html, body { width: 100%; min-width: 320px; overflow-x: hidden; }
+      body { display:flex !important; flex-direction:column !important; min-height:100vh; min-height:100dvh; height:auto !important; overflow:visible !important; }
+      header { position:relative; }
+      header > div { display:flex !important; flex-direction:column !important; align-items:stretch !important; padding:12px !important; gap:12px !important; }
+      header > div > div:first-child { width:100%; }
+      header > div > div:first-child p { white-space:normal; line-height:1.4; }
+      #headerActions { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:7px !important; }
+      #headerActions button { min-width:0; min-height:44px; padding:9px 7px !important; justify-content:center; white-space:normal !important; line-height:1.2; font-size:11px !important; }
+      #headerActions #exportXmpBtn, #headerActions #exportZipBtn { grid-column:span 2; }
+      main { display:flex !important; flex-direction:column !important; align-items:stretch !important; width:100% !important; max-width:100% !important; min-height:0 !important; padding:10px !important; gap:12px !important; overflow:visible !important; }
+      main > aside, main > section { display:flex; width:100% !important; max-width:100% !important; min-width:0 !important; height:auto !important; min-height:0 !important; overflow:visible !important; box-sizing:border-box; padding:12px !important; }
+      #dropStage { width:100%; max-height:58svh; aspect-ratio:4/3; touch-action:pan-y; }
+      #previewCanvas, #originalCanvas, #filmFrameOverlay { width:100%; height:100%; }
+      #splitHandle { width:26px !important; background:transparent !important; }
+      #splitHandle::before { content:""; position:absolute; left:12px; top:0; bottom:0; width:2px; background:rgba(242,242,240,.92); box-shadow:0 0 10px rgba(0,0,0,.8); }
+      #splitHandle > div { width:34px; height:34px; }
+      .view-mode-btn, .scene-btn, .lib-tab, .lib-tag-btn, .match-mode-btn, .curve-ch-btn, .curve-shape-btn { min-height:36px; }
+      input:not([type="range"]):not([type="checkbox"]):not([type="file"]), select, textarea { min-height:42px; font-size:16px !important; max-width:100%; }
+      input[type="range"].lab-slider { height:8px; padding:8px 0; touch-action:pan-y; }
+      input[type="range"].lab-slider::-webkit-slider-thumb { width:22px; height:22px; }
+      input[type="range"].lab-slider::-moz-range-thumb { width:22px; height:22px; }
+      #toneCurveCanvas { width:100%; height:190px; touch-action:none; }
+      #histogramCanvas { height:72px; }
+      #xmpCodeOutput { height:190px; max-width:100%; }
+      #batchStripContainer { max-width:100%; -webkit-overflow-scrolling:touch; }
+      #statusToast { left:12px !important; right:12px !important; bottom:calc(12px + env(safe-area-inset-bottom)) !important; max-width:none !important; }
+      #filmFrameLab label, .grid { min-width:0; }
+      img, canvas, pre { max-width:100%; }
+    }
+    @media (min-width:768px) and (max-width:1023px) {
+      main { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+      main > aside:first-child { grid-column:1 / -1; }
+      main > section, main > aside:last-child { min-width:0; }
+    }
+
   </style>
 </head>
 <body class="bg-lab-bg text-lab-ink font-sans antialiased selection:bg-lab-accent selection:text-white min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
@@ -106,7 +151,7 @@
         </div>
       </div>
 
-      <div class="flex items-center flex-wrap gap-1.5">
+      <div id="headerActions" class="flex items-center flex-wrap gap-1.5">
         <button id="undoBtn" type="button" disabled title="Undo (Ctrl/Cmd+Z)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card disabled:opacity-40 disabled:pointer-events-none text-lab-ink border border-lab-line transition flex items-center gap-1 whitespace-nowrap">
           <span>Undo</span>
           <span id="undoCountBadge" class="font-mono text-[10px] text-lab-muted">0</span>
@@ -1891,7 +1936,9 @@ ${curveNodes}
       function getPreviewDimensions(img) {
         const rawW = Math.max(2, img.naturalWidth || img.width || 800);
         const rawH = Math.max(2, img.naturalHeight || img.height || 600);
-        const cap = state.highQualityPreview ? MAX_PREVIEW_DIM : FAST_PREVIEW_DIM;
+        const mobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+        const deviceCap = mobile ? (state.highQualityPreview ? 720 : 420) : (state.highQualityPreview ? MAX_PREVIEW_DIM : FAST_PREVIEW_DIM);
+        const cap = Math.min(deviceCap, MAX_PREVIEW_DIM);
         const scale = Math.min(1, cap / Math.max(rawW, rawH));
         return {
           width: Math.max(2, Math.round(rawW * scale)),
@@ -1912,7 +1959,8 @@ ${curveNodes}
           const ctx = origCanvas.getContext('2d');
           ctx.drawImage(customImg, 0, 0, w, h);
         } else {
-          const w = state.highQualityPreview ? 720 : 480;
+          const mobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+          const w = mobile ? (state.highQualityPreview ? 520 : 360) : (state.highQualityPreview ? 720 : 480);
           const h = Math.round(w * 0.75);
           drawSceneToCanvas(origCanvas, state.scene, w, h);
         }
@@ -2465,6 +2513,7 @@ ${curveNodes}
             return;
           }
 
+          canvas.setPointerCapture?.(e.pointerId);
           pushUndoState();
           if (hit >= 0) {
             draggingIdx = hit;
@@ -2494,12 +2543,14 @@ ${curveNodes}
           onParamsMutated({ fast: true });
         });
 
-        window.addEventListener('pointerup', () => {
+        const finishCurveDrag = () => {
           if (draggingIdx >= 0) {
             draggingIdx = -1;
             commitFullStateUpdate();
           }
-        });
+        };
+        window.addEventListener('pointerup', finishCurveDrag);
+        window.addEventListener('pointercancel', finishCurveDrag);
 
         document.querySelectorAll('.curve-ch-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -3041,9 +3092,8 @@ ${curveNodes}
           updateFromClientX(e.clientX);
         });
 
-        window.addEventListener('pointerup', () => {
-          dragging = false;
-        });
+        window.addEventListener('pointerup', () => { dragging = false; });
+        window.addEventListener('pointercancel', () => { dragging = false; });
 
         handle.addEventListener('keydown', (e) => {
           if (state.viewMode !== 'split') return;
@@ -4284,6 +4334,17 @@ ${curveNodes}
         bindFilmFrameLab();
         setSplitPosition(state.splitPos);
         updateHistoryButtons();
+        let resizeRaf = 0;
+        const refreshForViewport = () => {
+          if (resizeRaf) cancelAnimationFrame(resizeRaf);
+          resizeRaf = requestAnimationFrame(() => {
+            resizeRaf = 0;
+            renderPreviewStage();
+            renderToneCurveEditor();
+          });
+        };
+        window.addEventListener('resize', refreshForViewport, { passive:true });
+        window.addEventListener('orientationchange', refreshForViewport, { passive:true });
         commitFullStateUpdate();
       }
 
