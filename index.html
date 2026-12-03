@@ -490,6 +490,7 @@
             <span id="presetAmountValue" class="font-mono text-lab-ink tabular-nums">100%</span>
           </div>
           <input id="presetAmountSlider" type="range" min="0" max="100" step="1" value="100" class="lab-slider" />
+          <p class="text-[10px] text-lab-muted">0% = neutral settings · 100% = full selected preset</p>
         </div>
 
         <!-- Match Look Strength Slider & Quick Save Custom Preset Bar -->
@@ -544,6 +545,21 @@
               <div class="flex justify-between text-[9px] text-lab-muted"><span>Highlight energy</span><span id="refMetricHalation">—</span></div><div class="h-1.5 rounded-full bg-lab-panel overflow-hidden"><div id="refMetricHalationBar" class="h-full rounded-full bg-lab-accent" style="width:0%"></div></div>
             </div>
             <p id="referenceAnalysisNote" class="text-[9px] leading-relaxed text-lab-muted">Reference matching analyses tonal distribution, colour balance, texture and highlight structure. Grain and halation are visual estimates, not reliable recovery of the original capture settings.</p>
+            <div class="pt-2 border-t border-lab-line/60 space-y-2">
+              <div class="flex items-center justify-between"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Reference Breakdown</span><span class="text-[9px] text-lab-muted">Image-derived estimates</span></div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="rounded-lg bg-lab-panel/70 p-2"><div class="text-[9px] text-lab-muted uppercase">Shadows</div><div id="refBreakShadow" class="text-xs font-mono text-lab-ink">—</div><div id="refBreakShadowSub" class="text-[9px] text-lab-muted">—</div></div>
+                <div class="rounded-lg bg-lab-panel/70 p-2"><div class="text-[9px] text-lab-muted uppercase">Midtones</div><div id="refBreakMid" class="text-xs font-mono text-lab-ink">—</div><div id="refBreakMidSub" class="text-[9px] text-lab-muted">—</div></div>
+                <div class="rounded-lg bg-lab-panel/70 p-2"><div class="text-[9px] text-lab-muted uppercase">Highlights</div><div id="refBreakHigh" class="text-xs font-mono text-lab-ink">—</div><div id="refBreakHighSub" class="text-[9px] text-lab-muted">—</div></div>
+              </div>
+              <div><div class="flex items-center justify-between mb-1"><span class="text-[9px] text-lab-muted uppercase">Dominant colour signature</span><span class="text-[9px] text-lab-muted">Approx. sampled palette</span></div><div id="refColourSwatches" class="flex gap-1.5 min-h-[26px] items-center"><span class="text-[9px] text-lab-muted">Upload a reference to analyse its palette</span></div><div id="refColourLabels" class="text-[9px] text-lab-muted mt-1"></div></div>
+              <div><div class="text-[9px] text-lab-muted uppercase mb-1">Film character estimate</div><div id="refFilmCharacter" class="text-[10px] leading-relaxed text-lab-ink">—</div><p class="text-[9px] text-lab-muted mt-1">Grain and halation are inferred from visible image texture and highlight structure. They cannot be reliably separated from sensor noise, sharpening, compression or lighting.</p></div>
+            </div>
+            <div class="pt-2 border-t border-lab-line/60 space-y-1.5">
+              <div class="flex items-center justify-between"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Match Report</span><span id="matchReportStatus" class="text-[9px] font-mono text-lab-muted">Waiting for target</span></div>
+              <div id="matchReportRows" class="space-y-1 text-[9px] text-lab-muted"><p>Upload a target photo to compare its tonal and colour characteristics with the reference.</p></div>
+              <p id="matchReportDisclaimer" class="text-[9px] text-lab-muted">This report compares image-analysis estimates before rendering; it is not a pixel-by-pixel verification of the final result.</p>
+            </div>
           </div>
         </div>
 
@@ -1602,11 +1618,14 @@
           }));
         });
 
+        const monochromeMix = sourceState.monochrome ? t : 0;
         return {
           name: sourceState.name,
           group: sourceState.group,
           desc: sourceState.desc,
-          monochrome: Boolean(sourceState.monochrome),
+          // Monochrome is blended by the same preset amount as all other effects.
+          monochrome: monochromeMix >= 0.999,
+          monochromeMix,
           params: effParams,
           hsl: effHsl,
           curves: effCurves
@@ -1632,6 +1651,8 @@
 
       function buildXmpDocument(eff) {
         const p = eff.params;
+        const monoMix = Math.min(1, Math.max(0, Number(eff.monochromeMix ?? (eff.monochrome ? 1 : 0))));
+        const xmpSaturation = Number(p.Saturation || 0) + (-100 - Number(p.Saturation || 0)) * monoMix;
         const fmt = (key, decimals = 2) => {
           const v = Number(p[key] ?? 0);
           return decimals === 0 ? String(Math.round(v)) : v.toFixed(decimals);
@@ -1673,7 +1694,7 @@
     crs:Description="${escapeXml(eff.desc)}"
     crs:Version="16.0"
     crs:ProcessVersion="15.4"
-    crs:ConvertToGrayscale="${eff.monochrome ? 'True' : 'False'}"
+    crs:ConvertToGrayscale="${monoMix >= 0.999 ? 'True' : 'False'}"
     crs:Exposure2012="${exposureFinal}"
     crs:Contrast2012="${fmt('Contrast2012', 0)}"
     crs:Highlights2012="${highlightsFinal}"
@@ -1682,7 +1703,7 @@
     crs:Blacks2012="${fmt('Blacks2012', 0)}"
     crs:Clarity2012="${fmt('Clarity2012', 0)}"
     crs:Vibrance="${fmt('Vibrance', 0)}"
-    crs:Saturation="${fmt('Saturation', 0)}"
+    crs:Saturation="${Math.round(xmpSaturation)}"
     crs:ParametricShadows="${fmt('ParametricShadows', 0)}"
     crs:ParametricMidtones="${fmt('ParametricMidtones', 0)}"
     crs:ParametricHighlights="${fmt('ParametricHighlights', 0)}"
@@ -2382,11 +2403,12 @@ ${curveNodes}
               b += (shTint[2] - 1) * shMix * shSat * 62 + (hiTint[2] - 1) * hiMix * hiSat * 62;
             }
 
-            if (eff.monochrome) {
+            const monoMix = Math.min(1, Math.max(0, Number(eff.monochromeMix ?? (eff.monochrome ? 1 : 0))));
+            if (monoMix > 0.001) {
               const monoY = 0.299 * r + 0.587 * g + 0.114 * b;
-              r = monoY;
-              g = monoY;
-              b = monoY;
+              r += (monoY - r) * monoMix;
+              g += (monoY - g) * monoMix;
+              b += (monoY - b) * monoMix;
             }
 
             if (Math.abs(vigAmt) > 0.001) {
@@ -2968,9 +2990,10 @@ ${curveNodes}
             renderPreviewStage({ fast: runFast });
             renderToneCurveEditor();
             updateSplitSwatches();
-            if (!runFast) {
-              renderXmpInspector();
-            }
+            // Keep the Live XMP Inspector in lockstep with every slider/input edit.
+            // Fast preview updates previously skipped this render, leaving stale XML
+            // visible until a full-state update or another action occurred.
+            renderXmpInspector();
           });
         }
         if (!opts.fast) {
@@ -3519,6 +3542,8 @@ ${curveNodes}
         let shR = 0, shG = 0, shB = 0, shColorCount = 0;
         let hiR = 0, hiG = 0, hiB = 0, hiColorCount = 0;
         let sumR = 0, sumG = 0, sumB = 0, skinLikeCount = 0;
+        const toneZones = { shadow: { n: 0, l: 0, r: 0, g: 0, b: 0, sat: 0 }, mid: { n: 0, l: 0, r: 0, g: 0, b: 0, sat: 0 }, high: { n: 0, l: 0, r: 0, g: 0, b: 0, sat: 0 } };
+        const paletteBins = new Map();
 
         const hslAcc = {};
         const hslCenters = { red: 0, orange: 32, yellow: 60, green: 125, aqua: 180, blue: 230 };
@@ -3561,6 +3586,13 @@ ${curveNodes}
             sumL2 += l01 * l01;
             sumSat += sat;
             sumR += r; sumG += g; sumB += b;
+            const zone = l01 < 0.30 ? toneZones.shadow : (l01 > 0.70 ? toneZones.high : toneZones.mid);
+            zone.n++; zone.l += l01; zone.r += r; zone.g += g; zone.b += b; zone.sat += sat;
+            // Coarse 4-bit RGB quantisation gives a compact dominant-colour signature.
+            const qr = Math.min(15, Math.round(r / 17)), qg = Math.min(15, Math.round(g / 17)), qb = Math.min(15, Math.round(b / 17));
+            const colourKey = (qr << 8) | (qg << 4) | qb;
+            const bin = paletteBins.get(colourKey) || { count: 0, r: 0, g: 0, b: 0 };
+            bin.count++; bin.r += r; bin.g += g; bin.b += b; paletteBins.set(colourKey, bin);
 
             if (l01 < 0.32) {
               shL += l01; shCount++;
@@ -3734,6 +3766,14 @@ ${curveNodes}
           V3HighlightRollOff: Math.round(Math.max(12, Math.min(82, 24 + highlightEnergy * 0.52 + highlightClipRatio * 900))),
           V3HighlightWarmth: Math.round(Math.max(0, Math.min(72, 18 + warmHighlight * 0.62)))
         };
+        const zoneSummary = {};
+        Object.entries(toneZones).forEach(([key, z]) => {
+          zoneSummary[key] = z.n ? { count: z.n, luminance: z.l / z.n, saturation: z.sat / z.n, rgb: [z.r / z.n, z.g / z.n, z.b / z.n].map(v => Math.round(v)) } : { count: 0, luminance: 0, saturation: 0, rgb: [0,0,0] };
+        });
+        const dominantColours = [...paletteBins.values()].sort((a,b) => b.count-a.count).slice(0,5).map(bin => {
+          const rr = Math.round(bin.r/bin.count), gg = Math.round(bin.g/bin.count), bb = Math.round(bin.b/bin.count);
+          return { hex: `#${[rr,gg,bb].map(v=>v.toString(16).padStart(2,'0')).join('')}`, share: Number((bin.count/pixelCount*100).toFixed(1)), rgb: [rr,gg,bb] };
+        });
         const referenceMetrics = {
           exposure: Exposure2012, contrast: Contrast2012, colour: Math.round(meanSat * 100),
           highlight: Math.round(highlightEnergy), tonalRange: Math.round(tonalRange),
@@ -3744,6 +3784,8 @@ ${curveNodes}
           skinLike: Number((skinLikeRatio * 100).toFixed(1)),
           edgeDetail: Number(Math.min(100, Math.max(0, avgDiff * 1100)).toFixed(1)),
           meanRGB: { r: Number(meanR.toFixed(1)), g: Number(meanG.toFixed(1)), b: Number(meanB.toFixed(1)) },
+          toneZones: zoneSummary,
+          dominantColours,
           shadowDepth: Number(Math.max(0, Math.min(100, (1 - avgShadowL) * 100)).toFixed(1)),
           suggestedV3
         };
@@ -3834,6 +3876,10 @@ ${curveNodes}
           if (values.length) referenceMetrics[key] = values.reduce((a,b) => a+b, 0) / values.length;
         });
         referenceMetrics.suggestedV3 = Object.fromEntries(V3_FILM_SLIDERS.map((spec) => [spec.key, avgParams[spec.key]]));
+        // For a multi-reference mood board, keep palette and zone summaries from the first
+        // reference as a representative sample rather than averaging colour swatches incorrectly.
+        referenceMetrics.toneZones = analyses[0].referenceMetrics?.toneZones || null;
+        referenceMetrics.dominantColours = analyses[0].referenceMetrics?.dominantColours || [];
         return {
           name: `Match · ${combinedLabel}`.slice(0, 60),
           referenceMetrics,
@@ -3917,6 +3963,29 @@ ${curveNodes}
         commitFullStateUpdate();
       }
 
+      function renderMatchReport(referenceMetrics, targetMetrics) {
+        const status = document.getElementById('matchReportStatus');
+        const rows = document.getElementById('matchReportRows');
+        if (!referenceMetrics || !targetMetrics) {
+          if (status) status.textContent = 'Waiting for target';
+          if (rows) rows.innerHTML = '<p>Upload a target photo to compare its tonal and colour characteristics with the reference.</p>';
+          return;
+        }
+        const comparisons = [
+          ['Exposure distribution', Math.abs(Number(referenceMetrics.p50 || 0.5) - Number(targetMetrics.p50 || 0.5)), 0.18, 'Median luminance'],
+          ['Tonal range', Math.abs(Number(referenceMetrics.tonalRange || 0) - Number(targetMetrics.tonalRange || 0)), 35, 'P05–P95 spread'],
+          ['Colour intensity', Math.abs(Number(referenceMetrics.colour || 0) - Number(targetMetrics.colour || 0)), 35, 'Average saturation'],
+          ['Highlight structure', Math.abs(Number(referenceMetrics.highlight || 0) - Number(targetMetrics.highlight || 0)), 55, 'Bright-area energy'],
+          ['Texture estimate', Math.abs(Number(referenceMetrics.texture || 0) - Number(targetMetrics.texture || 0)), 45, 'Local pixel variation']
+        ];
+        const html = comparisons.map(([label, gap, scale, detail]) => {
+          const score = Math.max(0, Math.min(100, Math.round(100 - gap / scale * 100)));
+          return `<div class="grid grid-cols-[1fr_auto] gap-2 items-center"><span>${label}<span class="block text-[8px] opacity-70">${detail}</span></span><span class="font-mono">${score}%</span><div class="col-span-2 h-1 rounded-full bg-lab-panel overflow-hidden"><div class="h-full bg-lab-accent rounded-full" style="width:${score}%"></div></div></div>`;
+        }).join('');
+        if (status) status.textContent = 'Pre-match comparison';
+        if (rows) rows.innerHTML = html;
+      }
+
       function renderReferenceAnalysis(metrics, count = 1) {
         const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
         const setBar = (id, value) => { const el = document.getElementById(id); if (el) el.style.width = `${Math.max(0, Math.min(100, Number(value) || 0))}%`; };
@@ -3924,6 +3993,9 @@ ${curveNodes}
           setText('referenceAnalysisCount', 'No reference loaded');
           ['refMetricExposure','refMetricContrast','refMetricColour','refMetricHighlight','refMetricRange','refMetricTexture','refMetricHalation','refMetricWB','refMetricSkin','refMetricDetail'].forEach((id) => setText(id, '—'));
           ['refMetricRangeBar','refMetricTextureBar','refMetricHalationBar'].forEach((id) => setBar(id, 0));
+          ['refBreakShadow','refBreakShadowSub','refBreakMid','refBreakMidSub','refBreakHigh','refBreakHighSub','refFilmCharacter'].forEach(id => setText(id, '—'));
+          const sw = document.getElementById('refColourSwatches'); if (sw) sw.innerHTML = '<span class="text-[9px] text-lab-muted">Upload a reference to analyse its palette</span>';
+          setText('refColourLabels', ''); renderMatchReport(null, null);
           return;
         }
         setText('referenceAnalysisCount', `${count} reference${count === 1 ? '' : 's'} analysed`);
@@ -3941,6 +4013,18 @@ ${curveNodes}
         setBar('refMetricRangeBar', metrics.tonalRange);
         setBar('refMetricTextureBar', metrics.texture);
         setBar('refMetricHalationBar', metrics.halation);
+        const zones = metrics.toneZones || {};
+        const zoneText = (key) => { const z = zones[key]; return z && z.count ? `${(z.luminance*100).toFixed(0)}% L` : 'Not enough pixels'; };
+        setText('refBreakShadow', zoneText('shadow')); setText('refBreakMid', zoneText('mid')); setText('refBreakHigh', zoneText('high'));
+        ['shadow','mid','high'].forEach(key => { const z = zones[key]; setText(`refBreak${key==='shadow'?'Shadow':key==='mid'?'Mid':'High'}Sub`, z && z.count ? `${z.count} samples · ${Math.round(z.saturation*100)}% sat` : '—'); });
+        const swatches = document.getElementById('refColourSwatches');
+        if (swatches) swatches.innerHTML = (metrics.dominantColours || []).map(c => `<span title="${c.hex} · ${c.share}%" class="inline-block h-6 flex-1 rounded border border-white/10" style="background:${c.hex}"></span>`).join('') || '<span class="text-[9px] text-lab-muted">No palette data</span>';
+        setText('refColourLabels', (metrics.dominantColours || []).map(c => `${c.hex} ${c.share}%`).join(' · '));
+        const filmBits = [];
+        filmBits.push(metrics.texture < 18 ? 'Fine / low visible texture' : metrics.texture < 45 ? 'Moderate visible texture' : 'Strong visible texture');
+        filmBits.push(metrics.highlight > 65 ? 'energetic highlights' : metrics.highlight > 30 ? 'moderate highlight energy' : 'restrained highlights');
+        filmBits.push(metrics.clippedHighlights > 1 ? 'some clipped highlight pixels' : 'little detected highlight clipping');
+        setText('refFilmCharacter', filmBits.join(' · ') + '.');
         const note = document.getElementById('referenceAnalysisNote');
         if (note) note.textContent = `Tonal percentiles P05 ${Number(metrics.p05 ?? 0).toFixed(2)} · P50 ${Number(metrics.p50 ?? 0.5).toFixed(2)} · P95 ${Number(metrics.p95 ?? 1).toFixed(2)} · clipped highlights ${Number(metrics.clippedHighlights || 0).toFixed(2)}%. *Skin-tone pixels are a broad colour-range estimate, not face detection. White balance, detail, grain and halation are visual estimates, not recovered capture metadata.`;
       }
@@ -3960,6 +4044,7 @@ ${curveNodes}
 
         const targetAnalysis = analyzeSingleReferenceImage(targetImg, 'Active target');
         if (!targetAnalysis) return fullLook;
+        renderMatchReport(fullLook.referenceMetrics || {}, targetAnalysis.referenceMetrics || {});
         const ref = fullLook.referenceMetrics || {};
         const tgt = targetAnalysis.referenceMetrics || {};
         const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
