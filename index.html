@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOMSAMUT XMP STUDIO V4 · Professional Film Lab</title>
+  <title>AOMSAMUT XMP STUDIO V3 · Reference Lab</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -174,18 +174,139 @@
       #toneCurveCanvas, #histogramCanvas { max-width: 100%; }
     }
 
+
+    /* V4 phone layout correction — preserve desktop layout and keep overflow local. */
     @media (max-width: 767px) {
-      body { min-width: 0 !important; overflow-x: hidden !important; }
-      header > div { align-items: flex-start !important; }
-      header > div > div:last-child { width: 100%; display: flex; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 3px; -webkit-overflow-scrolling: touch; }
-      header > div > div:last-child > button { flex: 0 0 auto; min-height: 40px; }
-      main { min-width: 0 !important; padding-left: 8px !important; padding-right: 8px !important; }
-      main > section, main > aside { min-width: 0 !important; max-width: 100% !important; }
-      #dropStage { width: 100% !important; max-width: 100% !important; }
-      #batchStripContainer { display: flex !important; }
-      #xmpCodeOutput { overflow-x: auto !important; white-space: pre !important; }
-      #saveProjectBtn, #openProjectBtn, #copyLookBtn, #pasteLookBtn { min-height: 40px; }
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: hidden !important;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+
+      body { min-width: 0 !important; }
+      header, header > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+      }
+      header > div {
+        align-items: flex-start !important;
+      }
+      header > div > div:first-child {
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
+      header > div > div:last-child {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      header > div > div:last-child > button { flex: 0 0 auto !important; }
+
+      main {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 12px !important;
+        overflow-x: clip !important;
+      }
+      main > aside, main > section {
+        display: flex;
+        flex-direction: column;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      main > aside, main > section,
+      main > aside > *, main > section > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
+
+      /* The preview alone spans the phone width. It is centred on the viewport,
+         not sized from the narrower padded content column. */
+      #dropStage {
+        display: block !important;
+        position: relative !important;
+        width: 100vw !important;
+        min-width: 100vw !important;
+        max-width: 100vw !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-radius: 0 !important;
+        aspect-ratio: 4 / 3 !important;
+        overflow: hidden !important;
+      }
+      #dropStage canvas,
+      #dropStage #beforeClipLayer {
+        max-width: none !important;
+      }
+      #dropStage canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+      #dropStage #beforeClipLayer { width: 100% !important; }
+      #dropStage #sceneMetaLabel { max-width: 62% !important; }
+
+      /* Do not let the preview's full-bleed width affect the following panels. */
+      #dropStage ~ * {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+      }
+      #batchStripContainer {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        flex-wrap: nowrap !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      #batchStripContainer > * { flex: 0 0 auto !important; }
+      #grid4SlotSelects { width: 100% !important; max-width: 100% !important; }
+      #filmFrameLab, #filmFrameLab * { min-width: 0 !important; max-width: 100%; }
+      #filmFrameLab .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+      /* Preset title and category badge stack instead of pushing each other off-screen. */
+      #activePresetTitle,
+      #activePresetDesc,
+      #activePresetFolderPill {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow-wrap: anywhere;
+      }
+      #activePresetFolderPill { white-space: normal !important; text-align: center; }
+      #xmpCodeOutput { width: 100% !important; max-width: 100% !important; }
+      main > section:last-of-type,
+      main > section:last-of-type .grid { min-width: 0 !important; }
+      main input, main select, main textarea, main button { max-width: 100%; }
+      #hslChannelTabs { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+      #hslChannelTabs button { min-width: 0 !important; padding-left: 2px !important; padding-right: 2px !important; }
+      #toneCurveCanvas, #histogramCanvas { max-width: 100% !important; }
     }
+
     @media (min-width: 768px) {
       #filmLibrary #mobileLibraryToggle { display: none !important; }
     }
@@ -208,7 +329,7 @@
               Lightroom / Camera Raw
             </span>
           </div>
-          <p class="text-[11px] text-lab-muted truncate">Professional Film Lab · V4 · Reference Match · Film Engine · XMP Exporter</p>
+          <p class="text-[11px] text-lab-muted truncate">35mm Film Stock &amp; Darkroom Preset Designer · V3 Reference Match 2.0 · Film Image Engine · XMP Exporter</p>
         </div>
       </div>
 
@@ -231,19 +352,6 @@
         <input id="matchLookPhotoInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif" multiple class="hidden" />
         <button id="exportJsonBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition flex items-center gap-1.5 whitespace-nowrap">
           <span>Export .JSON</span>
-        </button>
-        <button id="saveProjectBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition whitespace-nowrap">
-          Save Project
-        </button>
-        <button id="openProjectBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition whitespace-nowrap">
-          Open Project
-        </button>
-        <input id="openProjectInput" type="file" accept=".aomsamut,.json,application/json" class="hidden" />
-        <button id="copyLookBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition whitespace-nowrap">
-          Copy Look
-        </button>
-        <button id="pasteLookBtn" type="button" disabled class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel text-lab-muted border border-lab-line transition whitespace-nowrap disabled:opacity-40">
-          Paste Look
         </button>
         <button id="exportJpgBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition flex items-center gap-1.5 whitespace-nowrap">
           <span>Export .JPG</span>
@@ -515,7 +623,6 @@
             <span id="presetAmountValue" class="font-mono text-lab-ink tabular-nums">100%</span>
           </div>
           <input id="presetAmountSlider" type="range" min="0" max="100" step="1" value="100" class="lab-slider" />
-          <p class="text-[10px] text-lab-muted">0% = neutral settings · 100% = full selected preset</p>
         </div>
 
         <!-- Match Look Strength Slider & Quick Save Custom Preset Bar -->
@@ -536,16 +643,9 @@
           <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
             <span class="text-lab-muted uppercase">Transfer Mode:</span>
             <div class="inline-flex rounded-lg bg-lab-bg border border-lab-line p-0.5">
-              <button type="button" data-match-mode="relative" class="match-mode-btn px-2 py-0.5 rounded bg-lab-accent text-white transition">Scene Adaptive</button>
-              <button type="button" data-match-mode="absolute" class="match-mode-btn px-2 py-0.5 rounded text-lab-muted hover:text-lab-ink transition">Reference Fidelity</button>
+              <button type="button" data-match-mode="relative" class="match-mode-btn px-2 py-0.5 rounded bg-lab-accent text-white transition">Relative Mood</button>
+              <button type="button" data-match-mode="absolute" class="match-mode-btn px-2 py-0.5 rounded text-lab-muted hover:text-lab-ink transition">Absolute</button>
             </div>
-          </div>
-          <div class="rounded-lg border border-lab-line bg-lab-bg/70 px-2.5 py-2 space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Target-aware matching</span>
-              <span id="matchTargetFit" class="text-[10px] font-mono text-lab-muted">Waiting for target photo</span>
-            </div>
-            <p id="matchTargetNote" class="text-[10px] leading-relaxed text-lab-muted">Upload a target photo and a reference. The studio will compare their tonal and colour distributions before applying the look.</p>
           </div>
           <div class="flex items-center justify-between gap-2 pt-0.5">
             <span id="matchLookStatusLabel" class="text-[10px] font-mono text-lab-muted truncate">Ready · Pick 1+ reference photos</span>
@@ -570,21 +670,6 @@
               <div class="flex justify-between text-[9px] text-lab-muted"><span>Highlight energy</span><span id="refMetricHalation">—</span></div><div class="h-1.5 rounded-full bg-lab-panel overflow-hidden"><div id="refMetricHalationBar" class="h-full rounded-full bg-lab-accent" style="width:0%"></div></div>
             </div>
             <p id="referenceAnalysisNote" class="text-[9px] leading-relaxed text-lab-muted">Reference matching analyses tonal distribution, colour balance, texture and highlight structure. Grain and halation are visual estimates, not reliable recovery of the original capture settings.</p>
-            <div class="pt-2 border-t border-lab-line/60 space-y-2">
-              <div class="flex items-center justify-between"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Reference Breakdown</span><span class="text-[9px] text-lab-muted">Image-derived estimates</span></div>
-              <div class="grid grid-cols-3 gap-2">
-                <div class="rounded-lg bg-lab-panel/70 p-2"><div class="text-[9px] text-lab-muted uppercase">Shadows</div><div id="refBreakShadow" class="text-xs font-mono text-lab-ink">—</div><div id="refBreakShadowSub" class="text-[9px] text-lab-muted">—</div></div>
-                <div class="rounded-lg bg-lab-panel/70 p-2"><div class="text-[9px] text-lab-muted uppercase">Midtones</div><div id="refBreakMid" class="text-xs font-mono text-lab-ink">—</div><div id="refBreakMidSub" class="text-[9px] text-lab-muted">—</div></div>
-                <div class="rounded-lg bg-lab-panel/70 p-2"><div class="text-[9px] text-lab-muted uppercase">Highlights</div><div id="refBreakHigh" class="text-xs font-mono text-lab-ink">—</div><div id="refBreakHighSub" class="text-[9px] text-lab-muted">—</div></div>
-              </div>
-              <div><div class="flex items-center justify-between mb-1"><span class="text-[9px] text-lab-muted uppercase">Dominant colour signature</span><span class="text-[9px] text-lab-muted">Approx. sampled palette</span></div><div id="refColourSwatches" class="flex gap-1.5 min-h-[26px] items-center"><span class="text-[9px] text-lab-muted">Upload a reference to analyse its palette</span></div><div id="refColourLabels" class="text-[9px] text-lab-muted mt-1"></div></div>
-              <div><div class="text-[9px] text-lab-muted uppercase mb-1">Film character estimate</div><div id="refFilmCharacter" class="text-[10px] leading-relaxed text-lab-ink">—</div><p class="text-[9px] text-lab-muted mt-1">Grain and halation are inferred from visible image texture and highlight structure. They cannot be reliably separated from sensor noise, sharpening, compression or lighting.</p></div>
-            </div>
-            <div class="pt-2 border-t border-lab-line/60 space-y-1.5">
-              <div class="flex items-center justify-between"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Match Report</span><span id="matchReportStatus" class="text-[9px] font-mono text-lab-muted">Waiting for target</span></div>
-              <div id="matchReportRows" class="space-y-1 text-[9px] text-lab-muted"><p>Upload a target photo to compare its tonal and colour characteristics with the reference.</p></div>
-              <p id="matchReportDisclaimer" class="text-[9px] text-lab-muted">This report compares image-analysis estimates before rendering; it is not a pixel-by-pixel verification of the final result.</p>
-            </div>
           </div>
         </div>
 
@@ -1643,14 +1728,11 @@
           }));
         });
 
-        const monochromeMix = sourceState.monochrome ? t : 0;
         return {
           name: sourceState.name,
           group: sourceState.group,
           desc: sourceState.desc,
-          // Monochrome is blended by the same preset amount as all other effects.
-          monochrome: monochromeMix >= 0.999,
-          monochromeMix,
+          monochrome: Boolean(sourceState.monochrome),
           params: effParams,
           hsl: effHsl,
           curves: effCurves
@@ -1676,8 +1758,6 @@
 
       function buildXmpDocument(eff) {
         const p = eff.params;
-        const monoMix = Math.min(1, Math.max(0, Number(eff.monochromeMix ?? (eff.monochrome ? 1 : 0))));
-        const xmpSaturation = Number(p.Saturation || 0) + (-100 - Number(p.Saturation || 0)) * monoMix;
         const fmt = (key, decimals = 2) => {
           const v = Number(p[key] ?? 0);
           return decimals === 0 ? String(Math.round(v)) : v.toFixed(decimals);
@@ -1719,7 +1799,7 @@
     crs:Description="${escapeXml(eff.desc)}"
     crs:Version="16.0"
     crs:ProcessVersion="15.4"
-    crs:ConvertToGrayscale="${monoMix >= 0.999 ? 'True' : 'False'}"
+    crs:ConvertToGrayscale="${eff.monochrome ? 'True' : 'False'}"
     crs:Exposure2012="${exposureFinal}"
     crs:Contrast2012="${fmt('Contrast2012', 0)}"
     crs:Highlights2012="${highlightsFinal}"
@@ -1728,7 +1808,7 @@
     crs:Blacks2012="${fmt('Blacks2012', 0)}"
     crs:Clarity2012="${fmt('Clarity2012', 0)}"
     crs:Vibrance="${fmt('Vibrance', 0)}"
-    crs:Saturation="${Math.round(xmpSaturation)}"
+    crs:Saturation="${fmt('Saturation', 0)}"
     crs:ParametricShadows="${fmt('ParametricShadows', 0)}"
     crs:ParametricMidtones="${fmt('ParametricMidtones', 0)}"
     crs:ParametricHighlights="${fmt('ParametricHighlights', 0)}"
@@ -2428,12 +2508,11 @@ ${curveNodes}
               b += (shTint[2] - 1) * shMix * shSat * 62 + (hiTint[2] - 1) * hiMix * hiSat * 62;
             }
 
-            const monoMix = Math.min(1, Math.max(0, Number(eff.monochromeMix ?? (eff.monochrome ? 1 : 0))));
-            if (monoMix > 0.001) {
+            if (eff.monochrome) {
               const monoY = 0.299 * r + 0.587 * g + 0.114 * b;
-              r += (monoY - r) * monoMix;
-              g += (monoY - g) * monoMix;
-              b += (monoY - b) * monoMix;
+              r = monoY;
+              g = monoY;
+              b = monoY;
             }
 
             if (Math.abs(vigAmt) > 0.001) {
@@ -3015,10 +3094,9 @@ ${curveNodes}
             renderPreviewStage({ fast: runFast });
             renderToneCurveEditor();
             updateSplitSwatches();
-            // Keep the Live XMP Inspector in lockstep with every slider/input edit.
-            // Fast preview updates previously skipped this render, leaving stale XML
-            // visible until a full-state update or another action occurred.
-            renderXmpInspector();
+            if (!runFast) {
+              renderXmpInspector();
+            }
           });
         }
         if (!opts.fast) {
@@ -3367,141 +3445,6 @@ ${curveNodes}
         }, 'image/jpeg', 0.92);
       }
 
-      // V4 project files preserve the complete editable recipe (not the source photographs).
-      let copiedLookClipboard = null;
-
-      function createProjectSnapshot() {
-        return {
-          studio: 'AOMSAMUT XMP STUDIO',
-          projectVersion: 4,
-          savedAt: new Date().toISOString(),
-          state: {
-            activePresetId: state.activePresetId,
-            name: state.name,
-            group: state.group,
-            desc: state.desc,
-            monochrome: Boolean(state.monochrome),
-            amount: Number(state.amount ?? 100),
-            params: cloneData(state.params),
-            hsl: cloneData(state.hsl),
-            curves: cloneData(state.curves),
-            matchStrength: Number(state.matchStrength ?? 100),
-            matchMode: state.matchMode || 'relative',
-            matchRecipe: state.matchRecipe || 'complete',
-            scene: state.scene || 'coastal',
-            viewMode: state.viewMode || 'split',
-            splitPos: Number(state.splitPos ?? 50),
-            filmFrame: { ...frameSettings }
-          }
-        };
-      }
-
-      function downloadJsonFile(data, filename, mime = 'application/json;charset=utf-8') {
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: mime });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-      }
-
-      function saveProjectFile() {
-        const project = createProjectSnapshot();
-        const filename = `${slugifyFilename(state.name || 'AOMSAMUT_Project')}.aomsamut`;
-        downloadJsonFile(project, filename, 'application/json;charset=utf-8');
-        showToast('Project saved. Your original photos are not embedded; keep them separately.');
-      }
-
-      function loadProjectFile(file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const data = JSON.parse(String(reader.result || '{}'));
-            const incoming = data?.state;
-            if (data?.studio !== 'AOMSAMUT XMP STUDIO' || !incoming || !incoming.params || !incoming.hsl) {
-              throw new Error('This is not a valid AOMSAMUT project file.');
-            }
-            pushUndoState();
-            state.activePresetId = String(incoming.activePresetId || `project_${Date.now()}`);
-            state.name = String(incoming.name || 'Imported Project').slice(0, 80);
-            state.group = String(incoming.group || 'AOMSAMUT Projects').slice(0, 80);
-            state.desc = String(incoming.desc || 'Imported AOMSAMUT project').slice(0, 240);
-            state.monochrome = Boolean(incoming.monochrome);
-            state.amount = Math.max(0, Math.min(100, Number(incoming.amount ?? 100)));
-            state.params = normalizeParams(incoming.params);
-            state.hsl = normalizeHsl(incoming.hsl);
-            state.curves = incoming.curves ? cloneData(incoming.curves) : createDefaultCurves(state.params);
-            state.matchStrength = Math.max(0, Math.min(100, Number(incoming.matchStrength ?? 100)));
-            state.matchMode = incoming.matchMode === 'absolute' ? 'absolute' : 'relative';
-            state.matchRecipe = ['complete', 'film', 'colour'].includes(incoming.matchRecipe) ? incoming.matchRecipe : 'complete';
-            if (['coastal', 'sunset', 'portrait', 'mono'].includes(incoming.scene)) state.scene = incoming.scene;
-            if (['split', 'full', 'grid4'].includes(incoming.viewMode)) state.viewMode = incoming.viewMode;
-            state.splitPos = Math.max(0, Math.min(100, Number(incoming.splitPos ?? 50)));
-            if (incoming.filmFrame && typeof incoming.filmFrame === 'object') Object.assign(frameSettings, incoming.filmFrame);
-            state.baseSnapshot = normalizeParams(state.params);
-            state.baseHsl = normalizeHsl(state.hsl);
-            state.baseCurves = cloneData(state.curves);
-            state.baseMonochrome = state.monochrome;
-            syncIdentityInputsFromState();
-            syncSliderInputsFromState();
-            const matchStrengthSlider = document.getElementById('matchStrengthSlider');
-            const matchStrengthValue = document.getElementById('matchStrengthValue');
-            const recipeSelect = document.getElementById('matchRecipeSelect');
-            if (matchStrengthSlider) matchStrengthSlider.value = String(state.matchStrength);
-            if (matchStrengthValue) matchStrengthValue.textContent = `${Math.round(state.matchStrength)}%`;
-            if (recipeSelect) recipeSelect.value = state.matchRecipe;
-            document.querySelectorAll('.match-mode-btn').forEach((btn) => {
-              const active = btn.dataset.matchMode === state.matchMode;
-              btn.className = active
-                ? 'match-mode-btn px-2 py-0.5 rounded bg-lab-accent text-white transition'
-                : 'match-mode-btn px-2 py-0.5 rounded text-lab-muted hover:text-lab-ink transition';
-            });
-            setViewMode(state.viewMode);
-            setSplitPosition(state.splitPos);
-            renderFilmFramePreview();
-            commitFullStateUpdate();
-            showToast(`Opened project: ${state.name}. Re-upload the source photo to continue editing.`);
-          } catch (err) {
-            showToast(err?.message || 'Could not open this project file.');
-          }
-        };
-        reader.onerror = () => showToast('Could not read the project file.');
-        reader.readAsText(file);
-      }
-
-      function copyCurrentLook() {
-        copiedLookClipboard = {
-          name: state.name, group: state.group, desc: state.desc,
-          monochrome: state.monochrome, amount: state.amount,
-          params: cloneData(state.params), hsl: cloneData(state.hsl), curves: cloneData(state.curves)
-        };
-        const pasteBtn = document.getElementById('pasteLookBtn');
-        if (pasteBtn) pasteBtn.disabled = false;
-        showToast('Look copied. Select another photo, then choose Paste Look.');
-      }
-
-      function pasteCopiedLook() {
-        if (!copiedLookClipboard) return;
-        pushUndoState();
-        const look = copiedLookClipboard;
-        state.name = look.name;
-        state.group = look.group;
-        state.desc = look.desc;
-        state.monochrome = look.monochrome;
-        state.amount = look.amount;
-        state.params = normalizeParams(look.params);
-        state.hsl = normalizeHsl(look.hsl);
-        state.curves = cloneData(look.curves);
-        syncIdentityInputsFromState();
-        syncSliderInputsFromState();
-        commitFullStateUpdate();
-        showToast(`Applied copied look: ${state.name}`);
-      }
-
       function exportCurrentXmp() {
         const eff = computeEffectiveState(state);
         const xml = buildXmpDocument(eff);
@@ -3702,8 +3645,6 @@ ${curveNodes}
         let shR = 0, shG = 0, shB = 0, shColorCount = 0;
         let hiR = 0, hiG = 0, hiB = 0, hiColorCount = 0;
         let sumR = 0, sumG = 0, sumB = 0, skinLikeCount = 0;
-        const toneZones = { shadow: { n: 0, l: 0, r: 0, g: 0, b: 0, sat: 0 }, mid: { n: 0, l: 0, r: 0, g: 0, b: 0, sat: 0 }, high: { n: 0, l: 0, r: 0, g: 0, b: 0, sat: 0 } };
-        const paletteBins = new Map();
 
         const hslAcc = {};
         const hslCenters = { red: 0, orange: 32, yellow: 60, green: 125, aqua: 180, blue: 230 };
@@ -3746,13 +3687,6 @@ ${curveNodes}
             sumL2 += l01 * l01;
             sumSat += sat;
             sumR += r; sumG += g; sumB += b;
-            const zone = l01 < 0.30 ? toneZones.shadow : (l01 > 0.70 ? toneZones.high : toneZones.mid);
-            zone.n++; zone.l += l01; zone.r += r; zone.g += g; zone.b += b; zone.sat += sat;
-            // Coarse 4-bit RGB quantisation gives a compact dominant-colour signature.
-            const qr = Math.min(15, Math.round(r / 17)), qg = Math.min(15, Math.round(g / 17)), qb = Math.min(15, Math.round(b / 17));
-            const colourKey = (qr << 8) | (qg << 4) | qb;
-            const bin = paletteBins.get(colourKey) || { count: 0, r: 0, g: 0, b: 0 };
-            bin.count++; bin.r += r; bin.g += g; bin.b += b; paletteBins.set(colourKey, bin);
 
             if (l01 < 0.32) {
               shL += l01; shCount++;
@@ -3926,14 +3860,6 @@ ${curveNodes}
           V3HighlightRollOff: Math.round(Math.max(12, Math.min(82, 24 + highlightEnergy * 0.52 + highlightClipRatio * 900))),
           V3HighlightWarmth: Math.round(Math.max(0, Math.min(72, 18 + warmHighlight * 0.62)))
         };
-        const zoneSummary = {};
-        Object.entries(toneZones).forEach(([key, z]) => {
-          zoneSummary[key] = z.n ? { count: z.n, luminance: z.l / z.n, saturation: z.sat / z.n, rgb: [z.r / z.n, z.g / z.n, z.b / z.n].map(v => Math.round(v)) } : { count: 0, luminance: 0, saturation: 0, rgb: [0,0,0] };
-        });
-        const dominantColours = [...paletteBins.values()].sort((a,b) => b.count-a.count).slice(0,5).map(bin => {
-          const rr = Math.round(bin.r/bin.count), gg = Math.round(bin.g/bin.count), bb = Math.round(bin.b/bin.count);
-          return { hex: `#${[rr,gg,bb].map(v=>v.toString(16).padStart(2,'0')).join('')}`, share: Number((bin.count/pixelCount*100).toFixed(1)), rgb: [rr,gg,bb] };
-        });
         const referenceMetrics = {
           exposure: Exposure2012, contrast: Contrast2012, colour: Math.round(meanSat * 100),
           highlight: Math.round(highlightEnergy), tonalRange: Math.round(tonalRange),
@@ -3944,8 +3870,6 @@ ${curveNodes}
           skinLike: Number((skinLikeRatio * 100).toFixed(1)),
           edgeDetail: Number(Math.min(100, Math.max(0, avgDiff * 1100)).toFixed(1)),
           meanRGB: { r: Number(meanR.toFixed(1)), g: Number(meanG.toFixed(1)), b: Number(meanB.toFixed(1)) },
-          toneZones: zoneSummary,
-          dominantColours,
           shadowDepth: Number(Math.max(0, Math.min(100, (1 - avgShadowL) * 100)).toFixed(1)),
           suggestedV3
         };
@@ -4036,10 +3960,6 @@ ${curveNodes}
           if (values.length) referenceMetrics[key] = values.reduce((a,b) => a+b, 0) / values.length;
         });
         referenceMetrics.suggestedV3 = Object.fromEntries(V3_FILM_SLIDERS.map((spec) => [spec.key, avgParams[spec.key]]));
-        // For a multi-reference mood board, keep palette and zone summaries from the first
-        // reference as a representative sample rather than averaging colour swatches incorrectly.
-        referenceMetrics.toneZones = analyses[0].referenceMetrics?.toneZones || null;
-        referenceMetrics.dominantColours = analyses[0].referenceMetrics?.dominantColours || [];
         return {
           name: `Match · ${combinedLabel}`.slice(0, 60),
           referenceMetrics,
@@ -4123,29 +4043,6 @@ ${curveNodes}
         commitFullStateUpdate();
       }
 
-      function renderMatchReport(referenceMetrics, targetMetrics) {
-        const status = document.getElementById('matchReportStatus');
-        const rows = document.getElementById('matchReportRows');
-        if (!referenceMetrics || !targetMetrics) {
-          if (status) status.textContent = 'Waiting for target';
-          if (rows) rows.innerHTML = '<p>Upload a target photo to compare its tonal and colour characteristics with the reference.</p>';
-          return;
-        }
-        const comparisons = [
-          ['Exposure distribution', Math.abs(Number(referenceMetrics.p50 || 0.5) - Number(targetMetrics.p50 || 0.5)), 0.18, 'Median luminance'],
-          ['Tonal range', Math.abs(Number(referenceMetrics.tonalRange || 0) - Number(targetMetrics.tonalRange || 0)), 35, 'P05–P95 spread'],
-          ['Colour intensity', Math.abs(Number(referenceMetrics.colour || 0) - Number(targetMetrics.colour || 0)), 35, 'Average saturation'],
-          ['Highlight structure', Math.abs(Number(referenceMetrics.highlight || 0) - Number(targetMetrics.highlight || 0)), 55, 'Bright-area energy'],
-          ['Texture estimate', Math.abs(Number(referenceMetrics.texture || 0) - Number(targetMetrics.texture || 0)), 45, 'Local pixel variation']
-        ];
-        const html = comparisons.map(([label, gap, scale, detail]) => {
-          const score = Math.max(0, Math.min(100, Math.round(100 - gap / scale * 100)));
-          return `<div class="grid grid-cols-[1fr_auto] gap-2 items-center"><span>${label}<span class="block text-[8px] opacity-70">${detail}</span></span><span class="font-mono">${score}%</span><div class="col-span-2 h-1 rounded-full bg-lab-panel overflow-hidden"><div class="h-full bg-lab-accent rounded-full" style="width:${score}%"></div></div></div>`;
-        }).join('');
-        if (status) status.textContent = 'Pre-match comparison';
-        if (rows) rows.innerHTML = html;
-      }
-
       function renderReferenceAnalysis(metrics, count = 1) {
         const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
         const setBar = (id, value) => { const el = document.getElementById(id); if (el) el.style.width = `${Math.max(0, Math.min(100, Number(value) || 0))}%`; };
@@ -4153,9 +4050,6 @@ ${curveNodes}
           setText('referenceAnalysisCount', 'No reference loaded');
           ['refMetricExposure','refMetricContrast','refMetricColour','refMetricHighlight','refMetricRange','refMetricTexture','refMetricHalation','refMetricWB','refMetricSkin','refMetricDetail'].forEach((id) => setText(id, '—'));
           ['refMetricRangeBar','refMetricTextureBar','refMetricHalationBar'].forEach((id) => setBar(id, 0));
-          ['refBreakShadow','refBreakShadowSub','refBreakMid','refBreakMidSub','refBreakHigh','refBreakHighSub','refFilmCharacter'].forEach(id => setText(id, '—'));
-          const sw = document.getElementById('refColourSwatches'); if (sw) sw.innerHTML = '<span class="text-[9px] text-lab-muted">Upload a reference to analyse its palette</span>';
-          setText('refColourLabels', ''); renderMatchReport(null, null);
           return;
         }
         setText('referenceAnalysisCount', `${count} reference${count === 1 ? '' : 's'} analysed`);
@@ -4173,99 +4067,8 @@ ${curveNodes}
         setBar('refMetricRangeBar', metrics.tonalRange);
         setBar('refMetricTextureBar', metrics.texture);
         setBar('refMetricHalationBar', metrics.halation);
-        const zones = metrics.toneZones || {};
-        const zoneText = (key) => { const z = zones[key]; return z && z.count ? `${(z.luminance*100).toFixed(0)}% L` : 'Not enough pixels'; };
-        setText('refBreakShadow', zoneText('shadow')); setText('refBreakMid', zoneText('mid')); setText('refBreakHigh', zoneText('high'));
-        ['shadow','mid','high'].forEach(key => { const z = zones[key]; setText(`refBreak${key==='shadow'?'Shadow':key==='mid'?'Mid':'High'}Sub`, z && z.count ? `${z.count} samples · ${Math.round(z.saturation*100)}% sat` : '—'); });
-        const swatches = document.getElementById('refColourSwatches');
-        if (swatches) swatches.innerHTML = (metrics.dominantColours || []).map(c => `<span title="${c.hex} · ${c.share}%" class="inline-block h-6 flex-1 rounded border border-white/10" style="background:${c.hex}"></span>`).join('') || '<span class="text-[9px] text-lab-muted">No palette data</span>';
-        setText('refColourLabels', (metrics.dominantColours || []).map(c => `${c.hex} ${c.share}%`).join(' · '));
-        const filmBits = [];
-        filmBits.push(metrics.texture < 18 ? 'Fine / low visible texture' : metrics.texture < 45 ? 'Moderate visible texture' : 'Strong visible texture');
-        filmBits.push(metrics.highlight > 65 ? 'energetic highlights' : metrics.highlight > 30 ? 'moderate highlight energy' : 'restrained highlights');
-        filmBits.push(metrics.clippedHighlights > 1 ? 'some clipped highlight pixels' : 'little detected highlight clipping');
-        setText('refFilmCharacter', filmBits.join(' · ') + '.');
         const note = document.getElementById('referenceAnalysisNote');
         if (note) note.textContent = `Tonal percentiles P05 ${Number(metrics.p05 ?? 0).toFixed(2)} · P50 ${Number(metrics.p50 ?? 0.5).toFixed(2)} · P95 ${Number(metrics.p95 ?? 1).toFixed(2)} · clipped highlights ${Number(metrics.clippedHighlights || 0).toFixed(2)}%. *Skin-tone pixels are a broad colour-range estimate, not face detection. White balance, detail, grain and halation are visual estimates, not recovered capture metadata.`;
-      }
-
-
-      // Reference Match 3.0: compensate for differences between the active target
-      // and the reference before applying the reference's visual style.
-      function buildTargetAwareReferenceLook(fullLook) {
-        const targetImg = getActiveSourceImage();
-        const noteEl = document.getElementById('matchTargetNote');
-        const fitEl = document.getElementById('matchTargetFit');
-        if (!targetImg || !fullLook || !fullLook.referenceMetrics) {
-          if (fitEl) fitEl.textContent = 'Reference only';
-          if (noteEl) noteEl.textContent = 'No target photo is loaded yet. The reference look will be applied as a general preset; upload a target photo for scene-aware compensation.';
-          return fullLook;
-        }
-
-        const targetAnalysis = analyzeSingleReferenceImage(targetImg, 'Active target');
-        if (!targetAnalysis) return fullLook;
-        renderMatchReport(fullLook.referenceMetrics || {}, targetAnalysis.referenceMetrics || {});
-        const ref = fullLook.referenceMetrics || {};
-        const tgt = targetAnalysis.referenceMetrics || {};
-        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-        const mix = state.matchMode === 'absolute' ? 1 : 0.52;
-        const out = {
-          ...fullLook,
-          params: { ...fullLook.params },
-          hsl: cloneData(fullLook.hsl),
-          curves: cloneData(fullLook.curves),
-          targetMetrics: tgt
-        };
-
-        // Match the target's tonal distribution toward the reference without
-        // blindly copying the reference's exposure onto a differently exposed scene.
-        const refMedian = Number(ref.p50 ?? 0.5);
-        const tgtMedian = Number(tgt.p50 ?? 0.5);
-        const medianEv = clamp(Math.log2((refMedian + 0.035) / (tgtMedian + 0.035)), -1.4, 1.4);
-        const rangeDelta = clamp((Number(ref.tonalRange ?? 50) - Number(tgt.tonalRange ?? 50)) * 0.42, -22, 22);
-        const refShadow = Number(ref.p05 ?? 0.05), tgtShadow = Number(tgt.p05 ?? 0.05);
-        const refHighlight = Number(ref.p95 ?? 0.95), tgtHighlight = Number(tgt.p95 ?? 0.95);
-        out.params.Exposure2012 = clamp(Number(out.params.Exposure2012 || 0) + medianEv * mix, -5, 5);
-        out.params.Contrast2012 = clamp(Number(out.params.Contrast2012 || 0) + rangeDelta * mix, -100, 100);
-        out.params.Shadows2012 = clamp(Number(out.params.Shadows2012 || 0) + clamp((refShadow - tgtShadow) * 95, -28, 28) * mix, -100, 100);
-        out.params.Highlights2012 = clamp(Number(out.params.Highlights2012 || 0) + clamp((tgtHighlight - refHighlight) * 90, -30, 30) * mix, -100, 100);
-        out.params.Saturation = clamp(Number(out.params.Saturation || 0) + clamp((Number(ref.colour || 0) - Number(tgt.colour || 0)) * 0.32, -18, 18) * mix, -100, 100);
-        out.params.Vibrance = clamp(Number(out.params.Vibrance || 0) + clamp((Number(ref.colour || 0) - Number(tgt.colour || 0)) * 0.2, -12, 12) * mix, -100, 100);
-
-        // Apply the reference's channel character as a differential, not an
-        // absolute replacement, to better preserve the target scene.
-        HSL_CHANNELS.forEach((ch) => {
-          ['hue','sat','lum'].forEach((axis) => {
-            const refValue = Number(fullLook.hsl?.[ch]?.[axis] || 0);
-            const targetValue = Number(targetAnalysis.hsl?.[ch]?.[axis] || 0);
-            const limit = axis === 'hue' ? 35 : 65;
-            out.hsl[ch][axis] = Math.round(clamp((refValue - targetValue) * mix, -limit, limit));
-          });
-        });
-
-        // Differential RGB curves: transfer only the curve character that differs
-        // between reference and target, avoiding a second full curve on top.
-        ['rgb','red','green','blue'].forEach((channel) => {
-          const refPts = fullLook.curves?.[channel] || [];
-          const tgtPts = targetAnalysis.curves?.[channel] || [];
-          const pts = out.curves?.[channel] || refPts;
-          out.curves[channel] = pts.map((pt, idx) => {
-            const rp = refPts[idx] || pt;
-            const tp = tgtPts[idx] || { x: pt.x, y: pt.x };
-            const differential = Number(rp.y) - Number(tp.y);
-            return { x: pt.x, y: Number(clamp(Number(pt.x) + differential * mix, 0, 1).toFixed(3)) };
-          });
-        });
-
-        const medianGap = Math.abs(refMedian - tgtMedian);
-        const rangeGap = Math.abs(Number(ref.tonalRange || 0) - Number(tgt.tonalRange || 0));
-        const colourGap = Math.abs(Number(ref.colour || 0) - Number(tgt.colour || 0));
-        const fit = Math.round(clamp(100 - (medianGap * 85 + rangeGap * 0.42 + colourGap * 0.32), 0, 100));
-        if (fitEl) fitEl.textContent = `${fit}% tonal/colour similarity`;
-        if (noteEl) noteEl.textContent = state.matchMode === 'absolute'
-          ? 'Reference Fidelity: stronger target-aware correction toward the reference tonal and colour distribution. This is an estimate, not a pixel-identical transfer.'
-          : 'Scene Adaptive: gentler correction that borrows the reference look while retaining more of the target photo’s original scene character.';
-        return out;
       }
 
       function applyReferenceLookFromFiles(files) {
@@ -4284,7 +4087,6 @@ ${curveNodes}
           const valid = analyses.filter(Boolean);
           if (!valid.length) return;
           const combined = combineReferenceLooks(valid);
-          const targetAware = buildTargetAwareReferenceLook(combined);
           renderReferenceAnalysis(combined.referenceMetrics, combined.referenceCount || valid.length);
           state.lastMatchedFull = combined;
           state.matchStrength = 100;
@@ -4301,7 +4103,7 @@ ${curveNodes}
           state.baseCurves = cloneData(combined.curves);
           state.baseMonochrome = combined.monochrome;
 
-          const scaled = scaleMatchedLookByStrength(targetAware, state.matchStrength, state.matchMode);
+          const scaled = scaleMatchedLookByStrength(combined, state.matchStrength, state.matchMode);
           applyScaledMatchedLookToState(scaled);
           showToast(
             valid.length === 1
@@ -4475,14 +4277,6 @@ ${curveNodes}
       }
 
       function bindControlsAndActions() {
-        document.getElementById('saveProjectBtn')?.addEventListener('click', saveProjectFile);
-        document.getElementById('openProjectBtn')?.addEventListener('click', () => document.getElementById('openProjectInput')?.click());
-        document.getElementById('openProjectInput')?.addEventListener('change', (e) => {
-          loadProjectFile(e.target.files?.[0]);
-          e.target.value = '';
-        });
-        document.getElementById('copyLookBtn')?.addEventListener('click', copyCurrentLook);
-        document.getElementById('pasteLookBtn')?.addEventListener('click', pasteCopiedLook);
         document.getElementById('undoBtn')?.addEventListener('click', undoEdit);
         document.getElementById('redoBtn')?.addEventListener('click', redoEdit);
 
@@ -4655,7 +4449,7 @@ ${curveNodes}
           matchRecipeSelect.addEventListener('change', () => {
             state.matchRecipe = matchRecipeSelect.value;
             if (state.lastMatchedFull) {
-              const scaled = scaleMatchedLookByStrength(buildTargetAwareReferenceLook(state.lastMatchedFull), state.matchStrength, state.matchMode);
+              const scaled = scaleMatchedLookByStrength(state.lastMatchedFull, state.matchStrength, state.matchMode);
               applyScaledMatchedLookToState(scaled);
               const status = document.getElementById('matchLookStatusLabel');
               if (status) status.textContent = `${state.lastMatchedFull.name} · ${matchRecipeSelect.options[matchRecipeSelect.selectedIndex].text.split(' · ')[0]}`;
@@ -4670,7 +4464,7 @@ ${curveNodes}
             state.matchStrength = Number(matchStrengthSlider.value);
             if (matchStrengthValue) matchStrengthValue.textContent = `${Math.round(state.matchStrength)}%`;
             if (state.lastMatchedFull) {
-              const scaled = scaleMatchedLookByStrength(buildTargetAwareReferenceLook(state.lastMatchedFull), state.matchStrength, state.matchMode);
+              const scaled = scaleMatchedLookByStrength(state.lastMatchedFull, state.matchStrength, state.matchMode);
               applyScaledMatchedLookToState(scaled);
             }
           });
@@ -4687,10 +4481,10 @@ ${curveNodes}
                 : 'match-mode-btn px-2 py-0.5 rounded text-lab-muted hover:text-lab-ink transition';
             });
             if (state.lastMatchedFull) {
-              const scaled = scaleMatchedLookByStrength(buildTargetAwareReferenceLook(state.lastMatchedFull), state.matchStrength, state.matchMode);
+              const scaled = scaleMatchedLookByStrength(state.lastMatchedFull, state.matchStrength, state.matchMode);
               applyScaledMatchedLookToState(scaled);
             }
-            showToast(`Match Mode: ${state.matchMode === 'relative' ? 'Scene Adaptive' : 'Reference Fidelity'}`);
+            showToast(`Match Mode: ${state.matchMode === 'relative' ? 'Relative Mood' : 'Absolute'}`);
           });
         });
 
