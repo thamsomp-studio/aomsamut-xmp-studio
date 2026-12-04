@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- AOMSAMUT XMP STUDIO V7.8 Match Look & Adobe XMP Professional · based on V7.7.1 -->
+<!-- AOMSAMUT XMP STUDIO V7.9 Match Look & Adobe XMP Professional · based on V7.7.1 -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOMSAMUT XMP STUDIO V7.8 Match Look & Adobe XMP Professional</title>
+  <title>AOMSAMUT XMP STUDIO V7.9 Match Look & Adobe XMP Professional</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2102,20 +2102,23 @@
           const cap = c[0].toUpperCase() + c.slice(1);
           return `    crs:HueAdjustment${cap}="${Math.round(hsl[c].hue)}"\n    crs:SaturationAdjustment${cap}="${Math.round(hsl[c].sat)}"\n    crs:LuminanceAdjustment${cap}="${Math.round(hsl[c].lum)}"`;
         }).join('\n');
+        // Private AOMSAMUT namespace preserves native controls for Studio-to-Studio import.
+        const aomsParams = ALL_SLIDERS.map((slider) => `    aoms:${slider.key}="${Number(p[slider.key] ?? DEFAULT_PARAMS[slider.key] ?? 0)}"`).join('\n');
+
 
         return `<?xml version="1.0" encoding="UTF-8"?>
-<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="AOMSAMUT XMP STUDIO V7.8">
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="AOMSAMUT XMP STUDIO V7.9">
  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
   <rdf:Description rdf:about=""
     xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
     xmlns:xmp="http://ns.adobe.com/xap/1.0/"
     xmlns:aoms="https://aomsamut.com/ns/xmp/1.0/"
-    aoms:SchemaVersion="1.0"
+    aoms:SchemaVersion="1.1"\n    aoms:RecipeFormat="AOMSAMUT-FULL-RECIPE"
     aoms:RawDevelopExposureEV="${Number(rd.exposure || 0).toFixed(2)}"
     aoms:RawDevelopTemperatureOffset="${Math.round(Number(rd.temp || 0))}"
     aoms:RawDevelopTintOffset="${Math.round(Number(rd.tint || 0))}"
     aoms:RawDevelopHighlightCompression="${Math.round(Number(rd.highlights || 0))}"
-    aoms:RawDevelopShadowLift="${Math.round(Number(rd.shadows || 0))}"
+    aoms:RawDevelopShadowLift="${Math.round(Number(rd.shadows || 0))}"\n${aomsParams}
     crs:PresetType="Normal"
     crs:Cluster=""
     crs:Name="${escapeXml(eff.name)}"
@@ -2158,7 +2161,7 @@
     crs:SupportsAmount="True"
 ${hslAttrs}>
 ${curveNodes}
-   <xmp:CreatorTool>AOMSAMUT XMP STUDIO V7.8 · Match Look & Adobe XMP Professional</xmp:CreatorTool>
+   <xmp:CreatorTool>AOMSAMUT XMP STUDIO V7.9 · Match Look & Adobe XMP Professional</xmp:CreatorTool>
   </rdf:Description>
  </rdf:RDF>
 </x:xmpmeta>`;
@@ -2191,6 +2194,22 @@ ${curveNodes}
             }
           }
         });
+        const getAomsAttr = (local) => {
+          for (const attr of Array.from(desc?.attributes || [])) {
+            if (attr.localName === local && attr.namespaceURI === 'https://aomsamut.com/ns/xmp/1.0/') return attr.value;
+          }
+          return null;
+        };
+        ALL_SLIDERS.forEach((slider) => {
+          const raw = getAomsAttr(slider.key);
+          if (raw !== null && raw !== '') { const n = Number(raw); if (Number.isFinite(n)) params[slider.key] = Math.min(slider.max, Math.max(slider.min, n)); }
+        });
+        const rawDevelop = {
+          exposure: Number(getAomsAttr('RawDevelopExposureEV') ?? 0), temp: Number(getAomsAttr('RawDevelopTemperatureOffset') ?? 0),
+          tint: Number(getAomsAttr('RawDevelopTintOffset') ?? 0), highlights: Number(getAomsAttr('RawDevelopHighlightCompression') ?? 0),
+          shadows: Number(getAomsAttr('RawDevelopShadowLift') ?? 0)
+        };
+
         // Read Lightroom Camera Raw colour-grading fields back into the V5 controls.
         [
           ['ColorGradeShadowsHue', 'V5ShadowHue'], ['ColorGradeShadowsSat', 'V5ShadowSat'],
@@ -2256,7 +2275,8 @@ ${curveNodes}
           monochrome,
           params: normalizeParams(params),
           hsl,
-          curves
+          curves,
+          rawDevelop
         };
       }
 
@@ -2326,7 +2346,7 @@ ${curveNodes}
           const appOnly = check.appDetails.length
             ? check.appDetails.map(v => `<li class="text-[10px] text-lab-muted">• ${escapeXml(v)}</li>`).join('')
             : '<li class="text-[10px] text-lab-muted">No active app-only effects detected.</li>';
-          report.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-lab-ink">Adobe XMP mapping</span><span class="text-[9px] rounded-md px-2 py-1 border border-lab-line text-lab-muted">XML preview</span></div><p class="text-[10px] text-lab-muted">These settings are written to Camera Raw XMP fields. Actual rendering can vary by Lightroom / Camera Raw version.</p><ul class="space-y-1">${mapped}</ul><div class="border-t border-lab-line pt-2"><div class="text-[10px] font-semibold text-lab-ink">Not fully transferable through standard XMP</div><ul class="space-y-1 mt-1">${appOnly}</ul></div><p class="text-[9px] text-lab-muted">For a complete AOMSAMUT Studio recipe, use the JSON recipe export. Film frame overlays and custom pixel effects are not reproduced by Lightroom from this XMP.</p>`;
+          report.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-lab-ink">Adobe XMP mapping</span><span class="text-[9px] rounded-md px-2 py-1 border border-lab-line text-lab-muted">XML preview</span></div><p class="text-[10px] text-lab-muted">These settings are written to Camera Raw XMP fields. Actual rendering can vary by Lightroom / Camera Raw version.</p><ul class="space-y-1">${mapped}</ul><div class="border-t border-lab-line pt-2"><div class="text-[10px] font-semibold text-lab-ink">Not fully transferable through standard XMP</div><ul class="space-y-1 mt-1">${appOnly}</ul></div><p class="text-[9px] text-lab-muted">V7.9 embeds all native slider values and RAW-stage offsets in a private namespace for AOMSAMUT-to-AOMSAMUT round trips. Adobe ignores these private fields; keep JSON as an additional backup. Film frame overlays and custom pixel effects are not reproduced by Lightroom from this XMP.</p>`;
         }
       }
 
@@ -5546,6 +5566,11 @@ ${curveNodes}
             state.params = parsed.params;
             state.hsl = parsed.hsl;
             state.curves = parsed.curves;
+            if (parsed.rawDevelop) {
+              Object.assign(rawDevelop, parsed.rawDevelop);
+              const rawIds = { exposure: 'rawDevExposure', temp: 'rawDevTemp', tint: 'rawDevTint', highlights: 'rawDevHighlights', shadows: 'rawDevShadows' };
+              Object.entries(rawIds).forEach(([key, id]) => { const el = document.getElementById(id); if (el) el.value = rawDevelop[key]; });
+            }
             syncIdentityInputsFromState();
             syncSliderInputsFromState();
             renderPresetButtons();
