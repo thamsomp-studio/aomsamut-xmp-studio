@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- AOMSAMUT XMP STUDIO V7.1 Studio Health & Performance · based on V6.7 -->
+<!-- AOMSAMUT XMP STUDIO V7.3 Professional Colour Management · based on V7.1 -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOMSAMUT XMP STUDIO V7.1 Studio Health & Performance</title>
+  <title>AOMSAMUT XMP STUDIO V7.3 Professional Colour Management</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -329,7 +329,7 @@
               Lightroom / Camera Raw
             </span>
           </div>
-          <p class="text-[11px] text-lab-muted truncate">35mm Film Stock &amp; Darkroom Preset Designer · V7.1 Studio Health & Performance · Photo Library · Keyboard Shortcuts · XMP Exporter</p>
+          <p class="text-[11px] text-lab-muted truncate">35mm Film Stock &amp; Darkroom Preset Designer · V7.3 Colour Management · V7.2 Performance Engine · Photo Library · XMP Exporter</p>
         </div>
       </div>
 
@@ -674,6 +674,17 @@
         </button>
       </div>
 
+      <!-- V7.3 Professional Colour Management -->
+      <section id="colourManagementPanel" class="space-y-2 rounded-xl border border-lab-accent/30 bg-lab-panel/70 p-3" aria-label="Colour management">
+        <div class="flex items-center justify-between gap-2"><div><h3 class="text-[11px] font-bold uppercase tracking-widest text-lab-ink">Colour Management</h3><p class="text-[10px] text-lab-muted mt-0.5">Explicit sRGB editing and export workflow</p></div><span class="rounded-md border border-lab-accent/40 px-2 py-1 text-[9px] font-mono text-lab-accent">sRGB</span></div>
+        <div class="grid grid-cols-2 gap-2 text-[10px]">
+          <div class="rounded-lg bg-lab-bg p-2"><div class="text-lab-muted uppercase tracking-wide">Working space</div><div id="colourWorkingSpace" class="mt-1 font-mono text-lab-ink">sRGB IEC 61966-2-1</div></div>
+          <div class="rounded-lg bg-lab-bg p-2"><div class="text-lab-muted uppercase tracking-wide">Source profile</div><div id="colourSourceProfile" class="mt-1 font-mono text-lab-ink">Awaiting photo</div></div>
+        </div>
+        <p id="colourProfileNote" class="text-[10px] leading-relaxed text-lab-muted" aria-live="polite">Canvas pixel processing uses the browser's sRGB 2D canvas pipeline. Upload a JPEG or PNG to inspect common embedded profile markers.</p>
+        <p class="text-[9px] leading-relaxed text-lab-muted border-t border-lab-line pt-2">Profile detection is advisory. The browser may colour-manage image decoding, but this studio does not perform a full ICC transform for arbitrary camera profiles. JPG export uses an sRGB canvas; embedded output-profile tagging depends on the browser encoder.</p>
+      </section>
+
       <!-- Preset Identity & Monochrome Toggle -->
       <div class="space-y-3 bg-lab-panel/70 border border-lab-line rounded-xl p-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -929,6 +940,8 @@
       const MAX_HISTORY = 30;
       const MAX_PREVIEW_DIM = 1100;
       const FAST_PREVIEW_DIM = 560;
+      const INTERACTIVE_PREVIEW_DIM = 420;
+      let fastPreviewActive = false;
       const HSL_CHANNELS = ['red', 'orange', 'yellow', 'green', 'aqua', 'blue'];
 
       // Complete catalog of 25 built-in 35mm presets (8 Starters + 17 Film Stocks)
@@ -2458,7 +2471,11 @@ ${curveNodes}
         const rawW = Math.max(2, img.naturalWidth || img.width || 800);
         const rawH = Math.max(2, img.naturalHeight || img.height || 600);
         const isPhone = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
-        const cap = state.highQualityPreview ? (isPhone ? Math.min(MAX_PREVIEW_DIM, 760) : MAX_PREVIEW_DIM) : FAST_PREVIEW_DIM;
+        // During continuous slider/curve interaction, temporarily render a smaller
+        // preview. A full-quality render is restored when the interaction commits.
+        const cap = fastPreviewActive
+          ? INTERACTIVE_PREVIEW_DIM
+          : (state.highQualityPreview ? (isPhone ? Math.min(MAX_PREVIEW_DIM, 760) : MAX_PREVIEW_DIM) : FAST_PREVIEW_DIM);
         const scale = Math.min(1, cap / Math.max(rawW, rawH));
         return {
           width: Math.max(2, Math.round(rawW * scale)),
@@ -2474,14 +2491,26 @@ ${curveNodes}
         const customImg = getActiveSourceImage();
         if (customImg) {
           const { width: w, height: h } = getPreviewDimensions(customImg);
-          origCanvas.width = w;
-          origCanvas.height = h;
+          // The source layer does not change while colour controls are adjusted.
+          // Reuse its existing pixels instead of redrawing the photograph each frame.
+          if (origCanvas.__aomsamutSource === customImg && origCanvas.width === w && origCanvas.height === h) return;
+          if (origCanvas.width !== w) origCanvas.width = w;
+          if (origCanvas.height !== h) origCanvas.height = h;
           const ctx = origCanvas.getContext('2d');
+          if (!ctx) return;
           ctx.drawImage(customImg, 0, 0, w, h);
+          origCanvas.__aomsamutSource = customImg;
+          origCanvas.__aomsamutScene = null;
         } else {
           const w = state.highQualityPreview ? 720 : 480;
           const h = Math.round(w * 0.75);
+          const sceneKey = `${state.scene}:${w}x${h}`;
+          if (origCanvas.__aomsamutSource === null && origCanvas.__aomsamutScene === sceneKey && origCanvas.width === w && origCanvas.height === h) return;
+          if (origCanvas.width !== w) origCanvas.width = w;
+          if (origCanvas.height !== h) origCanvas.height = h;
           drawSceneToCanvas(origCanvas, state.scene, w, h);
+          origCanvas.__aomsamutSource = null;
+          origCanvas.__aomsamutScene = sceneKey;
         }
       }
 
@@ -2639,8 +2668,10 @@ ${curveNodes}
         dstCanvas.width = w;
         dstCanvas.height = h;
 
-        const srcCtx = srcCanvas.getContext('2d');
-        const dstCtx = dstCanvas.getContext('2d');
+        // Request an explicit sRGB canvas colour space; fall back for older browsers.
+        let srcCtx, dstCtx;
+        try { srcCtx = srcCanvas.getContext('2d', { colorSpace: 'srgb', willReadFrequently: true }); } catch (_) { srcCtx = srcCanvas.getContext('2d', { willReadFrequently: true }); }
+        try { dstCtx = dstCanvas.getContext('2d', { colorSpace: 'srgb' }); } catch (_) { dstCtx = dstCanvas.getContext('2d'); }
         const imgData = srcCtx.getImageData(0, 0, w, h);
         const data = imgData.data;
         const p = eff.params;
@@ -3870,6 +3901,7 @@ ${curveNodes}
 
       function onParamsMutated(opts = {}) {
         scheduleProjectAutosave();
+        fastPreviewActive = Boolean(opts.fast);
         pendingFast = pendingFast && Boolean(opts.fast);
         if (!rafRenderId) {
           rafRenderId = requestAnimationFrame(() => {
@@ -3892,6 +3924,7 @@ ${curveNodes}
 
       // Trigger full preview & XMP sync cleanly after discrete actions
       function commitFullStateUpdate() {
+        fastPreviewActive = false;
         pendingFast = false;
         onParamsMutated({ fast: false });
       }
@@ -4098,6 +4131,55 @@ ${curveNodes}
         });
       }
 
+      // V7.3: detect common embedded profile markers without pretending to decode/convert ICC data.
+      async function inspectEmbeddedColourProfile(file) {
+        const result = { label: 'Not detected', detail: 'No recognised embedded ICC/sRGB marker was found. The browser still decodes the image through its colour-managed image pipeline where supported.', kind: 'unknown' };
+        if (!file || !file.slice || file.size < 16) return result;
+        try {
+          const bytes = new Uint8Array(await file.slice(0, Math.min(file.size, 4 * 1024 * 1024)).arrayBuffer());
+          // JPEG APP2 ICC_PROFILE marker
+          if (bytes[0] === 0xff && bytes[1] === 0xd8) {
+            let i = 2, found = false;
+            while (i + 4 < bytes.length && bytes[i] === 0xff) {
+              const marker = bytes[i + 1];
+              if (marker === 0xda || marker === 0xd9) break;
+              const len = (bytes[i + 2] << 8) | bytes[i + 3];
+              if (len < 2 || i + 2 + len > bytes.length) break;
+              if (marker === 0xe2 && len >= 16) {
+                const sig = String.fromCharCode(...bytes.slice(i + 4, i + 15));
+                if (sig === 'ICC_PROFILE') { found = true; break; }
+              }
+              i += 2 + len;
+            }
+            if (found) return { label: 'Embedded ICC found', detail: 'JPEG contains an ICC_PROFILE marker. The browser handles source decoding; this editor does not inspect the profile colourants or perform a custom ICC conversion.', kind: 'icc' };
+            return { label: 'No JPEG ICC marker', detail: 'No JPEG ICC_PROFILE APP2 marker was detected. This does not prove the image has no colour profile.', kind: 'unmarked' };
+          }
+          // PNG: inspect chunk names near the file header for iCCP or sRGB.
+          if (bytes[0] === 137 && bytes[1] === 80 && bytes[2] === 78 && bytes[3] === 71) {
+            let i = 8;
+            while (i + 12 <= bytes.length) {
+              const len = (bytes[i] * 0x1000000) + (bytes[i+1] << 16) + (bytes[i+2] << 8) + bytes[i+3];
+              const type = String.fromCharCode(...bytes.slice(i + 4, i + 8));
+              if (type === 'iCCP') return { label: 'Embedded ICC found', detail: 'PNG contains an iCCP chunk. The browser handles source decoding; this editor does not perform a custom ICC conversion.', kind: 'icc' };
+              if (type === 'sRGB') return { label: 'sRGB declared', detail: 'PNG contains an sRGB chunk. This matches the studio working/output canvas space.', kind: 'srgb' };
+              if (type === 'IEND' || len < 0 || i + 12 + len > bytes.length) break;
+              i += 12 + len;
+            }
+            return { label: 'No PNG profile chunk', detail: 'No iCCP or sRGB chunk was detected in the inspected PNG data.', kind: 'unmarked' };
+          }
+          return { label: 'Browser-managed / unknown', detail: 'This format is not inspected for embedded ICC markers by this panel. Browser image decoding may still apply colour management.', kind: 'unknown' };
+        } catch (_) {
+          return { label: 'Profile inspection unavailable', detail: 'The file could not be inspected for profile markers. Editing remains in the sRGB canvas pipeline.', kind: 'unknown' };
+        }
+      }
+
+      function updateColourManagementPanel(profile) {
+        const src = document.getElementById('colourSourceProfile');
+        const note = document.getElementById('colourProfileNote');
+        if (src) src.textContent = profile?.label || 'Awaiting photo';
+        if (note) note.textContent = profile?.detail || "Canvas pixel processing uses the browser sRGB 2D canvas pipeline.";
+      }
+
       function loadImageFromFile(file, onLoaded) {
         const objUrl = URL.createObjectURL(file);
         const img = new Image();
@@ -4172,7 +4254,8 @@ ${curveNodes}
           showToast('This photo is over 100 MB. Please use a smaller file for reliable mobile processing.');
           return;
         }
-        loadImageFromFile(file, (img) => {
+        loadImageFromFile(file, async (img) => {
+          const colourProfile = await inspectEmbeddedColourProfile(file);
           const id = `upload_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
           const cleanName = file.name.replace(/\.[^/.]+$/, '').trim() || 'Photo';
           const origW = img.naturalWidth || img.width || 0;
@@ -4180,10 +4263,12 @@ ${curveNodes}
           state.batchItems.push({
             id,
             label: cleanName.slice(0, 18),
-            imgEl: img
+            imgEl: img,
+            colourProfile
           });
           if (makeActive) {
             state.activeBatchId = id;
+            updateColourManagementPanel(colourProfile);
             const metaEl = document.getElementById('sceneMetaLabel');
             if (metaEl) {
               metaEl.textContent = origW && origH
@@ -4390,7 +4475,7 @@ ${curveNodes}
           a.click();
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1200);
-          showToast(`Exported ${filename} (${w}×${h}px)`);
+          showToast(`Exported ${filename} (${w}×${h}px) · sRGB canvas pipeline`);
           }, 'image/jpeg', 0.97);
         } catch (err) {
           showToast(err?.message || 'JPG export failed. Try a smaller image.');
@@ -5578,6 +5663,7 @@ ${curveNodes}
           });
         }
         mountAllSliders();
+        updateColourManagementPanel(null);
         restoreProjectAutosave();
         syncIdentityInputsFromState();
         renderPresetButtons();
@@ -5600,7 +5686,7 @@ ${curveNodes}
       }
     })();
   </script>
-<!-- AOMSAMUT XMP STUDIO V7.1 Studio Health & Performance -->
+<!-- AOMSAMUT XMP STUDIO V7.3 Professional Colour Management · V7.1 Studio Health & Performance retained -->
 <script>
 (function () {
   'use strict';
