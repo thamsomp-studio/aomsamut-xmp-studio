@@ -329,7 +329,7 @@
               Lightroom / Camera Raw
             </span>
           </div>
-          <p class="text-[11px] text-lab-muted truncate">35mm Film Stock &amp; Darkroom Preset Designer · V7.3 Colour Management · V7.2 Performance Engine · Photo Library · XMP Exporter</p>
+          <p class="text-[11px] text-lab-muted truncate">35mm Film Stock &amp; Darkroom Preset Designer · V7.4 Export & Metadata · V7.3 Colour Management · V7.2 Performance Engine · Photo Library · XMP Exporter</p>
         </div>
       </div>
 
@@ -673,6 +673,32 @@
           Zero Sliders
         </button>
       </div>
+
+      <!-- V7.5 Export Profiles + V7.4 Export & Metadata Integrity -->
+      <section id="exportIntegrityPanel" class="rounded-xl border border-lab-line bg-lab-surface p-3 space-y-3">
+        <div class="flex items-center justify-between gap-2"><div><h3 class="text-[11px] font-bold uppercase tracking-widest text-lab-ink">Export & Metadata</h3><p class="text-[10px] text-lab-muted mt-0.5">Reusable export profiles for web, social, print and custom output</p></div><span class="rounded-md border border-lab-accent/40 px-2 py-1 text-[9px] font-mono text-lab-accent">V7.5</span></div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <label class="text-[10px] text-lab-muted space-y-1">JPEG quality<select id="exportQuality" class="w-full rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-xs text-lab-ink"><option value="0.92">High · 92%</option><option value="0.97" selected>Very high · 97%</option><option value="1">Maximum · 100%</option><option value="0.85">Smaller · 85%</option></select></label>
+          <label class="text-[10px] text-lab-muted space-y-1">Max long edge<select id="exportMaxEdge" class="w-full rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-xs text-lab-ink"><option value="0">Original (up to safety limit)</option><option value="6000">6000 px</option><option value="4000">4000 px</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1600">1600 px</option></select></label>
+          <label class="text-[10px] text-lab-muted space-y-1 col-span-2">Export filename<input id="exportFilename" type="text" maxlength="90" value="AOMSAMUT_graded" class="w-full rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-xs text-lab-ink" /></label>
+          <div class="col-span-2 rounded-lg border border-lab-line bg-lab-bg/70 p-2 space-y-2">
+            <div class="flex items-center justify-between gap-2"><label for="exportProfileSelect" class="text-[10px] font-semibold text-lab-ink">Export profile</label><span class="text-[9px] text-lab-muted">V7.5</span></div>
+            <div class="flex gap-2">
+              <select id="exportProfileSelect" class="min-w-0 flex-1 rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-xs text-lab-ink">
+                <option value="quality">High Quality · Full Size</option>
+                <option value="web">Web · 2048 px</option>
+                <option value="social">Social · 1600 px</option>
+                <option value="print">Print · 4000 px</option>
+                <option value="compact">Compact · 2048 px</option>
+              </select>
+              <button id="saveExportProfileBtn" type="button" class="rounded-lg border border-lab-line px-2 py-1 text-[10px] text-lab-ink hover:border-lab-accent">Save custom</button>
+            </div>
+            <p id="exportProfileHint" class="text-[9px] leading-relaxed text-lab-muted">97% JPEG · original dimensions (subject to device safety limit). Profiles change export settings only, not your edit.</p>
+            <div class="flex justify-end"><button id="deleteExportProfileBtn" type="button" class="text-[9px] text-lab-muted underline hidden">Delete selected custom profile</button></div>
+          </div>
+        </div>
+        <div class="rounded-lg border border-lab-line bg-lab-bg/70 p-2 space-y-1"><div class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-lab-ink">Current image information</span><button id="refreshExportMetadata" type="button" class="text-[10px] text-lab-accent underline">Refresh</button></div><p id="exportMetadataInfo" class="text-[10px] leading-relaxed text-lab-muted">Load a photo, then refresh to inspect its dimensions and available browser image details.</p><p class="text-[9px] leading-relaxed text-lab-muted">Privacy: JPG export is re-encoded from canvas and normally removes original EXIF, GPS, IPTC and XMP metadata. This helps avoid sharing location data, but original camera metadata is not preserved. Keep your original file.</p></div>
+      </section>
 
       <!-- V7.3 Professional Colour Management -->
       <section id="colourManagementPanel" class="space-y-2 rounded-xl border border-lab-accent/30 bg-lab-panel/70 p-3" aria-label="Colour management">
@@ -4404,9 +4430,83 @@ ${curveNodes}
         showToast(`Exported ${filename}`);
       }
 
+      // V7.5 Export Profiles: reusable output settings, stored only in this browser.
+      (function initExportProfiles() {
+        const select = document.getElementById('exportProfileSelect');
+        const quality = document.getElementById('exportQuality');
+        const edge = document.getElementById('exportMaxEdge');
+        const filename = document.getElementById('exportFilename');
+        const hint = document.getElementById('exportProfileHint');
+        const saveBtn = document.getElementById('saveExportProfileBtn');
+        const deleteBtn = document.getElementById('deleteExportProfileBtn');
+        if (!select || !quality || !edge || !filename) return;
+        const builtins = {
+          quality: { label: 'High Quality · Full Size', q: '0.97', edge: '0', base: 'AOMSAMUT_graded', hint: '97% JPEG · original dimensions (subject to device safety limit).' },
+          web: { label: 'Web · 2048 px', q: '0.92', edge: '2048', base: 'AOMSAMUT_web', hint: '92% JPEG · maximum long edge 2048 px. Suitable for many website images.' },
+          social: { label: 'Social · 1600 px', q: '0.92', edge: '1600', base: 'AOMSAMUT_social', hint: '92% JPEG · maximum long edge 1600 px. A smaller share-friendly export.' },
+          print: { label: 'Print · 4000 px', q: '1', edge: '4000', base: 'AOMSAMUT_print', hint: '100% JPEG · maximum long edge 4000 px. Not a substitute for a print colour-managed proof.' },
+          compact: { label: 'Compact · 2048 px', q: '0.85', edge: '2048', base: 'AOMSAMUT_compact', hint: '85% JPEG · maximum long edge 2048 px for smaller files.' }
+        };
+        const storageKey = 'aomsamut_v75_export_profiles';
+        let customs = {};
+        try { customs = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch (_) { customs = {}; }
+        function refreshOptions() {
+          Array.from(select.querySelectorAll('option[data-custom="1"]')).forEach(o => o.remove());
+          Object.keys(customs).forEach(key => {
+            const opt = document.createElement('option'); opt.value = 'custom:' + key; opt.textContent = customs[key].label; opt.dataset.custom = '1'; select.appendChild(opt);
+          });
+        }
+        function apply(key) {
+          const item = key.startsWith('custom:') ? customs[key.slice(7)] : builtins[key];
+          if (!item) return;
+          quality.value = item.q; edge.value = item.edge; filename.value = item.base;
+          if (hint) hint.textContent = item.hint || `${Math.round(Number(item.q) * 100)}% JPEG · max long edge ${item.edge === '0' ? 'original' : item.edge + ' px'}.`;
+          if (deleteBtn) deleteBtn.classList.toggle('hidden', !key.startsWith('custom:'));
+        }
+        select.addEventListener('change', () => apply(select.value));
+        saveBtn?.addEventListener('click', () => {
+          const name = window.prompt('Name this export profile:');
+          if (!name || !name.trim()) return;
+          const key = name.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '_').slice(0, 32) || 'custom';
+          customs[key] = { label: name.trim().slice(0, 40), q: quality.value, edge: edge.value, base: filename.value || 'AOMSAMUT_custom', hint: `${Math.round(Number(quality.value) * 100)}% JPEG · max long edge ${edge.value === '0' ? 'original' : edge.value + ' px'}.` };
+          try { localStorage.setItem(storageKey, JSON.stringify(customs)); } catch (_) { if (hint) hint.textContent = 'Could not save: browser storage may be full or blocked.'; return; }
+          refreshOptions(); select.value = 'custom:' + key; apply(select.value);
+          if (hint) hint.textContent = 'Custom profile saved in this browser only. It is not included in exported photos or synced to other devices.';
+        });
+        deleteBtn?.addEventListener('click', () => {
+          if (!select.value.startsWith('custom:')) return;
+          const key = select.value.slice(7);
+          if (!window.confirm('Delete this saved export profile?')) return;
+          delete customs[key];
+          try { localStorage.setItem(storageKey, JSON.stringify(customs)); } catch (_) {}
+          refreshOptions(); select.value = 'quality'; apply('quality');
+        });
+        refreshOptions(); select.value = 'quality'; apply('quality');
+      })();
+
+      function refreshExportMetadata() {
+        const target = document.getElementById('exportMetadataInfo');
+        if (!target) return;
+        const img = getActiveSourceImage();
+        if (!img) { target.textContent = 'No active source photo. Load or select a photo, then refresh.'; return; }
+        const w = img.naturalWidth || img.width || 0;
+        const h = img.naturalHeight || img.height || 0;
+        const pixels = w * h;
+        const megapixels = pixels ? (pixels / 1000000).toFixed(1) : '—';
+        const src = img.currentSrc || img.src || '';
+        let format = 'Browser-decoded image';
+        if (/\.jpe?g(?:[?#]|$)/i.test(src)) format = 'JPEG';
+        else if (/\.png(?:[?#]|$)/i.test(src)) format = 'PNG';
+        else if (/\.webp(?:[?#]|$)/i.test(src)) format = 'WebP';
+        target.textContent = `${w} × ${h} px · ${megapixels} MP · ${format}. EXIF/GPS fields are not reliably exposed by the browser image element.`;
+      }
+      document.getElementById('refreshExportMetadata')?.addEventListener('click', refreshExportMetadata);
+      document.getElementById('exportJpgBtn')?.addEventListener('click', refreshExportMetadata);
+
       function exportCurrentGradedJpg() {
         const eff = computeEffectiveState(state);
-        const filename = `${slugifyFilename(eff.name)}_graded.jpg`;
+        const exportBase = (document.getElementById('exportFilename')?.value || `${slugifyFilename(eff.name)}_graded`).trim();
+        const filename = `${slugifyFilename(exportBase)}.jpg`;
         const activeImg = getActiveSourceImage();
 
         let srcCanvas = document.getElementById('previewCanvas');
@@ -4418,7 +4518,9 @@ ${curveNodes}
           // Keep peak canvas/image-buffer memory manageable; retain aspect ratio up to 16 MP.
           const isPhone = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
           const maxPixels = isPhone ? 8000000 : 16000000;
-          const scale = Math.min(1, Math.sqrt(maxPixels / (origW * origH)));
+          const requestedEdge = Math.max(0, Number(document.getElementById('exportMaxEdge')?.value || 0));
+          const edgeScale = requestedEdge > 0 ? requestedEdge / Math.max(origW, origH) : 1;
+          const scale = Math.min(1, edgeScale, Math.sqrt(maxPixels / (origW * origH)));
           const outW = Math.max(2, Math.round(origW * scale));
           const outH = Math.max(2, Math.round(origH * scale));
           const fullRaw = document.createElement('canvas');
@@ -4476,7 +4578,7 @@ ${curveNodes}
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1200);
           showToast(`Exported ${filename} (${w}×${h}px) · sRGB canvas pipeline`);
-          }, 'image/jpeg', 0.97);
+          }, 'image/jpeg', Math.min(1, Math.max(0.5, Number(document.getElementById('exportQuality')?.value || 0.97))));
         } catch (err) {
           showToast(err?.message || 'JPG export failed. Try a smaller image.');
         }
