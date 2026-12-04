@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- AOMSAMUT XMP STUDIO V3 · Reference Match 2.0 build -->
+<!-- AOMSAMUT XMP STUDIO V7.1 Studio Health & Performance · based on V6.7 -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOMSAMUT XMP STUDIO V3 · Reference Lab</title>
+  <title>AOMSAMUT XMP STUDIO V7.1 Studio Health & Performance</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -329,11 +329,14 @@
               Lightroom / Camera Raw
             </span>
           </div>
-          <p class="text-[11px] text-lab-muted truncate">35mm Film Stock &amp; Darkroom Preset Designer · V3 Reference Match 2.0 · Film Image Engine · XMP Exporter</p>
+          <p class="text-[11px] text-lab-muted truncate">35mm Film Stock &amp; Darkroom Preset Designer · V7.1 Studio Health & Performance · Photo Library · Keyboard Shortcuts · XMP Exporter</p>
         </div>
       </div>
 
       <div class="flex items-center flex-wrap gap-1.5">
+        <button id="studioHealthBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-accent border border-lab-accent/40 transition flex items-center gap-1.5 whitespace-nowrap" title="Run local compatibility and studio health checks">
+          <span>Studio Check</span>
+        </button>
         <button id="undoBtn" type="button" disabled title="Undo (Ctrl/Cmd+Z)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card disabled:opacity-40 disabled:pointer-events-none text-lab-ink border border-lab-line transition flex items-center gap-1 whitespace-nowrap">
           <span>Undo</span>
           <span id="undoCountBadge" class="font-mono text-[10px] text-lab-muted">0</span>
@@ -353,8 +356,18 @@
         <button id="exportJsonBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition flex items-center gap-1.5 whitespace-nowrap">
           <span>Export .JSON</span>
         </button>
+        <button id="saveProjectBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition flex items-center gap-1.5 whitespace-nowrap" title="Save a complete editable project file">
+          <span>Save Project</span>
+        </button>
+        <button id="openProjectBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition flex items-center gap-1.5 whitespace-nowrap" title="Open a saved studio project">
+          <span>Open Project</span>
+        </button>
+        <input id="openProjectInput" type="file" accept=".aomsamut.json,.json,application/json" class="hidden" />
         <button id="exportJpgBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition flex items-center gap-1.5 whitespace-nowrap">
           <span>Export .JPG</span>
+        </button>
+        <button id="exportBatchJpgBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-accent border border-lab-accent/40 transition flex items-center gap-1.5 whitespace-nowrap" title="Export all loaded batch photos using the current look">
+          <span>Batch JPGs (.ZIP)</span>
         </button>
         <button id="saveCustomPresetBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition flex items-center gap-1.5 whitespace-nowrap">
           <span>+ Save Custom</span>
@@ -369,6 +382,21 @@
     </div>
   </header>
 
+  <!-- V7.1 Studio Health panel -->
+  <section id="studioHealthPanel" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="studioHealthTitle">
+    <div class="max-w-2xl mx-auto mt-4 sm:mt-10 rounded-2xl border border-lab-line bg-lab-surface shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-lab-line">
+        <div><h2 id="studioHealthTitle" class="text-sm font-semibold text-lab-ink">Studio Health Check</h2><p class="text-[11px] text-lab-muted">Local checks only · no photographs are uploaded</p></div>
+        <button id="studioHealthClose" type="button" class="rounded-lg border border-lab-line px-3 py-1.5 text-xs text-lab-ink">Close</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2"><p id="studioHealthSummary" class="text-xs text-lab-muted">Run checks to inspect browser compatibility and studio components.</p><button id="studioHealthRun" type="button" class="rounded-xl bg-lab-accent px-3 py-2 text-xs font-semibold text-white">Run checks</button></div>
+        <div id="studioHealthResults" class="space-y-2" aria-live="polite"><p class="text-xs text-lab-muted">Checks include essential controls, canvas, file APIs, browser storage and export capabilities.</p></div>
+        <p class="text-[10px] leading-relaxed text-lab-muted border-t border-lab-line pt-3">A passed check confirms that a browser capability is present; it does not prove every editing or export workflow works correctly. For large photographs, available memory varies by device and browser.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Toast / Status Banner -->
   <div id="statusToast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl bg-lab-panel border border-lab-accent/60 px-4 py-3 text-xs text-lab-ink shadow-2xl flex items-start gap-2.5">
     <span class="mt-0.5 w-2 h-2 rounded-full bg-lab-accent shrink-0"></span>
@@ -376,7 +404,16 @@
   </div>
 
   <!-- Main 3-Column Darkroom Workspace -->
-  <main class="flex-1 min-h-0 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:overflow-hidden">
+  <main id="studioWorkspace" class="flex-1 min-h-0 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:overflow-hidden">
+    <div id="workspaceToolbar" class="lg:col-span-12 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-lab-line bg-lab-surface px-3 py-2">
+      <div class="flex items-center gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-muted">Workspace</span><span id="workspaceModeLabel" class="text-[10px] text-lab-accent font-mono">FULL DESK</span></div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="toggleLibraryPanelBtn" type="button" aria-pressed="true" class="px-2.5 py-1.5 rounded-lg text-[10px] font-medium bg-lab-panel border border-lab-line hover:border-lab-accent">Film Library</button>
+        <button id="toggleControlsPanelBtn" type="button" aria-pressed="true" class="px-2.5 py-1.5 rounded-lg text-[10px] font-medium bg-lab-panel border border-lab-line hover:border-lab-accent">Adjustments</button>
+        <button id="resetWorkspaceBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[10px] font-medium bg-lab-panel border border-lab-line hover:border-lab-accent">Reset Layout</button>
+        <button id="showShortcutsBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[10px] font-semibold text-lab-accent bg-lab-panel border border-lab-accent/40" title="Keyboard shortcuts (?)">Shortcuts ?</button>
+      </div>
+    </div>
 
     <!-- LEFT COLUMN: Preset Library (Starters + 35mm Film Stocks + Saved Custom) -->
     <aside id="filmLibrary" aria-label="Film Stock Library" class="lg:col-span-3 min-h-0 lg:h-full rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-3.5 lg:overflow-y-auto overscroll-contain">
@@ -394,10 +431,11 @@
       </div>
 
       <!-- Category Filter Tabs -->
-      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-lab-bg border border-lab-line text-[11px] font-medium">
-        <button type="button" data-lib-tab="all" class="lib-tab py-1.5 px-1.5 rounded-lg bg-lab-accent text-white transition whitespace-nowrap">All</button>
-        <button type="button" data-lib-tab="starters" class="lib-tab py-1.5 px-1.5 rounded-lg text-lab-muted hover:text-lab-ink transition whitespace-nowrap">Starters</button>
-        <button type="button" data-lib-tab="stocks" class="lib-tab py-1.5 px-1.5 rounded-lg text-lab-muted hover:text-lab-ink transition whitespace-nowrap">35mm Stocks</button>
+      <div class="grid grid-cols-4 gap-1.5 p-1 rounded-xl bg-lab-bg border border-lab-line text-[11px] font-medium">
+        <button type="button" data-lib-tab="all" class="lib-tab py-1.5 px-1 rounded-lg bg-lab-accent text-white transition whitespace-nowrap">All</button>
+        <button type="button" data-lib-tab="starters" class="lib-tab py-1.5 px-1 rounded-lg text-lab-muted hover:text-lab-ink transition whitespace-nowrap">Starters</button>
+        <button type="button" data-lib-tab="stocks" class="lib-tab py-1.5 px-1 rounded-lg text-lab-muted hover:text-lab-ink transition whitespace-nowrap">Stocks</button>
+        <button type="button" data-lib-tab="favorites" class="lib-tab py-1.5 px-1 rounded-lg text-lab-muted hover:text-lab-ink transition whitespace-nowrap">★ Saved</button>
       </div>
 
       <!-- Preset Search & Tag Filter -->
@@ -433,7 +471,7 @@
       <!-- Film Stocks Section -->
       <div id="stocksSection" class="space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-[10px] font-mono uppercase tracking-widest text-lab-muted">35mm Film Stocks</span>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-lab-muted">35mm Film Stocks · V5.3 Profiles</span>
           <span class="text-[10px] font-mono text-lab-muted">17</span>
         </div>
         <div id="stocksList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5"></div>
@@ -441,7 +479,7 @@
     </aside>
 
     <!-- CENTER COLUMN: Live Photo Preview Stage + Split Slider + XMP Inspector -->
-    <section class="lg:col-span-5 min-h-0 lg:h-full flex flex-col gap-4 lg:overflow-y-auto overscroll-contain pr-0.5">
+    <section id="previewPanel" class="lg:col-span-5 min-h-0 lg:h-full flex flex-col gap-4 lg:overflow-y-auto overscroll-contain pr-0.5">
       <div class="rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-3">
         <!-- View Mode, Render Quality & Upload Bar -->
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -459,7 +497,8 @@
             <button id="uploadPhotoTriggerBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line cursor-pointer transition whitespace-nowrap">
               Upload Photo(s)
             </button>
-            <input id="customPhotoInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif" multiple class="hidden" />
+            <button id="rawWorkflowBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-lab-accent/10 hover:bg-lab-accent/20 text-lab-accent border border-lab-accent/40 transition whitespace-nowrap" title="RAW and DNG compatibility information">RAW / DNG</button>
+            <input id="customPhotoInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.dng,.cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.3fr,.fff,.iiq,.rwl,.erf,.kdc,.dcr,.mos,.mrw,.x3f" multiple class="hidden" />
           </div>
         </div>
 
@@ -519,7 +558,10 @@
         <!-- 4-Up Grid Stock Selector Bar -->
         <div id="grid4StockSelector" class="hidden flex-wrap items-center justify-between gap-2 bg-lab-panel/70 border border-lab-line rounded-xl px-3 py-2 text-[10px] font-mono">
           <span class="text-lab-accent uppercase tracking-wider">4-Up Stock Comparison · Click a tile to load</span>
-          <div id="grid4SlotSelects" class="flex flex-wrap items-center gap-1.5"></div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div id="grid4SlotSelects" class="flex flex-wrap items-center gap-1.5"></div>
+            <button id="grid4UseCurrentBtn" type="button" class="rounded bg-lab-accent px-2 py-1 text-[10px] font-semibold text-white">Put current look in slot 1</button>
+          </div>
         </div>
 
         <!-- Batch Film Strip & Contact Sheet Exporter -->
@@ -539,7 +581,36 @@
             </div>
           </div>
           <div id="batchStripContainer" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+          <div class="flex flex-wrap items-center gap-2 rounded-lg border border-lab-line bg-lab-panel/50 p-2">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-lab-muted">Batch workflow</span>
+            <button id="copyBatchLookBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-medium bg-lab-card border border-lab-line text-lab-ink hover:border-lab-accent">Copy current adjustments</button>
+            <button id="pasteBatchLookBtn" type="button" disabled class="px-2.5 py-1 rounded-lg text-[10px] font-medium bg-lab-card border border-lab-line text-lab-ink hover:border-lab-accent disabled:opacity-40">Paste adjustments</button>
+            <label class="flex items-center gap-1.5 text-[10px] text-lab-muted">Export name
+              <input id="batchNameTemplate" type="text" maxlength="70" value="AOMSAMUT_{index}_{name}" aria-label="Batch export filename template" class="w-44 rounded-md border border-lab-line bg-lab-bg px-2 py-1 text-[10px] text-lab-ink outline-none focus:border-lab-accent" />
+            </label>
+            <span class="text-[9px] text-lab-muted">Tokens: {index}, {name}</span>
+          </div>
         </div>
+
+        <!-- V7.0 Integrated Photo Library: metadata backup and restore; image files remain in the current session -->
+        <section id="photoLibraryPanel" class="space-y-2 rounded-xl border border-lab-line bg-lab-panel/45 p-3" aria-label="Photo Library">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><h3 class="text-xs font-semibold tracking-wide text-lab-ink">PHOTO LIBRARY</h3><p class="text-[9px] text-lab-muted">Organise uploaded photos in this browser session</p></div>
+            <span id="photoLibraryCount" class="text-[10px] font-mono text-lab-accent">0 photos</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="photoLibraryExportBtn" type="button" class="rounded-lg border border-lab-line bg-lab-bg px-2.5 py-1.5 text-[10px] text-lab-ink hover:border-lab-accent">Export library backup</button>
+            <button id="photoLibraryImportBtn" type="button" class="rounded-lg border border-lab-line bg-lab-bg px-2.5 py-1.5 text-[10px] text-lab-ink hover:border-lab-accent">Restore library backup</button>
+            <input id="photoLibraryImportFile" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="photoLibrarySearch" type="search" placeholder="Search photo names…" aria-label="Search photo library" class="min-w-[140px] flex-1 rounded-lg border border-lab-line bg-lab-bg px-2.5 py-1.5 text-[11px] text-lab-ink outline-none focus:border-lab-accent" />
+            <select id="photoLibraryCollectionFilter" aria-label="Filter collection" class="rounded-lg border border-lab-line bg-lab-bg px-2 py-1.5 text-[11px] text-lab-ink"><option value="all">All collections</option><option value="Unsorted">Unsorted</option><option value="Favourites">Favourites</option><option value="Travel">Travel</option><option value="Portraits">Portraits</option><option value="Nature">Nature</option><option value="Other">Other</option></select>
+            <button id="photoLibraryFavFilter" type="button" aria-pressed="false" class="rounded-lg border border-lab-line bg-lab-bg px-2.5 py-1.5 text-[10px] text-lab-muted">★ Favourites</button>
+          </div>
+          <div id="photoLibraryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2"><p class="col-span-full text-[10px] text-lab-muted">Upload photos to start your library.</p></div>
+          <p class="text-[9px] text-lab-muted">Ratings, favourites and collections are saved locally. Export a library backup to move this metadata to another browser. Photo files are not included; reload them after reopening the page.</p>
+        </section>
 
         <!-- Active Preset Summary Footer -->
         <div class="flex items-start justify-between gap-3 pt-1 border-t border-lab-line/80">
@@ -584,11 +655,15 @@
           </div>
         </div>
         <pre id="xmpCodeOutput" class="h-60 overflow-auto rounded-xl bg-lab-bg border border-lab-line p-3 text-[11px] font-mono leading-relaxed text-[#d4d4dc] whitespace-pre"></pre>
+        <div id="xmpCompatibilityReport" class="rounded-xl border border-lab-line bg-lab-bg/70 p-3 space-y-2" aria-live="polite">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">XMP compatibility check</div>
+          <p class="text-[11px] text-lab-muted">Checking exported settings…</p>
+        </div>
       </div>
     </section>
 
     <!-- RIGHT COLUMN: Darkroom & Lightroom Parameter Controls -->
-    <aside class="lg:col-span-4 min-h-0 lg:h-full rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-4 lg:overflow-y-auto overscroll-contain">
+    <aside id="adjustmentsPanel" class="lg:col-span-4 min-h-0 lg:h-full rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-4 lg:overflow-y-auto overscroll-contain">
       <div class="flex items-center justify-between border-b border-lab-line pb-3">
         <div>
           <h2 class="text-xs font-bold uppercase tracking-widest text-lab-ink">Preset &amp; Darkroom Controls</h2>
@@ -713,6 +788,34 @@
         <div id="grainSlidersContainer" class="space-y-2.5"></div>
       </div>
 
+      <!-- V5 Professional Colour Lab -->
+      <div class="space-y-2.5 bg-lab-panel/70 border border-lab-accent/40 rounded-xl p-3">
+        <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V5 · Professional Colour Grading</span><span class="text-[9px] font-mono text-lab-muted">3-zone wheels</span></div>
+        <p class="text-[10px] leading-relaxed text-lab-muted">Separate colour tint controls for shadows, midtones and highlights. Set saturation above zero to apply each hue.</p>
+        <div id="v5ColourSlidersContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- V5.5 Skin Tone Protection -->
+      <div class="space-y-2.5 bg-lab-panel/70 border border-lab-accent/40 rounded-xl p-3">
+        <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V5.5 · Skin Tone Protection</span><span class="text-[9px] font-mono text-lab-muted">Selective grading</span></div>
+        <p class="text-[10px] leading-relaxed text-lab-muted">Reduces the effect of the three-zone colour grade on likely skin-coloured areas. This is a colour-range estimate, not face detection.</p>
+        <div id="v55SkinSlidersContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- V5.7 Professional Export: batch graded JPG ZIP -->
+      <div class="space-y-2.5 bg-lab-panel/70 border border-lab-accent/40 rounded-xl p-3">
+        <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V5.6 · Film Character</span><span class="text-[9px] font-mono text-lab-muted">Bloom + grain texture</span></div>
+        <p class="text-[10px] leading-relaxed text-lab-muted">Soft highlight bloom and adjustable grain texture. These are creative raster effects and are baked into JPG exports; they are not fully represented by standard Lightroom XMP controls.</p>
+        <div id="v56FilmSlidersContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- V6.4 Film Response Controls -->
+      <div class="space-y-2.5 bg-lab-panel/70 border border-lab-accent/40 rounded-xl p-3">
+        <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V6.4 · Film Response Engine</span><span class="text-[9px] font-mono text-lab-muted">Colour + density response</span></div>
+        <p class="text-[10px] leading-relaxed text-lab-muted">Creative film-response controls for lifted toe, highlight colour compression and subtle channel interaction. These are adjustable looks, not laboratory film-stock emulations.</p>
+        <div id="v64FilmResponseSlidersContainer" class="space-y-2.5"></div>
+      </div>
+
       <!-- V3 Film Image Engine -->
       <div class="space-y-2.5 bg-lab-panel/70 border border-lab-accent/40 rounded-xl p-3">
         <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V3 · Film Image Engine</span><span class="text-[9px] font-mono text-lab-muted">Preview + JPG render</span></div>
@@ -772,12 +875,50 @@
         </div>
 
         <canvas id="toneCurveCanvas" width="320" height="170" class="w-full h-40 rounded-lg bg-lab-bg border border-lab-line cursor-crosshair touch-none"></canvas>
-        <p class="text-[10px] text-lab-muted">Click curve to add point · Drag point to shape · Right-click point to remove</p>
+        <div class="grid grid-cols-3 gap-2 rounded-lg border border-lab-line bg-lab-bg/70 p-2" aria-label="Selected tone curve point controls">
+          <div class="col-span-3 flex items-center justify-between"><span class="text-[10px] font-mono uppercase tracking-wider text-lab-muted">Selected point · precise values</span><span id="curvePointIndex" class="text-[10px] font-mono text-lab-accent">Point 1 / 2</span></div>
+          <label class="text-[10px] text-lab-muted">Input X <input id="curvePointX" type="number" min="0" max="100" step="1" value="0" class="mt-1 w-full rounded-md border border-lab-line bg-lab-panel px-2 py-1.5 text-xs text-lab-ink" /></label>
+          <label class="text-[10px] text-lab-muted">Output Y <input id="curvePointY" type="number" min="0" max="100" step="1" value="0" class="mt-1 w-full rounded-md border border-lab-line bg-lab-panel px-2 py-1.5 text-xs text-lab-ink" /></label>
+          <button id="curvePointDelete" type="button" class="self-end rounded-md border border-lab-line px-2 py-1.5 text-[10px] text-lab-muted hover:text-lab-ink">Remove point</button>
+        </div>
+        <p class="text-[10px] text-lab-muted">Click curve to add/select · Drag point to shape · Right-click or Remove point to delete. Endpoint input positions are locked.</p>
 
         <div id="curveSlidersContainer" class="space-y-2.5 pt-1 border-t border-lab-line/60"></div>
       </div>
     </aside>
   </main>
+
+  <div id="shortcutsDialog" class="hidden fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm p-4 items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+    <div class="w-full max-w-md rounded-2xl border border-lab-line bg-lab-surface p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-4"><h2 id="shortcutsTitle" class="text-sm font-bold uppercase tracking-widest">Keyboard Shortcuts</h2><button id="closeShortcutsBtn" type="button" class="rounded-lg border border-lab-line bg-lab-panel px-3 py-1.5 text-xs">Close · Esc</button></div>
+      <div class="space-y-2 text-xs">
+        <div class="flex justify-between gap-4"><span class="text-lab-muted">Undo / Redo</span><kbd>⌘/Ctrl + Z</kbd><span class="text-lab-muted">Redo: Shift+Z or Y</span></div>
+        <div class="flex justify-between gap-4"><span class="text-lab-muted">Toggle Film Library</span><kbd>⌘/Ctrl + 1</kbd></div>
+        <div class="flex justify-between gap-4"><span class="text-lab-muted">Toggle Adjustments</span><kbd>⌘/Ctrl + 2</kbd></div>
+        <div class="flex justify-between gap-4"><span class="text-lab-muted">Reset Workspace Layout</span><kbd>⌘/Ctrl + 0</kbd></div>
+        <div class="flex justify-between gap-4"><span class="text-lab-muted">Before / After</span><kbd>Space</kbd></div>
+        <div class="flex justify-between gap-4"><span class="text-lab-muted">Reset to Base Preset</span><kbd>R</kbd></div>
+        <div class="flex justify-between gap-4"><span class="text-lab-muted">Show Shortcuts</span><kbd>?</kbd></div>
+      </div>
+      <p class="mt-4 text-[10px] text-lab-muted">Shortcuts are disabled while typing in text fields. On Mac, use Command; on Windows/Linux, use Ctrl.</p>
+    </div>
+  </div>
+
+  <div id="rawWorkflowModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 p-4" role="dialog" aria-modal="true" aria-labelledby="rawWorkflowTitle">
+    <div class="w-full max-w-xl rounded-2xl border border-lab-line bg-lab-card shadow-2xl overflow-hidden">
+      <div class="flex items-start justify-between gap-3 p-5 border-b border-lab-line">
+        <div><p class="text-[10px] uppercase tracking-[.2em] text-lab-accent font-semibold">V6.5 · RAW workflow bridge</p><h2 id="rawWorkflowTitle" class="text-lg font-semibold text-lab-ink mt-1">RAW &amp; DNG compatibility</h2><p class="text-xs text-lab-muted mt-1">A transparent workflow guide — not a fake RAW decoder.</p></div>
+        <button id="rawWorkflowClose" type="button" class="rounded-lg px-3 py-1.5 text-sm border border-lab-line text-lab-ink hover:bg-lab-panel" aria-label="Close">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-sm text-lab-ink">
+        <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3"><p class="font-semibold text-amber-300">Important limitation</p><p class="text-xs text-lab-muted mt-1">This browser build does not yet contain a LibRaw-class decoder. Selecting a camera RAW file will not silently convert it or treat it as a normal photo. The original RAW data remains untouched.</p></div>
+        <div><p class="font-semibold">RAW formats recognised</p><p class="text-xs text-lab-muted mt-1">Adobe DNG, Canon CR2 / CR3, Nikon NEF / NRW, Sony ARW / SRF / SR2, Fujifilm RAF, Olympus ORF, Panasonic RW2, Pentax PEF and several other common RAW extensions.</p></div>
+        <div><p class="font-semibold">Recommended workflow today</p><ol class="list-decimal pl-5 mt-2 space-y-1 text-xs text-lab-muted"><li>Develop the RAW file in a RAW-capable application such as darktable, RawTherapee, Lightroom or your camera manufacturer's software.</li><li>Export a 16-bit TIFF when available, preferably in a wide-gamut colour space, with sharpening and noise reduction kept neutral if you want to shape them here.</li><li>Open that TIFF in AOMSAMUT Studio for the film look, colour grading, frame effects and JPG export.</li><li>Keep the original RAW and its XMP sidecar together as your source archive.</li></ol></div>
+        <p data-raw-status class="text-[11px] text-lab-muted border-t border-lab-line pt-3">V6.5 adds RAW file recognition and a safe hand-off workflow. Direct sensor decoding, demosaicing, camera-matrix colour, white-balance recovery and highlight reconstruction are not yet implemented.</p>
+      </div>
+      <div class="flex justify-end p-4 border-t border-lab-line"><button id="rawWorkflowDone" type="button" class="px-4 py-2 rounded-xl bg-lab-accent text-white text-xs font-semibold">Got it</button></div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -951,6 +1092,8 @@
             VignetteAmount: -10, VignetteMidpoint: 50,
             SplitToningShadowHue: 36, SplitToningShadowSaturation: 14,
             SplitToningHighlightHue: 44, SplitToningHighlightSaturation: 24, SplitToningBalance: 10,
+            V3Halation: 3, V3HalationThreshold: 88, V3HighlightRollOff: 54, V3HighlightWarmth: 66,
+            
             ParametricShadows: 10, ParametricMidtones: 5, ParametricHighlights: -5, ParametricShadowSplit: 25, ParametricHighlightSplit: 75
           }
         },
@@ -987,6 +1130,8 @@
             VignetteAmount: -8, VignetteMidpoint: 50,
             SplitToningShadowHue: 165, SplitToningShadowSaturation: 10,
             SplitToningHighlightHue: 46, SplitToningHighlightSaturation: 14, SplitToningBalance: 4,
+            V3Halation: 1, V3HalationThreshold: 90, V3HighlightRollOff: 58, V3HighlightWarmth: 44,
+            
             ParametricShadows: 10, ParametricMidtones: 2, ParametricHighlights: -6, ParametricShadowSplit: 25, ParametricHighlightSplit: 75
           }
         },
@@ -1023,6 +1168,8 @@
             VignetteAmount: -8, VignetteMidpoint: 52,
             SplitToningShadowHue: 28, SplitToningShadowSaturation: 10,
             SplitToningHighlightHue: 44, SplitToningHighlightSaturation: 18, SplitToningBalance: 8,
+            V3Halation: 2, V3HalationThreshold: 90, V3HighlightRollOff: 68, V3HighlightWarmth: 56,
+            
             ParametricShadows: 14, ParametricMidtones: 4, ParametricHighlights: -8, ParametricShadowSplit: 26, ParametricHighlightSplit: 74
           }
         },
@@ -1077,6 +1224,8 @@
             VignetteAmount: -10, VignetteMidpoint: 50,
             SplitToningShadowHue: 210, SplitToningShadowSaturation: 10,
             SplitToningHighlightHue: 40, SplitToningHighlightSaturation: 16, SplitToningBalance: -2,
+            V3Halation: 1, V3HalationThreshold: 92, V3HighlightRollOff: 46, V3HighlightWarmth: 42,
+            
             ParametricShadows: 2, ParametricMidtones: 6, ParametricHighlights: -4, ParametricShadowSplit: 25, ParametricHighlightSplit: 75
           }
         },
@@ -1095,6 +1244,8 @@
             VignetteAmount: -16, VignetteMidpoint: 46,
             SplitToningShadowHue: 204, SplitToningShadowSaturation: 24,
             SplitToningHighlightHue: 34, SplitToningHighlightSaturation: 26, SplitToningBalance: -4,
+            V3Halation: 38, V3HalationThreshold: 72, V3HighlightRollOff: 62, V3HighlightWarmth: 78,
+            
             ParametricShadows: 10, ParametricMidtones: 4, ParametricHighlights: -8, ParametricShadowSplit: 25, ParametricHighlightSplit: 75
           }
         },
@@ -1113,6 +1264,8 @@
             VignetteAmount: -14, VignetteMidpoint: 48,
             SplitToningShadowHue: 220, SplitToningShadowSaturation: 16,
             SplitToningHighlightHue: 46, SplitToningHighlightSaturation: 14, SplitToningBalance: -6,
+            V3Halation: 0, V3HalationThreshold: 92, V3HighlightRollOff: 38, V3HighlightWarmth: 34,
+            
             ParametricShadows: -6, ParametricMidtones: 6, ParametricHighlights: -2, ParametricShadowSplit: 25, ParametricHighlightSplit: 75
           }
         },
@@ -1295,13 +1448,44 @@
         { key: 'V3HighlightWarmth', label: 'Highlight Warmth', min: 0, max: 100, step: 1, decimals: 0 }
       ];
 
+      const V56_FILM_SLIDERS = [
+        { key: 'V56BloomAmount', label: 'Soft Bloom Amount', min: 0, max: 100, step: 1, decimals: 0 },
+        { key: 'V56BloomThreshold', label: 'Bloom Highlight Threshold', min: 40, max: 98, step: 1, decimals: 0 },
+        { key: 'V56BloomSoftness', label: 'Bloom Spread', min: 5, max: 100, step: 1, decimals: 0 },
+        { key: 'V56GrainSoftness', label: 'Grain Texture Softness', min: 0, max: 100, step: 1, decimals: 0 }
+      ];
+
+      const V64_FILM_RESPONSE_SLIDERS = [
+        { key: 'V64ToeLift', label: 'Film Toe Lift', min: 0, max: 40, step: 1, decimals: 0 },
+        { key: 'V64HighlightChroma', label: 'Highlight Colour Compression', min: 0, max: 100, step: 1, decimals: 0 },
+        { key: 'V64ChannelBlend', label: 'Channel Interaction', min: 0, max: 30, step: 1, decimals: 0 },
+        { key: 'V64PrintDensity', label: 'Print Density', min: 0, max: 100, step: 1, decimals: 0 }
+      ];
+
+      const V5_COLOUR_SLIDERS = [
+        { key: 'V5ShadowHue', label: 'Shadow Colour Hue', min: 0, max: 360, step: 1, decimals: 0, suffix: '°' },
+        { key: 'V5ShadowSat', label: 'Shadow Colour Strength', min: 0, max: 100, step: 1, decimals: 0 },
+        { key: 'V5MidHue', label: 'Midtone Colour Hue', min: 0, max: 360, step: 1, decimals: 0, suffix: '°' },
+        { key: 'V5MidSat', label: 'Midtone Colour Strength', min: 0, max: 100, step: 1, decimals: 0 },
+        { key: 'V5HighlightHue', label: 'Highlight Colour Hue', min: 0, max: 360, step: 1, decimals: 0, suffix: '°' },
+        { key: 'V5HighlightSat', label: 'Highlight Colour Strength', min: 0, max: 100, step: 1, decimals: 0 }
+      ];
+
+      const V55_SKIN_SLIDERS = [
+        { key: 'V55SkinProtect', label: 'Protect Skin Tones', min: 0, max: 100, step: 1, decimals: 0 }
+      ];
+
       const ALL_SLIDERS = [
         ...BASIC_SLIDERS,
         ...GRAIN_SLIDERS,
         ...SPLIT_SLIDERS,
         ...LUMA_BALANCE_SLIDERS,
         ...CURVE_SLIDERS,
-        ...V3_FILM_SLIDERS
+        ...V3_FILM_SLIDERS,
+        ...V56_FILM_SLIDERS,
+        ...V64_FILM_RESPONSE_SLIDERS,
+        ...V5_COLOUR_SLIDERS,
+        ...V55_SKIN_SLIDERS
       ];
 
 
@@ -1311,6 +1495,10 @@
         Whites2012: 0, Blacks2012: 0, Clarity2012: 0, Vibrance: 0, Saturation: 0,
         GrainAmount: 0, GrainSize: 25, GrainFrequency: 50,
         V3GrainChroma: 12, V3GrainFine: 72, V3Halation: 0, V3HalationThreshold: 78, V3HighlightRollOff: 42, V3HighlightWarmth: 38,
+        V56BloomAmount: 0, V56BloomThreshold: 78, V56BloomSoftness: 55, V56GrainSoftness: 35,
+        V64ToeLift: 0, V64HighlightChroma: 0, V64ChannelBlend: 0, V64PrintDensity: 0,
+        V5ShadowHue: 220, V5ShadowSat: 0, V5MidHue: 35, V5MidSat: 0, V5HighlightHue: 45, V5HighlightSat: 0,
+        V55SkinProtect: 0,
         VignetteAmount: 0, VignetteMidpoint: 50,
         SplitToningShadowHue: 200, SplitToningShadowSaturation: 0,
         SplitToningHighlightHue: 45, SplitToningHighlightSaturation: 0, SplitToningBalance: 0,
@@ -1385,6 +1573,25 @@
         return base;
       }
 
+      const FAVORITES_STORAGE_KEY = 'aomsamut_xmp_studio_favorites_v1';
+      function loadFavoritePresetIds() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(FAVORITES_STORAGE_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
+        } catch (err) { return []; }
+      }
+      function saveFavoritePresetIds() {
+        try { localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(state.favoritePresetIds)); return true; }
+        catch (err) { showToast('Unable to save favourites in this browser.'); return false; }
+      }
+      function toggleFavoritePreset(presetId) {
+        const ids = new Set(state.favoritePresetIds);
+        if (ids.has(presetId)) ids.delete(presetId); else ids.add(presetId);
+        state.favoritePresetIds = Array.from(ids);
+        saveFavoritePresetIds();
+        renderPresetButtons();
+      }
+
       function loadCustomPresets() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1435,6 +1642,7 @@
       const state = {
         activeTab: 'all',
         activeTag: 'all',
+        favoritePresetIds: loadFavoritePresetIds(),
         searchQuery: '',
         clippingWarning: false,
         activePresetId: initialBase.id,
@@ -1470,6 +1678,23 @@
         lastMatchedFull: null
       };
 
+      let batchAdjustmentClipboard = null;
+
+      function copyCurrentBatchAdjustments() {
+        batchAdjustmentClipboard = captureHistorySnapshot();
+        const pasteBtn = document.getElementById('pasteBatchLookBtn');
+        if (pasteBtn) pasteBtn.disabled = false;
+        showToast('Current adjustments copied. Select another photo, then paste to continue editing with the same look.');
+      }
+
+      function pasteBatchAdjustments() {
+        if (!batchAdjustmentClipboard) { showToast('Copy adjustments first.'); return; }
+        if (!state.activeBatchId) { showToast('Select an uploaded photo in the batch strip first.'); return; }
+        pushUndoState();
+        applyHistorySnapshot(cloneData(batchAdjustmentClipboard));
+        showToast('Copied adjustments applied to the current editing session.');
+      }
+
       function captureHistorySnapshot() {
         return {
           activePresetId: state.activePresetId,
@@ -1478,9 +1703,14 @@
           desc: state.desc,
           monochrome: state.monochrome,
           amount: state.amount,
+          matchStrength: state.matchStrength,
+          matchMode: state.matchMode,
+          matchRecipe: state.matchRecipe,
+          lastMatchedFull: state.lastMatchedFull ? cloneData(state.lastMatchedFull) : null,
           params: cloneData(state.params),
           hsl: cloneData(state.hsl),
-          curves: cloneData(state.curves)
+          curves: cloneData(state.curves),
+          filmFrame: (typeof frameSettings !== 'undefined') ? cloneData(frameSettings) : null
         };
       }
 
@@ -1502,11 +1732,33 @@
         state.desc = snap.desc;
         state.monochrome = Boolean(snap.monochrome);
         state.amount = Number(snap.amount ?? 100);
+        if (Number.isFinite(Number(snap.matchStrength))) state.matchStrength = Number(snap.matchStrength);
+        if (snap.matchMode) state.matchMode = snap.matchMode;
+        if (snap.matchRecipe) state.matchRecipe = snap.matchRecipe;
+        if (Object.prototype.hasOwnProperty.call(snap, 'lastMatchedFull')) state.lastMatchedFull = snap.lastMatchedFull ? cloneData(snap.lastMatchedFull) : null;
         state.params = normalizeParams(snap.params);
         state.hsl = normalizeHsl(snap.hsl);
-        state.curves = snap.curves ? cloneData(snap.curves) : createDefaultCurves(state.params);
+        state.curves = snap.curves ? normalizeProjectCurves(snap.curves, state.params) : createDefaultCurves(state.params);
+        if (snap.filmFrame && typeof frameSettings !== 'undefined') {
+          Object.assign(frameSettings, normalizeFilmFrame(snap.filmFrame));
+          syncFilmFrameControls();
+        }
         const amtSlider = document.getElementById('presetAmountSlider');
         if (amtSlider) amtSlider.value = String(state.amount);
+        const amtValue = document.getElementById('presetAmountValue');
+        if (amtValue) amtValue.textContent = `${Math.round(state.amount)}%`;
+        const matchSlider = document.getElementById('matchStrengthSlider');
+        if (matchSlider) matchSlider.value = String(state.matchStrength);
+        const matchValue = document.getElementById('matchStrengthValue');
+        if (matchValue) matchValue.textContent = `${Math.round(state.matchStrength)}%`;
+        const recipeSelect = document.getElementById('matchRecipeSelect');
+        if (recipeSelect) recipeSelect.value = state.matchRecipe || 'complete';
+        document.querySelectorAll('.match-mode-btn').forEach((b) => {
+          const active = b.dataset.matchMode === state.matchMode;
+          b.className = active
+            ? 'match-mode-btn px-2 py-0.5 rounded bg-lab-accent text-white transition'
+            : 'match-mode-btn px-2 py-0.5 rounded text-lab-muted hover:text-lab-ink transition';
+        });
         syncSliderInputsFromState();
         syncIdentityInputsFromState();
         renderPresetButtons();
@@ -1635,6 +1887,10 @@
         );
         mountHslSliders();
         mountSliderGroup('v3FilmSlidersContainer', V3_FILM_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
+        mountSliderGroup('v56FilmSlidersContainer', V56_FILM_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
+        mountSliderGroup('v64FilmResponseSlidersContainer', V64_FILM_RESPONSE_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
+        mountSliderGroup('v5ColourSlidersContainer', V5_COLOUR_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
+        mountSliderGroup('v55SkinSlidersContainer', V55_SKIN_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
         mountSliderGroup(
           'grainSlidersContainer',
           GRAIN_SLIDERS,
@@ -1787,7 +2043,7 @@
         }).join('\n');
 
         return `<?xml version="1.0" encoding="UTF-8"?>
-<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="AOMSAMUT XMP STUDIO 2.4">
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="AOMSAMUT XMP STUDIO V5">
  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
   <rdf:Description rdf:about=""
     xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
@@ -1819,6 +2075,12 @@
     crs:SplitToningHighlightHue="${fmt('SplitToningHighlightHue', 0)}"
     crs:SplitToningHighlightSaturation="${fmt('SplitToningHighlightSaturation', 0)}"
     crs:SplitToningBalance="${fmt('SplitToningBalance', 0)}"
+    crs:ColorGradeShadowsHue="${fmt('V5ShadowHue', 0)}"
+    crs:ColorGradeShadowsSat="${fmt('V5ShadowSat', 0)}"
+    crs:ColorGradeMidtonesHue="${fmt('V5MidHue', 0)}"
+    crs:ColorGradeMidtonesSat="${fmt('V5MidSat', 0)}"
+    crs:ColorGradeHighlightsHue="${fmt('V5HighlightHue', 0)}"
+    crs:ColorGradeHighlightsSat="${fmt('V5HighlightSat', 0)}"
     crs:GrainAmount="${fmt('GrainAmount', 0)}"
     crs:GrainSize="${fmt('GrainSize', 0)}"
     crs:GrainFrequency="${fmt('GrainFrequency', 0)}"
@@ -1828,7 +2090,7 @@
     crs:SupportsAmount="True"
 ${hslAttrs}>
 ${curveNodes}
-   <xmp:CreatorTool>AOMSAMUT XMP STUDIO V3 · Film Image Engine</xmp:CreatorTool>
+   <xmp:CreatorTool>AOMSAMUT XMP STUDIO V5.4 · Film Comparison Lab</xmp:CreatorTool>
   </rdf:Description>
  </rdf:RDF>
 </x:xmpmeta>`;
@@ -1860,6 +2122,15 @@ ${curveNodes}
               params[s.key] = Math.min(s.max, Math.max(s.min, num));
             }
           }
+        });
+        // Read Lightroom Camera Raw colour-grading fields back into the V5 controls.
+        [
+          ['ColorGradeShadowsHue', 'V5ShadowHue'], ['ColorGradeShadowsSat', 'V5ShadowSat'],
+          ['ColorGradeMidtonesHue', 'V5MidHue'], ['ColorGradeMidtonesSat', 'V5MidSat'],
+          ['ColorGradeHighlightsHue', 'V5HighlightHue'], ['ColorGradeHighlightsSat', 'V5HighlightSat']
+        ].forEach(([xmpKey, stateKey]) => {
+          const raw = getAttr(xmpKey);
+          if (raw !== null && Number.isFinite(Number(raw))) params[stateKey] = Number(raw);
         });
         const vigRaw = getAttr('PostCropVignetteAmount');
         if (vigRaw !== null && Number.isFinite(Number(vigRaw))) {
@@ -1921,13 +2192,64 @@ ${curveNodes}
         };
       }
 
+      function getXmpCompatibility(eff) {
+        const p = eff.params || {};
+        const mapped = [
+          'Exposure2012','Contrast2012','Highlights2012','Shadows2012','Whites2012','Blacks2012',
+          'Clarity2012','Vibrance','Saturation','GrainAmount','GrainSize','GrainFrequency',
+          'VignetteAmount','VignetteMidpoint','V5ShadowHue','V5ShadowSat','V5MidHue','V5MidSat',
+          'V5HighlightHue','V5HighlightSat'
+        ];
+        const appOnly = [
+          ['V3Halation', 'Halation strength'], ['V3HalationThreshold', 'Halation threshold'],
+          ['V3HighlightRollOff', 'Custom highlight roll-off'], ['V3HighlightWarmth', 'Highlight warmth'],
+          ['V3GrainChroma', 'Chromatic grain'], ['V3GrainFine', 'Fine-grain character']
+        ].filter(([key]) => Math.abs(Number(p[key] || 0)) > 0);
+        const hasCustomHsl = Boolean(eff.hsl && HSL_CHANNELS.some(ch => ['hue','sat','lum'].some(k => Math.abs(Number(eff.hsl[ch]?.[k] || 0)) > 0)));
+        const hasCustomCurves = Boolean(eff.curves && ['rgb','red','green','blue'].some(ch => {
+          const pts = eff.curves[ch] || [];
+          return pts.length > 2 || pts.some(pt => Math.abs(Number(pt.x) - Number(pt.y)) > 0.002);
+        }));
+        const mappedDetails = [
+          'Basic Camera Raw tone and colour settings',
+          'HSL colour adjustments and RGB tone curves',
+          'V5.5 skin-tone protection is a local rendering control and is not represented as a standard Lightroom XMP setting',
+          'Three-zone colour grading',
+          'Standard grain and post-crop vignette fields'
+        ];
+        const appDetails = appOnly.map(([,label]) => label);
+        if (hasCustomHsl) mappedDetails.push('Custom HSL channel adjustments');
+        if (hasCustomCurves) mappedDetails.push('Custom RGB tone curves');
+        if (frameSettings?.enabled) appDetails.push('Film Frame Lab border (not part of Lightroom XMP)');
+        return { mappedDetails, appDetails, mappedCount: mapped.length };
+      }
+
+      function validateXmpXml(xml) {
+        const doc = new DOMParser().parseFromString(xml, 'application/xml');
+        const parserError = doc.getElementsByTagName('parsererror')[0];
+        if (parserError) throw new Error('Generated XMP is not valid XML. Export cancelled.');
+        if (!doc.getElementsByTagNameNS('http://ns.adobe.com/camera-raw-settings/1.0/', 'Name').length && !/crs:Name=/.test(xml)) {
+          throw new Error('Generated XMP is missing its preset name. Export cancelled.');
+        }
+        return true;
+      }
+
       function renderXmpInspector() {
         const eff = computeEffectiveState(state);
         const xml = buildXmpDocument(eff);
         const out = document.getElementById('xmpCodeOutput');
         const tag = document.getElementById('xmpFilenameTag');
+        const report = document.getElementById('xmpCompatibilityReport');
         if (out) out.textContent = xml;
         if (tag) tag.textContent = `${slugifyFilename(eff.name)}.xmp`;
+        if (report) {
+          const check = getXmpCompatibility(eff);
+          const mapped = check.mappedDetails.map(v => `<li class="text-[10px] text-lab-muted">✓ ${escapeXml(v)}</li>`).join('');
+          const appOnly = check.appDetails.length
+            ? check.appDetails.map(v => `<li class="text-[10px] text-lab-muted">• ${escapeXml(v)}</li>`).join('')
+            : '<li class="text-[10px] text-lab-muted">No active app-only effects detected.</li>';
+          report.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-lab-ink">Adobe XMP mapping</span><span class="text-[9px] rounded-md px-2 py-1 border border-lab-line text-lab-muted">XML preview</span></div><p class="text-[10px] text-lab-muted">These settings are written to Camera Raw XMP fields. Actual rendering can vary by Lightroom / Camera Raw version.</p><ul class="space-y-1">${mapped}</ul><div class="border-t border-lab-line pt-2"><div class="text-[10px] font-semibold text-lab-ink">Not fully transferable through standard XMP</div><ul class="space-y-1 mt-1">${appOnly}</ul></div><p class="text-[9px] text-lab-muted">For a complete AOMSAMUT Studio recipe, use the JSON recipe export. Film frame overlays and custom pixel effects are not reproduced by Lightroom from this XMP.</p>`;
+        }
       }
 
       function updateSplitSwatches() {
@@ -2135,7 +2457,8 @@ ${curveNodes}
       function getPreviewDimensions(img) {
         const rawW = Math.max(2, img.naturalWidth || img.width || 800);
         const rawH = Math.max(2, img.naturalHeight || img.height || 600);
-        const cap = state.highQualityPreview ? MAX_PREVIEW_DIM : FAST_PREVIEW_DIM;
+        const isPhone = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+        const cap = state.highQualityPreview ? (isPhone ? Math.min(MAX_PREVIEW_DIM, 760) : MAX_PREVIEW_DIM) : FAST_PREVIEW_DIM;
         const scale = Math.min(1, cap / Math.max(rawW, rawH));
         return {
           width: Math.max(2, Math.round(rawW * scale)),
@@ -2335,6 +2658,21 @@ ${curveNodes}
           haloData = glowCtx.getImageData(0, 0, w, h).data;
         }
 
+        // V5.6: separate soft bloom map. Build it once per render from highlights,
+        // then blend a restrained neutral/warm glow into the processed image.
+        const bloomAmount = Number(p.V56BloomAmount || 0) / 100;
+        const bloomThreshold = Number(p.V56BloomThreshold ?? 78) / 100;
+        let bloomData = null;
+        if (bloomAmount > 0.001) {
+          const bloomCanvas = document.createElement('canvas');
+          bloomCanvas.width = w; bloomCanvas.height = h;
+          const bloomCtx = bloomCanvas.getContext('2d', { willReadFrequently: true });
+          bloomCtx.filter = `blur(${Math.max(2, Math.round(Math.min(w,h) * (0.004 + Number(p.V56BloomSoftness || 55) / 100 * 0.025)))}px) brightness(1.25) contrast(1.12)`;
+          bloomCtx.drawImage(srcCanvas, 0, 0);
+          bloomCtx.filter = 'none';
+          bloomData = bloomCtx.getImageData(0, 0, w, h).data;
+        }
+
         const expGain = Math.pow(2, Number(p.Exposure2012 || 0) + (Number(p.LumaMidtones || 0) * 0.004));
         const contrastNorm = Number(p.Contrast2012 || 0) / 100;
         const contrastFactor = contrastNorm >= 0
@@ -2348,6 +2686,10 @@ ${curveNodes}
         const clarityAdj = Number(p.Clarity2012 || 0) / 100;
         const vibAdj = Number(p.Vibrance || 0) / 100;
         const satAdj = Number(p.Saturation || 0) / 100;
+        const filmToeLift = Number(p.V64ToeLift || 0) / 100;
+        const filmHighlightChroma = Number(p.V64HighlightChroma || 0) / 100;
+        const filmChannelBlend = Number(p.V64ChannelBlend || 0) / 100;
+        const filmPrintDensity = Number(p.V64PrintDensity || 0) / 100;
 
         const shSat = Math.min(1, Math.max(0, (Number(p.SplitToningShadowSaturation || 0) / 100) * 0.24));
         const hiSat = Math.min(1, Math.max(0, (Number(p.SplitToningHighlightSaturation || 0) / 100) * 0.24));
@@ -2370,6 +2712,20 @@ ${curveNodes}
 
         const shTint = hslToRgb(p.SplitToningShadowHue ?? 200, shSat, 1);
         const hiTint = hslToRgb(p.SplitToningHighlightHue ?? 45, hiSat, 1);
+
+        // V5.1: prepare colour-grade tints once per render, not once per pixel.
+        // The tint vectors are luminance-neutral so grading changes colour without
+        // unnecessarily lifting or crushing the tonal value.
+        const v5ShadowSat = Number(p.V5ShadowSat || 0) / 100;
+        const v5MidSat = Number(p.V5MidSat || 0) / 100;
+        const v5HighSat = Number(p.V5HighlightSat || 0) / 100;
+        const v5ShadowTint = hslToRgb(Number(p.V5ShadowHue ?? 220), 1, 1);
+        const v5MidTint = hslToRgb(Number(p.V5MidHue ?? 35), 1, 1);
+        const v5HighlightTint = hslToRgb(Number(p.V5HighlightHue ?? 45), 1, 1);
+        const tintLuma = (t) => 0.2126 * t[0] + 0.7152 * t[1] + 0.0722 * t[2];
+        const v5ShadowLuma = tintLuma(v5ShadowTint);
+        const v5MidLuma = tintLuma(v5MidTint);
+        const v5HighlightLuma = tintLuma(v5HighlightTint);
 
         const vigAmt = Number(p.VignetteAmount || 0) / 100;
         const vigMid = Number(p.VignetteMidpoint || 50) / 100;
@@ -2412,6 +2768,7 @@ ${curveNodes}
         let clippedHigh = 0;
         const totalPixels = w * h;
         const grainFineMix = Number(p.V3GrainFine ?? 72) / 100;
+        const grainSoftness = Number(p.V56GrainSoftness || 0) / 100;
         const grainChromaMix = Number(p.V3GrainChroma ?? 12) / 100;
         const grainBaseStrength = grainAmt * 25 * (0.68 + Number(p.GrainFrequency || 50) / 180);
         const hashNoise = (ix, iy, seed) => {
@@ -2461,6 +2818,28 @@ ${curveNodes}
             g = sampleLut(lutG, sampleLut(lutRgb, g / 255)) * 255;
             b = sampleLut(lutB, sampleLut(lutRgb, b / 255)) * 255;
 
+            // V6.4 film response: gentle toe lift and print-density curve.
+            // Defaults are neutral; controls are intentionally restrained to avoid channel clipping.
+            if (filmToeLift > 0) {
+              const toeMask = Math.pow(Math.max(0, 1 - ((r * 0.2126 + g * 0.7152 + b * 0.0722) / 255)), 2.4);
+              const toe = filmToeLift * 38 * toeMask;
+              r += toe; g += toe * 0.985; b += toe * 0.96;
+            }
+            if (filmPrintDensity > 0) {
+              const density = filmPrintDensity * 0.22;
+              const pivot = 0.46 * 255;
+              r = pivot + (r - pivot) * (1 + density);
+              g = pivot + (g - pivot) * (1 + density);
+              b = pivot + (b - pivot) * (1 + density);
+            }
+            if (filmChannelBlend > 0) {
+              const mix = filmChannelBlend * 0.075;
+              const rr = r, gg = g, bb = b;
+              r = rr * (1 - mix * 0.55) + gg * mix * 0.35 + bb * mix * 0.20;
+              g = gg * (1 - mix * 0.55) + rr * mix * 0.30 + bb * mix * 0.25;
+              b = bb * (1 - mix * 0.55) + rr * mix * 0.18 + gg * mix * 0.37;
+            }
+
             // Filmic shoulder: compress only the upper tonal range while retaining local colour.
             const preShoulderLuma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
             const shoulder = Number(p.V3HighlightRollOff || 0) / 100;
@@ -2480,9 +2859,26 @@ ${curveNodes}
               r += glow; g += glow * 0.30; b += glow * 0.12;
             }
 
+            // V5.6 soft bloom: low-frequency highlight veil, distinct from red halation.
+            if (bloomData) {
+              const bloomLum = (0.2126 * bloomData[idx] + 0.7152 * bloomData[idx + 1] + 0.0722 * bloomData[idx + 2]) / 255;
+              const bloomGate = Math.max(0, Math.min(1, (bloomLum - bloomThreshold) / Math.max(0.04, 1 - bloomThreshold)));
+              const bloom = bloomGate * bloomAmount * (0.08 + Number(p.V56BloomSoftness || 55) / 100 * 0.10) * 72;
+              r += bloom * 1.00;
+              g += bloom * 0.94;
+              b += bloom * 0.82;
+            }
+
             const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
             const l01 = Math.min(1, Math.max(0, luma / 255));
 
+            if (filmHighlightChroma > 0) {
+              const hiMask = Math.pow(Math.max(0, Math.min(1, (l01 - 0.58) / 0.42)), 1.35);
+              const chromaScale = 1 - filmHighlightChroma * hiMask * 0.42;
+              r = luma + (r - luma) * chromaScale;
+              g = luma + (g - luma) * chromaScale;
+              b = luma + (b - luma) * chromaScale;
+            }
             const hiDesatGuard = 1 - Math.pow(Math.max(0, (l01 - 0.85) / 0.15), 2) * 0.22;
             const sFactor = Math.max(0, 1 + satAdj * 0.75 * hiDesatGuard);
             r = luma + (r - luma) * sFactor;
@@ -2508,6 +2904,50 @@ ${curveNodes}
               b += (shTint[2] - 1) * shMix * shSat * 62 + (hiTint[2] - 1) * hiMix * hiSat * 62;
             }
 
+            // V5.5: estimate skin-coloured pixels from the ORIGINAL source pixel,
+            // then attenuate only the three-zone creative grade in those regions.
+            // This deliberately avoids face detection and leaves non-skin areas intact.
+            let skinGradeFactor = 1;
+            const skinProtect = Number(p.V55SkinProtect || 0) / 100;
+            if (skinProtect > 0.001) {
+              const sr = data[idx] / 255, sg = data[idx + 1] / 255, sb = data[idx + 2] / 255;
+              const sMax = Math.max(sr, sg, sb), sMin = Math.min(sr, sg, sb), sDelta = sMax - sMin;
+              let skinHue = 0;
+              if (sDelta > 0.0001) {
+                if (sMax === sr) skinHue = 60 * (((sg - sb) / sDelta) % 6);
+                else if (sMax === sg) skinHue = 60 * ((sb - sr) / sDelta + 2);
+                else skinHue = 60 * ((sr - sg) / sDelta + 4);
+                if (skinHue < 0) skinHue += 360;
+              }
+              const skinSat = sMax > 0 ? sDelta / sMax : 0;
+              const hueDistance = Math.min(Math.abs(skinHue - 28), 360 - Math.abs(skinHue - 28));
+              const hueMask = Math.max(0, 1 - hueDistance / 35);
+              const satMask = Math.max(0, Math.min(1, (skinSat - 0.10) / 0.22));
+              const lumMask = Math.max(0, Math.min(1, (sMax - 0.12) / 0.18)) * Math.max(0, Math.min(1, (0.98 - sMax) / 0.22));
+              const skinMask = hueMask * satMask * lumMask;
+              skinGradeFactor = 1 - skinProtect * skinMask * 0.92;
+            }
+
+            // V5.1 three-zone grading: overlapping smooth masks and luminance-neutral
+            // chroma offsets avoid the dark channel clipping caused by subtractive tints.
+            if (v5ShadowSat > 0 || v5MidSat > 0 || v5HighSat > 0) {
+              const shW = Math.pow(1 - l01, 2.15) * (1 - Math.pow(l01, 5));
+              const hiW = Math.pow(l01, 2.15) * (1 - Math.pow(1 - l01, 5));
+              const midW = Math.max(0, 1 - shW - hiW) * 0.9;
+              const gradeR = (v5ShadowTint[0] - v5ShadowLuma) * shW * v5ShadowSat
+                + (v5MidTint[0] - v5MidLuma) * midW * v5MidSat
+                + (v5HighlightTint[0] - v5HighlightLuma) * hiW * v5HighSat;
+              const gradeG = (v5ShadowTint[1] - v5ShadowLuma) * shW * v5ShadowSat
+                + (v5MidTint[1] - v5MidLuma) * midW * v5MidSat
+                + (v5HighlightTint[1] - v5HighlightLuma) * hiW * v5HighSat;
+              const gradeB = (v5ShadowTint[2] - v5ShadowLuma) * shW * v5ShadowSat
+                + (v5MidTint[2] - v5MidLuma) * midW * v5MidSat
+                + (v5HighlightTint[2] - v5HighlightLuma) * hiW * v5HighSat;
+              r += gradeR * 34 * skinGradeFactor;
+              g += gradeG * 34 * skinGradeFactor;
+              b += gradeB * 34 * skinGradeFactor;
+            }
+
             if (eff.monochrome) {
               const monoY = 0.299 * r + 0.587 * g + 0.114 * b;
               r = monoY;
@@ -2531,7 +2971,8 @@ ${curveNodes}
               const coarse = hashNoise(gx, gy, 0x68bc21eb);
               const fine = hashNoise(x, y, 0x02e5be93);
               const grainStrength = grainBaseStrength * (1 - Math.abs(l01 - 0.5) * 0.62);
-              const noise = coarse * (1 - grainFineMix * 0.48) + fine * grainFineMix * 0.48;
+              const fineWeight = grainFineMix * 0.48 * (1 - grainSoftness * 0.72);
+              const noise = coarse * (1 - fineWeight) + fine * fineWeight;
               const chroma = fine * grainStrength * grainChromaMix * 0.22;
               r += noise * grainStrength + chroma;
               g += noise * grainStrength - chroma * 0.35;
@@ -2615,6 +3056,59 @@ ${curveNodes}
         if (hiEl) hiEl.textContent = `Highlights: ${hiPct}%`;
       }
 
+      function syncCurvePointEditor() {
+        const pts = state.curves[state.activeCurveChannel] || [];
+        if (!pts.length) return;
+        if (!Number.isInteger(state.activeCurvePointIndex)) state.activeCurvePointIndex = 0;
+        state.activeCurvePointIndex = Math.max(0, Math.min(pts.length - 1, state.activeCurvePointIndex));
+        const idx = state.activeCurvePointIndex;
+        const point = pts[idx];
+        const x = document.getElementById('curvePointX');
+        const y = document.getElementById('curvePointY');
+        const label = document.getElementById('curvePointIndex');
+        const del = document.getElementById('curvePointDelete');
+        if (x && document.activeElement !== x) x.value = String(Math.round(point.x * 100));
+        if (y && document.activeElement !== y) y.value = String(Math.round(point.y * 100));
+        if (label) label.textContent = `Point ${idx + 1} / ${pts.length}`;
+        if (x) { x.disabled = idx === 0 || idx === pts.length - 1; x.title = x.disabled ? 'Endpoint input position is fixed' : 'Input position (0–100)'; }
+        if (del) del.disabled = idx === 0 || idx === pts.length - 1 || pts.length <= 2;
+        if (del) del.classList.toggle('opacity-40', del.disabled);
+      }
+
+      function bindCurvePointEditor() {
+        const xInput = document.getElementById('curvePointX');
+        const yInput = document.getElementById('curvePointY');
+        const apply = (axis, input) => {
+          if (!input) return;
+          input.addEventListener('change', () => {
+            const pts = state.curves[state.activeCurveChannel] || [];
+            const idx = state.activeCurvePointIndex || 0;
+            if (!pts[idx]) return;
+            const raw = Number(input.value);
+            if (!Number.isFinite(raw)) { syncCurvePointEditor(); return; }
+            pushUndoState();
+            const value = Math.max(0, Math.min(100, raw)) / 100;
+            if (axis === 'y') pts[idx].y = value;
+            else if (idx > 0 && idx < pts.length - 1) {
+              const min = pts[idx - 1].x + 0.02;
+              const max = pts[idx + 1].x - 0.02;
+              pts[idx].x = Math.max(min, Math.min(max, value));
+            }
+            commitFullStateUpdate();
+            syncCurvePointEditor();
+          });
+        };
+        apply('x', xInput); apply('y', yInput);
+        document.getElementById('curvePointDelete')?.addEventListener('click', () => {
+          const pts = state.curves[state.activeCurveChannel] || [];
+          const idx = state.activeCurvePointIndex || 0;
+          if (idx <= 0 || idx >= pts.length - 1 || pts.length <= 2) return;
+          pushUndoState(); pts.splice(idx, 1);
+          state.activeCurvePointIndex = Math.min(idx, pts.length - 1);
+          commitFullStateUpdate(); syncCurvePointEditor();
+        });
+      }
+
       function renderToneCurveEditor() {
         const canvas = document.getElementById('toneCurveCanvas');
         if (!canvas) return;
@@ -2658,17 +3152,19 @@ ${curveNodes}
         }
         ctx.stroke();
 
-        pts.forEach((pt) => {
+        pts.forEach((pt, index) => {
           const cx = pt.x * w;
           const cy = h - pt.y * h;
-          ctx.fillStyle = '#e84b2e';
+          const selected = index === state.activeCurvePointIndex;
+          ctx.fillStyle = selected ? '#f7a24b' : '#e84b2e';
           ctx.strokeStyle = '#f2f2f0';
-          ctx.lineWidth = 1.8;
+          ctx.lineWidth = selected ? 2.8 : 1.8;
           ctx.beginPath();
-          ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+          ctx.arc(cx, cy, selected ? 6.5 : 5, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
         });
+        syncCurvePointEditor();
       }
 
       function bindToneCurveEditor() {
@@ -2704,18 +3200,24 @@ ${curveNodes}
             if (hit > 0 && hit < pts.length - 1 && pts.length > 2) {
               pushUndoState();
               pts.splice(hit, 1);
+              state.activeCurvePointIndex = Math.min(hit, pts.length - 1);
               commitFullStateUpdate();
             }
             return;
           }
 
-          pushUndoState();
           if (hit >= 0) {
+            state.activeCurvePointIndex = hit;
+            syncCurvePointEditor();
+            renderToneCurveEditor();
+            pushUndoState();
             draggingIdx = hit;
           } else {
+            pushUndoState();
             pts.push({ x, y });
             pts.sort((a, b) => a.x - b.x);
             draggingIdx = pts.findIndex((p) => Math.abs(p.x - x) < 1e-4 && Math.abs(p.y - y) < 1e-4);
+            state.activeCurvePointIndex = Math.max(0, draggingIdx);
             commitFullStateUpdate();
           }
         });
@@ -2748,6 +3250,7 @@ ${curveNodes}
         document.querySelectorAll('.curve-ch-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.activeCurveChannel = btn.dataset.curveCh;
+            state.activeCurvePointIndex = Math.min(state.activeCurvePointIndex || 0, (state.curves[state.activeCurveChannel] || []).length - 1);
             document.querySelectorAll('.curve-ch-btn').forEach((b) => {
               const active = b.dataset.curveCh === state.activeCurveChannel;
               if (active) {
@@ -2918,6 +3421,139 @@ ${curveNodes}
         renderGrid4Overlay();
       }
 
+      const PHOTO_LIBRARY_KEY = 'AOMSAMUT_V70_PHOTO_LIBRARY';
+      let photoLibraryMeta = {};
+      let photoLibraryFavOnly = false;
+      function loadPhotoLibraryMeta() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(PHOTO_LIBRARY_KEY) || '{}');
+          photoLibraryMeta = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+        } catch (_) { photoLibraryMeta = {}; }
+      }
+      function savePhotoLibraryMeta() {
+        try { localStorage.setItem(PHOTO_LIBRARY_KEY, JSON.stringify(photoLibraryMeta)); }
+        catch (_) { showToast('Could not save library details. Browser storage may be full.'); }
+      }
+      function photoMetaFor(item) {
+        const key = String(item?.label || 'Photo').toLowerCase();
+        if (!photoLibraryMeta[key]) photoLibraryMeta[key] = { rating: 0, favourite: false, collection: 'Unsorted' };
+        return photoLibraryMeta[key];
+      }
+      function renderPhotoLibrary() {
+        const grid = document.getElementById('photoLibraryGrid');
+        const count = document.getElementById('photoLibraryCount');
+        if (!grid) return;
+        const search = (document.getElementById('photoLibrarySearch')?.value || '').trim().toLowerCase();
+        const collection = document.getElementById('photoLibraryCollectionFilter')?.value || 'all';
+        const items = (state.batchItems || []).filter(item => {
+          const meta = photoMetaFor(item);
+          if (search && !String(item.label || '').toLowerCase().includes(search)) return false;
+          if (photoLibraryFavOnly && !meta.favourite) return false;
+          if (collection === 'Favourites' && !meta.favourite) return false;
+          if (collection !== 'all' && collection !== 'Favourites' && meta.collection !== collection) return false;
+          return true;
+        });
+        if (count) count.textContent = `${state.batchItems.length} ${state.batchItems.length === 1 ? 'photo' : 'photos'}`;
+        grid.innerHTML = '';
+        if (!items.length) {
+          const empty = document.createElement('p'); empty.className = 'col-span-full text-[10px] text-lab-muted';
+          empty.textContent = state.batchItems.length ? 'No photos match this filter.' : 'Upload photos to start your library.';
+          grid.appendChild(empty); return;
+        }
+        items.forEach(item => {
+          const meta = photoMetaFor(item);
+          const card = document.createElement('article');
+          card.className = 'min-w-0 overflow-hidden rounded-lg border border-lab-line bg-lab-bg';
+          const select = document.createElement('button'); select.type = 'button'; select.className = 'block w-full text-left';
+          const thumb = document.createElement('canvas'); thumb.width = 240; thumb.height = 150; thumb.className = 'block w-full aspect-[8/5] object-cover';
+          try { thumb.getContext('2d').drawImage(item.imgEl, 0, 0, thumb.width, thumb.height); } catch (_) {}
+          select.appendChild(thumb);
+          const name = document.createElement('span'); name.className = 'block truncate px-2 pt-1.5 text-[10px] font-medium text-lab-ink'; name.textContent = item.label || 'Photo'; select.appendChild(name);
+          select.addEventListener('click', () => {
+            state.activeBatchId = item.id;
+            const w = item.imgEl?.naturalWidth || item.imgEl?.width || 0, h = item.imgEl?.naturalHeight || item.imgEl?.height || 0;
+            const metaEl = document.getElementById('sceneMetaLabel'); if (metaEl) metaEl.textContent = `${item.label} (${w}×${h}px)`;
+            renderPreviewStage(); renderBatchStrip();
+          });
+          card.appendChild(select);
+          const controls = document.createElement('div'); controls.className = 'flex flex-wrap items-center gap-1.5 p-2';
+          const rating = document.createElement('select'); rating.setAttribute('aria-label', `Rating for ${item.label}`); rating.className = 'min-w-0 flex-1 rounded border border-lab-line bg-lab-panel px-1 py-1 text-[9px] text-lab-ink';
+          [['0','No rating'],['1','★'],['2','★★'],['3','★★★'],['4','★★★★'],['5','★★★★★']].forEach(([v,t]) => { const o=document.createElement('option'); o.value=v; o.textContent=t; rating.appendChild(o); });
+          rating.value = String(meta.rating || 0); rating.addEventListener('change', () => { meta.rating = Number(rating.value); savePhotoLibraryMeta(); }); controls.appendChild(rating);
+          const fav = document.createElement('button'); fav.type='button'; fav.textContent=meta.favourite?'★':'☆'; fav.title='Toggle favourite'; fav.setAttribute('aria-pressed',String(!!meta.favourite)); fav.className='rounded border border-lab-line px-2 py-1 text-[12px] text-lab-accent';
+          fav.addEventListener('click', () => { meta.favourite=!meta.favourite; savePhotoLibraryMeta(); renderPhotoLibrary(); }); controls.appendChild(fav);
+          const group = document.createElement('select'); group.setAttribute('aria-label', `Collection for ${item.label}`); group.className='w-full rounded border border-lab-line bg-lab-panel px-1 py-1 text-[9px] text-lab-ink';
+          ['Unsorted','Travel','Portraits','Nature','Other'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;group.appendChild(o);}); group.value=meta.collection || 'Unsorted';
+          group.addEventListener('change',()=>{meta.collection=group.value;savePhotoLibraryMeta();renderPhotoLibrary();}); controls.appendChild(group);
+          card.appendChild(controls); grid.appendChild(card);
+        });
+      }
+
+      function exportPhotoLibraryBackup() {
+        const payload = {
+          format: 'aomsamut-photo-library',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          metadata: photoLibraryMeta
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `AOMSAMUT_Photo_Library_${new Date().toISOString().slice(0,10)}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Photo library metadata backup exported. Image files are not included.');
+      }
+
+      async function importPhotoLibraryBackup(file) {
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) { showToast('Library backup is too large (maximum 2 MB).'); return; }
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (!parsed || parsed.format !== 'aomsamut-photo-library' || parsed.version !== 1 || !parsed.metadata || typeof parsed.metadata !== 'object' || Array.isArray(parsed.metadata)) {
+            throw new Error('Unsupported library backup format.');
+          }
+          const clean = {};
+          const entries = Object.entries(parsed.metadata);
+          if (entries.length > 10000) throw new Error('Too many library records.');
+          for (const [key, value] of entries) {
+            if (typeof key !== 'string' || key.length > 500 || !value || typeof value !== 'object' || Array.isArray(value)) continue;
+            const rating = Number(value.rating);
+            const collection = ['Unsorted','Travel','Portraits','Nature','Other'].includes(value.collection) ? value.collection : 'Unsorted';
+            clean[key] = { rating: Number.isFinite(rating) ? Math.max(0, Math.min(5, Math.round(rating))) : 0, favourite: value.favourite === true, collection };
+          }
+          photoLibraryMeta = { ...photoLibraryMeta, ...clean };
+          savePhotoLibraryMeta();
+          renderPhotoLibrary();
+          showToast(`Restored ${Object.keys(clean).length} photo library records.`);
+        } catch (err) {
+          showToast(err?.message || 'Could not read this library backup.');
+        }
+      }
+
+      function bindPhotoLibrary() {
+        loadPhotoLibraryMeta();
+        document.getElementById('photoLibraryExportBtn')?.addEventListener('click', exportPhotoLibraryBackup);
+        const importBtn = document.getElementById('photoLibraryImportBtn');
+        const importInput = document.getElementById('photoLibraryImportFile');
+        importBtn?.addEventListener('click', () => importInput?.click());
+        importInput?.addEventListener('change', async () => {
+          await importPhotoLibraryBackup(importInput.files?.[0]);
+          importInput.value = '';
+        });
+        document.getElementById('photoLibrarySearch')?.addEventListener('input', renderPhotoLibrary);
+        document.getElementById('photoLibraryCollectionFilter')?.addEventListener('change', renderPhotoLibrary);
+        document.getElementById('photoLibraryFavFilter')?.addEventListener('click', e => {
+          photoLibraryFavOnly = !photoLibraryFavOnly;
+          e.currentTarget.setAttribute('aria-pressed', String(photoLibraryFavOnly));
+          e.currentTarget.classList.toggle('text-lab-accent', photoLibraryFavOnly);
+          e.currentTarget.classList.toggle('text-lab-muted', !photoLibraryFavOnly);
+          renderPhotoLibrary();
+        });
+        renderPhotoLibrary();
+      }
+
       function renderBatchStrip() {
         const container = document.getElementById('batchStripContainer');
         const badge = document.getElementById('batchCountBadge');
@@ -3046,7 +3682,7 @@ ${curveNodes}
       }
       function bindFilmFrameLab(){
         const ids=['frameStyle','frameNumber','frameThickness','frameBranding','frameMarkings','frameDust','frameEnabled'];
-        const read=()=>{frameSettings.style=document.getElementById('frameStyle').value;frameSettings.number=document.getElementById('frameNumber').value;frameSettings.thickness=Number(document.getElementById('frameThickness').value);frameSettings.branding=document.getElementById('frameBranding').checked;frameSettings.markings=document.getElementById('frameMarkings').checked;frameSettings.dust=document.getElementById('frameDust').checked;frameSettings.enabled=document.getElementById('frameEnabled').checked;document.getElementById('frameThicknessValue').textContent=frameSettings.thickness+'%';const badge=document.getElementById('frameStatusBadge');if(badge){badge.textContent=frameSettings.enabled?'FRAME ON':'FRAME OFF';badge.className=frameSettings.enabled?'text-[10px] font-mono text-lab-accent border border-lab-accent/40 rounded-lg px-2 py-1':'text-[10px] font-mono text-lab-muted border border-lab-line rounded-lg px-2 py-1';}renderFilmFramePreview();};
+        const read=()=>{pushUndoState();frameSettings.style=document.getElementById('frameStyle').value;frameSettings.number=document.getElementById('frameNumber').value;frameSettings.thickness=Number(document.getElementById('frameThickness').value);frameSettings.branding=document.getElementById('frameBranding').checked;frameSettings.markings=document.getElementById('frameMarkings').checked;frameSettings.dust=document.getElementById('frameDust').checked;frameSettings.enabled=document.getElementById('frameEnabled').checked;document.getElementById('frameThicknessValue').textContent=frameSettings.thickness+'%';const badge=document.getElementById('frameStatusBadge');if(badge){badge.textContent=frameSettings.enabled?'FRAME ON':'FRAME OFF';badge.className=frameSettings.enabled?'text-[10px] font-mono text-lab-accent border border-lab-accent/40 rounded-lg px-2 py-1':'text-[10px] font-mono text-lab-muted border border-lab-line rounded-lg px-2 py-1';}renderFilmFramePreview();};
         ids.forEach(id=>document.getElementById(id)?.addEventListener('input',read));
         document.getElementById('frameResetBtn')?.addEventListener('click',()=>{Object.assign(frameSettings,{enabled:false,style:'portra',thickness:6,number:'12',branding:true,markings:true,dust:false});document.getElementById('frameStyle').value='portra';document.getElementById('frameNumber').value='12';document.getElementById('frameThickness').value='6';['frameBranding','frameMarkings'].forEach(id=>document.getElementById(id).checked=true);document.getElementById('frameEnabled').checked=false;document.getElementById('frameDust').checked=false;read();});
         window.addEventListener('resize',renderFilmFramePreview);
@@ -3081,10 +3717,159 @@ ${curveNodes}
         renderFilmFramePreview();
       }
 
+      const PROJECT_STORAGE_KEY = 'aomsamut_xmp_studio_project_autosave_v2';
+      const PROJECT_BACKUP_KEY = 'aomsamut_xmp_studio_project_autosave_backup_v2';
+      const MAX_PROJECT_FILE_BYTES = 8 * 1024 * 1024;
+      let projectAutosaveTimer = null;
+      let lastProjectSaveAt = 0;
+
+      function buildProjectData() {
+        return {
+          studio: 'AOMSAMUT XMP STUDIO',
+          projectFormat: 'aomsamut-project',
+          projectVersion: 1,
+          appVersion: '6.1',
+          savedAt: new Date().toISOString(),
+          state: {
+            activePresetId: state.activePresetId, name: state.name, group: state.group, desc: state.desc,
+            monochrome: state.monochrome, amount: state.amount, params: cloneData(state.params),
+            hsl: cloneData(state.hsl), curves: cloneData(state.curves),
+            matchStrength: state.matchStrength, matchMode: state.matchMode, matchRecipe: state.matchRecipe,
+            lastMatchedFull: state.lastMatchedFull ? cloneData(state.lastMatchedFull) : null,
+            customPresets: cloneData(state.customPresets), favoritePresetIds: cloneData(state.favoritePresetIds)
+          },
+          filmFrame: cloneData(frameSettings),
+          note: 'The source photograph is not embedded. Reload your photo after opening this project.'
+        };
+      }
+
+      function normalizeProjectCurves(raw, params) {
+        const defaults = createDefaultCurves(params);
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return defaults;
+        for (const channel of ['rgb','red','green','blue']) {
+          const points = raw[channel];
+          if (!Array.isArray(points) || points.length < 2 || points.length > 32) continue;
+          const clean = points.map(pt => ({ x: Number(pt?.x), y: Number(pt?.y) }))
+            .filter(pt => Number.isFinite(pt.x) && Number.isFinite(pt.y))
+            .map(pt => ({ x: Math.min(1,Math.max(0,pt.x)), y: Math.min(1,Math.max(0,pt.y)) }))
+            .sort((a,b) => a.x-b.x);
+          if (clean.length >= 2) defaults[channel] = clean;
+        }
+        return defaults;
+      }
+      function normalizeFilmFrame(raw) {
+        const styles = ['portra','gold','fuji','ilford','cinestill','clean'];
+        return {
+          enabled: Boolean(raw?.enabled), style: styles.includes(raw?.style) ? raw.style : 'portra',
+          thickness: Math.min(20,Math.max(1,Number(raw?.thickness) || 6)),
+          number: String(raw?.number ?? '12').slice(0,12), branding: raw?.branding !== false,
+          markings: raw?.markings !== false, dust: Boolean(raw?.dust)
+        };
+      }
+      function syncFilmFrameControls() {
+        const setVal=(id,v)=>{const el=document.getElementById(id);if(el)el.value=String(v)};
+        const setCheck=(id,v)=>{const el=document.getElementById(id);if(el)el.checked=Boolean(v)};
+        setCheck('frameEnabled',frameSettings.enabled); setVal('frameStyle',frameSettings.style);
+        setVal('frameThickness',frameSettings.thickness); setVal('frameNumber',frameSettings.number);
+        setCheck('frameBranding',frameSettings.branding); setCheck('frameMarkings',frameSettings.markings); setCheck('frameDust',frameSettings.dust);
+        const tv=document.getElementById('frameThicknessValue'); if(tv)tv.textContent=frameSettings.thickness+'%';
+        const badge=document.getElementById('frameStatusBadge'); if(badge){badge.textContent=frameSettings.enabled?'FRAME ON':'FRAME OFF';}
+        renderFilmFramePreview();
+      }
+
+      function applyProjectData(project, announce = true) {
+        if (!project || project.studio !== 'AOMSAMUT XMP STUDIO' || project.projectFormat !== 'aomsamut-project' || !project.state || ![1].includes(Number(project.projectVersion))) {
+          throw new Error('This is not a valid AOMSAMUT Studio project file.');
+        }
+        const d = project.state;
+        pushUndoState();
+        state.activePresetId = String(d.activePresetId || 'project_imported');
+        state.name = String(d.name || 'Imported Project').slice(0, 80);
+        state.group = String(d.group || 'AOMSAMUT Project').slice(0, 80);
+        state.desc = String(d.desc || 'Imported AOMSAMUT Studio project.').slice(0, 240);
+        state.monochrome = Boolean(d.monochrome);
+        state.amount = Math.min(100, Math.max(0, Number(d.amount ?? 100)));
+        state.params = normalizeParams(d.params);
+        state.hsl = normalizeHsl(d.hsl);
+        state.curves = normalizeProjectCurves(d.curves, state.params);
+        state.matchStrength = Math.min(200, Math.max(0, Number(d.matchStrength ?? 100)));
+        state.matchMode = ['relative','absolute'].includes(d.matchMode) ? d.matchMode : 'relative';
+        state.matchRecipe = ['complete','color','tone','detail'].includes(d.matchRecipe) ? d.matchRecipe : 'complete';
+        state.lastMatchedFull = d.lastMatchedFull ? cloneData(d.lastMatchedFull) : null;
+        if (Array.isArray(d.customPresets)) {
+          state.customPresets = d.customPresets.slice(0, 500).map((x, i) => ({
+            id: String(x.id || `project_custom_${i}`), category: 'custom', tags: Array.isArray(x.tags) ? x.tags : ['warm'],
+            name: String(x.name || `Custom ${i+1}`).slice(0,60), group: String(x.group || 'AOMSAMUT Custom').slice(0,60),
+            desc: String(x.desc || '').slice(0,240), monochrome: Boolean(x.monochrome),
+            params: normalizeParams(x.params), hsl: normalizeHsl(x.hsl), curves: normalizeProjectCurves(x.curves, x.params)
+          }));
+          saveCustomPresetsToStorage(state.customPresets);
+        }
+        if (Array.isArray(d.favoritePresetIds)) { state.favoritePresetIds = d.favoritePresetIds.filter(x => typeof x === 'string'); saveFavoritePresetIds(); }
+        if (project.filmFrame && typeof project.filmFrame === 'object') {
+          Object.assign(frameSettings, normalizeFilmFrame(project.filmFrame));
+          syncFilmFrameControls();
+        }
+        syncIdentityInputsFromState(); syncSliderInputsFromState(); renderPresetButtons(); commitFullStateUpdate();
+        if (announce) showToast('Project opened. Reload your source photo to continue editing.');
+      }
+
+      function downloadProjectFile() {
+        const project = buildProjectData();
+        const blob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob); const a = document.createElement('a');
+        a.href=url; a.download=`${slugifyFilename(state.name || 'AOMSAMUT_Project')}.aomsamut.json`;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1200);
+        showToast('Project file saved. Your source photo is not included.');
+      }
+
+      function openProjectFile(file) {
+        if (!file) return;
+        if (file.size > MAX_PROJECT_FILE_BYTES) { showToast('Project file is too large. Maximum size is 8 MB.'); return; }
+        const reader = new FileReader();
+        reader.onload = () => {
+          try { applyProjectData(JSON.parse(String(reader.result || ''))); scheduleProjectAutosave(); }
+          catch (err) { showToast(err.message || 'Could not open project file.'); }
+        };
+        reader.onerror = () => showToast('Could not read the selected project file.');
+        reader.readAsText(file);
+      }
+
+      function saveProjectAutosave() {
+        try {
+          const previous = localStorage.getItem(PROJECT_STORAGE_KEY);
+          if (previous) localStorage.setItem(PROJECT_BACKUP_KEY, previous);
+          localStorage.setItem(PROJECT_STORAGE_KEY, JSON.stringify(buildProjectData()));
+          lastProjectSaveAt = Date.now();
+        } catch (err) {
+          showToast('Autosave could not complete. Download a project backup to protect your work.');
+        }
+      }
+      function scheduleProjectAutosave() {
+        clearTimeout(projectAutosaveTimer);
+        projectAutosaveTimer = setTimeout(saveProjectAutosave, 700);
+      }
+      function restoreProjectAutosave() {
+        for (const key of [PROJECT_STORAGE_KEY, PROJECT_BACKUP_KEY]) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) continue;
+            const project = JSON.parse(raw);
+            if (project && project.studio === 'AOMSAMUT XMP STUDIO' && project.projectFormat === 'aomsamut-project' && project.state) {
+              applyProjectData(project, false);
+              if (key === PROJECT_BACKUP_KEY) showToast('Recovered the backup copy of your last project. Reload your photo to continue.');
+              else showToast('Recovered your last studio settings. Reload your photo to continue.');
+              return;
+            }
+          } catch (err) { console.warn('AOMSAMUT autosave candidate could not be restored:', key, err); }
+        }
+      }
+
       let rafRenderId = null;
       let pendingFast = true;
 
       function onParamsMutated(opts = {}) {
+        scheduleProjectAutosave();
         pendingFast = pendingFast && Boolean(opts.fast);
         if (!rafRenderId) {
           rafRenderId = requestAnimationFrame(() => {
@@ -3094,9 +3879,10 @@ ${curveNodes}
             renderPreviewStage({ fast: runFast });
             renderToneCurveEditor();
             updateSplitSwatches();
-            if (!runFast) {
-              renderXmpInspector();
-            }
+            // Keep the live XMP inspector in sync even during continuous slider drags.
+            // Fast preview mode may skip expensive full-resolution preview work, but the
+            // XML text is lightweight and must always reflect the current effective state.
+            renderXmpInspector();
           });
         }
         if (!opts.fast) {
@@ -3145,6 +3931,16 @@ ${curveNodes}
         main.appendChild(descEl);
         btn.appendChild(main);
 
+        const favoriteBtn = document.createElement('button');
+        favoriteBtn.type = 'button';
+        const isFavorite = state.favoritePresetIds.includes(preset.id);
+        favoriteBtn.className = 'shrink-0 px-1 text-sm leading-none ' + (isFavorite ? 'text-lab-accent' : 'text-lab-muted hover:text-lab-accent');
+        favoriteBtn.textContent = isFavorite ? '★' : '☆';
+        favoriteBtn.title = isFavorite ? 'Remove from saved looks' : 'Save this look to favourites';
+        favoriteBtn.setAttribute('aria-label', favoriteBtn.title);
+        favoriteBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFavoritePreset(preset.id); });
+        btn.appendChild(favoriteBtn);
+
         btn.addEventListener('click', () => selectPreset(preset.id));
 
         if (preset.category === 'custom') {
@@ -3172,6 +3968,7 @@ ${curveNodes}
       }
 
       function presetMatchesFilter(preset) {
+        if (state.activeTab === 'favorites' && !state.favoritePresetIds.includes(preset.id)) return false;
         if (state.activeTag !== 'all') {
           const tags = Array.isArray(preset.tags) ? preset.tags : [];
           if (state.activeTag === 'bw' && !preset.monochrome && !tags.includes('bw')) return false;
@@ -3212,14 +4009,14 @@ ${curveNodes}
         }
 
         if (startersSection && startersList) {
-          const showStarters = state.activeTab === 'all' || state.activeTab === 'starters';
+          const showStarters = state.activeTab === 'all' || state.activeTab === 'starters' || state.activeTab === 'favorites';
           startersSection.classList.toggle('hidden', !showStarters);
           startersList.innerHTML = '';
           filteredStarters.forEach((p) => startersList.appendChild(createPresetButton(p)));
         }
 
         if (stocksSection && stocksList) {
-          const showStocks = state.activeTab === 'all' || state.activeTab === 'stocks';
+          const showStocks = state.activeTab === 'all' || state.activeTab === 'stocks' || state.activeTab === 'favorites';
           stocksSection.classList.toggle('hidden', !showStocks);
           stocksList.innerHTML = '';
           filteredStocks.forEach((p) => stocksList.appendChild(createPresetButton(p)));
@@ -3229,7 +4026,7 @@ ${curveNodes}
           (state.activeTab === 'all' ? filteredCustom.length + filteredStarters.length + filteredStocks.length :
            state.activeTab === 'starters' ? filteredStarters.length : filteredStocks.length);
         if (countLabel) {
-          countLabel.textContent = `${shownCount} Shown · ${25 + state.customPresets.length} Total`;
+          countLabel.textContent = `${shownCount} Shown · ${25 + state.customPresets.length} Total${state.activeTab === 'favorites' ? ' · Saved Looks' : ''}`;
         }
       }
 
@@ -3343,7 +4140,38 @@ ${curveNodes}
         img.src = objUrl;
       }
 
+      function showRawWorkflow(message = '') {
+        const modal = document.getElementById('rawWorkflowModal');
+        if (!modal) { showToast(message || 'RAW decoding is not yet available.'); return; }
+        const note = modal.querySelector('[data-raw-status]');
+        if (note) note.textContent = message;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeRawWorkflow() {
+        const modal = document.getElementById('rawWorkflowModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
       function addUploadedImageToBatch(file, makeActive = true) {
+        const rawExtension = /\.(dng|cr2|cr3|nef|nrw|arw|srf|sr2|raf|orf|rw2|pef|3fr|fff|iiq|rwl|erf|kdc|dcr|mos|mrw|x3f)$/i.test(file?.name || '');
+        if (file && rawExtension) {
+          showRawWorkflow(`"${file.name}" is recognised as a camera RAW file, but direct RAW decoding is not available in this browser build yet. Export a 16-bit TIFF from a RAW developer, then open that TIFF here.`);
+          return;
+        }
+        const imageExtension = /\.(jpg|jpeg|png|webp|gif|bmp|avif|heic|heif|tif|tiff)$/i.test(file?.name || '');
+        if (!file || (!(file.type || '').startsWith('image/') && !imageExtension)) {
+          showToast('Please choose a supported image file.');
+          return;
+        }
+        const maxUploadBytes = 100 * 1024 * 1024;
+        if (file.size > maxUploadBytes) {
+          showToast('This photo is over 100 MB. Please use a smaller file for reliable mobile processing.');
+          return;
+        }
         loadImageFromFile(file, (img) => {
           const id = `upload_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
           const cleanName = file.name.replace(/\.[^/.]+$/, '').trim() || 'Photo';
@@ -3371,6 +4199,7 @@ ${curveNodes}
           } else {
             renderBatchStrip();
           }
+          renderPhotoLibrary();
         });
       }
 
@@ -3448,6 +4277,7 @@ ${curveNodes}
       function exportCurrentXmp() {
         const eff = computeEffectiveState(state);
         const xml = buildXmpDocument(eff);
+        try { validateXmpXml(xml); } catch (err) { showToast(err.message || 'XMP validation failed.'); return; }
         const filename = `${slugifyFilename(eff.name)}.xmp`;
         const blob = new Blob([xml], { type: 'application/rdf+xml;charset=utf-8' });
         const url = URL.createObjectURL(blob);
@@ -3501,7 +4331,8 @@ ${curveNodes}
           const origW = Math.max(2, activeImg.naturalWidth || activeImg.width || 800);
           const origH = Math.max(2, activeImg.naturalHeight || activeImg.height || 600);
           // Keep peak canvas/image-buffer memory manageable; retain aspect ratio up to 16 MP.
-          const maxPixels = 16000000;
+          const isPhone = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+          const maxPixels = isPhone ? 8000000 : 16000000;
           const scale = Math.min(1, Math.sqrt(maxPixels / (origW * origH)));
           const outW = Math.max(2, Math.round(origW * scale));
           const outH = Math.max(2, Math.round(origH * scale));
@@ -3510,23 +4341,25 @@ ${curveNodes}
           fullRaw.height = outH;
           const rawCtx = fullRaw.getContext('2d', { willReadFrequently: true });
           if (!rawCtx) {
-            showToast('Your browser could not create an export canvas.');
+            showToast('Your browser could not create an export canvas. Try a smaller photo.');
             return;
           }
-          rawCtx.drawImage(activeImg, 0, 0, outW, outH);
 
           const fullGraded = document.createElement('canvas');
           const prevClipWarn = state.clippingWarning;
           try {
+            rawCtx.drawImage(activeImg, 0, 0, outW, outH);
             state.clippingWarning = false;
             renderFilteredOntoCanvas(fullRaw, fullGraded, eff);
           } catch (err) {
-            showToast(err?.message || 'Could not process this image at full resolution. Try a smaller image.');
+            showToast(err?.message || 'Could not process this image at export size. Try a smaller source photo.');
             return;
           } finally {
             state.clippingWarning = prevClipWarn;
+            fullRaw.width = 1; fullRaw.height = 1;
           }
           exportCanvas = fullGraded;
+          if (scale < 1) showToast(`Large photo export limited to ${outW}×${outH}px for browser stability.`);
         } else if (srcCanvas) {
           const out = document.createElement('canvas');
           out.width = srcCanvas.width;
@@ -4127,13 +4960,19 @@ ${curveNodes}
           monochrome: Boolean(state.monochrome),
           params: normalizeParams(state.params),
           hsl: normalizeHsl(state.hsl),
-          curves: cloneData(state.curves)
+          curves: cloneData(state.curves),
+          filmFrame: (typeof frameSettings !== 'undefined') ? cloneData(frameSettings) : null
         };
         state.customPresets.unshift(newCustom);
         const saved = saveCustomPresetsToStorage(state.customPresets);
+        if (!saved) {
+          state.customPresets = state.customPresets.filter((p) => p.id !== newCustom.id);
+          renderPresetButtons();
+          return;
+        }
         state.activePresetId = newCustom.id;
         renderPresetButtons();
-        if (saved) showToast(`Saved "${newCustom.name}" to Custom Presets.`);
+        showToast(`Saved "${newCustom.name}" to Custom Presets on this browser.`);
       }
 
       function crc32(bytes) {
@@ -4155,7 +4994,9 @@ ${curveNodes}
 
         entries.forEach((entry) => {
           const nameBytes = encoder.encode(entry.name);
-          const dataBytes = encoder.encode(entry.content);
+          const dataBytes = typeof entry.content === 'string'
+            ? encoder.encode(entry.content)
+            : new Uint8Array(entry.content);
           const checksum = crc32(dataBytes);
 
           const localHeader = new Uint8Array(30 + nameBytes.length);
@@ -4215,6 +5056,83 @@ ${curveNodes}
         return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
       }
 
+      async function exportBatchGradedJpgsZip() {
+        const items = (state.batchItems || []).filter((item) => item && item.imgEl && (item.imgEl.naturalWidth || item.imgEl.width));
+        if (!items.length) {
+          showToast('Load two or more photos into the batch strip first.');
+          return;
+        }
+        if (items.length > 20) {
+          showToast('For browser stability, batch export is limited to 20 photos at a time.');
+          return;
+        }
+        const button = document.getElementById('exportBatchJpgBtn');
+        if (button) { button.disabled = true; button.style.opacity = '0.55'; }
+        const entries = [];
+        const eff = computeEffectiveState(state);
+        let totalBytes = 0;
+        try {
+          for (let i = 0; i < items.length; i++) {
+            const item = items[i];
+            const img = item.imgEl;
+            const iw = Math.max(2, img.naturalWidth || img.width);
+            const ih = Math.max(2, img.naturalHeight || img.height);
+            const maxPixels = 8000000;
+            const scale = Math.min(1, Math.sqrt(maxPixels / (iw * ih)));
+            const w = Math.max(2, Math.round(iw * scale));
+            const h = Math.max(2, Math.round(ih * scale));
+            const src = document.createElement('canvas');
+            src.width = w; src.height = h;
+            const sctx = src.getContext('2d', { willReadFrequently: true });
+            if (!sctx) throw new Error('Could not create a canvas for batch export.');
+            sctx.drawImage(img, 0, 0, w, h);
+            const graded = document.createElement('canvas');
+            const previousClippingWarning = state.clippingWarning;
+            try {
+              state.clippingWarning = false;
+              renderFilteredOntoCanvas(src, graded, eff);
+            } finally {
+              state.clippingWarning = previousClippingWarning;
+              src.width = 1; src.height = 1;
+            }
+            let output = graded;
+            if (frameSettings.enabled) {
+              const framed = document.createElement('canvas');
+              framed.width = w; framed.height = h;
+              const fctx = framed.getContext('2d');
+              if (fctx) { fctx.drawImage(graded, 0, 0); paintFilmFrame(fctx, w, h, frameSettings); output = framed; }
+            }
+            const blob = await new Promise((resolve, reject) => {
+              try { output.toBlob((b) => b ? resolve(b) : reject(new Error(`JPG encoding failed for ${item.label || 'photo ' + (i + 1)}.`)), 'image/jpeg', 0.97); }
+              catch (e) { reject(e); }
+            });
+            const bytes = new Uint8Array(await blob.arrayBuffer());
+            totalBytes += bytes.byteLength;
+            if (totalBytes > 200 * 1024 * 1024) throw new Error('Batch ZIP would exceed 200 MB. Export fewer or smaller photos.');
+            const base = slugifyFilename(item.label || `Photo_${i + 1}`) || `Photo_${i + 1}`;
+            const template = (document.getElementById('batchNameTemplate')?.value || 'AOMSAMUT_{index}_{name}').trim().slice(0, 70);
+            const requestedName = template.replace(/\{index\}/gi, String(i + 1).padStart(2, '0')).replace(/\{name\}/gi, base);
+            const safeName = slugifyFilename(requestedName) || `AOMSAMUT_${String(i + 1).padStart(2, '0')}_${base}`;
+            entries.push({ name: `${safeName}.jpg`, content: bytes });
+            graded.width = 1; graded.height = 1;
+            if (output !== graded) { output.width = 1; output.height = 1; }
+            showToast(`Preparing batch export: ${i + 1} of ${items.length}`);
+          }
+          const zip = buildStoredZipBlob(entries);
+          const url = URL.createObjectURL(zip);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `AOMSAMUT_Graded_Photos_${entries.length}.zip`;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+          showToast(`Exported ${entries.length} graded JPGs in one ZIP file.`);
+        } catch (err) {
+          showToast(err?.message || 'Batch export failed. Try fewer or smaller photos.');
+        } finally {
+          if (button) { button.disabled = false; button.style.opacity = ''; }
+        }
+      }
+
       function exportPresetPackZip() {
         const pack = allPresets();
         const entries = pack.map((preset) => {
@@ -4231,9 +5149,11 @@ ${curveNodes}
           });
           const folder = slugifyFilename(preset.group);
           const file = `${slugifyFilename(preset.name)}.xmp`;
+          const content = buildXmpDocument(eff);
+          validateXmpXml(content);
           return {
             name: `${folder}/${file}`,
-            content: buildXmpDocument(eff)
+            content
           };
         });
 
@@ -4276,9 +5196,66 @@ ${curveNodes}
         reader.readAsText(file);
       }
 
+      const WORKSPACE_PREF_KEY = 'aomsamut_xmp_studio_workspace_v62';
+      function applyWorkspaceLayout(layout, persist = true) {
+        const library = document.getElementById('filmLibrary');
+        const controls = document.getElementById('adjustmentsPanel');
+        const preview = document.getElementById('previewPanel');
+        const libOn = layout.library !== false;
+        const controlsOn = layout.controls !== false;
+        library?.classList.toggle('hidden', !libOn);
+        controls?.classList.toggle('hidden', !controlsOn);
+        if (preview) {
+          preview.classList.remove('lg:col-span-5','lg:col-span-8','lg:col-span-12');
+          preview.classList.add(libOn && controlsOn ? 'lg:col-span-5' : (libOn || controlsOn ? 'lg:col-span-8' : 'lg:col-span-12'));
+        }
+        if (library) {
+          library.classList.remove('lg:col-span-3','lg:col-span-4');
+          library.classList.add('lg:col-span-3');
+        }
+        if (controls) {
+          controls.classList.remove('lg:col-span-3','lg:col-span-4');
+          controls.classList.add('lg:col-span-4');
+        }
+        const libBtn = document.getElementById('toggleLibraryPanelBtn');
+        const ctrlBtn = document.getElementById('toggleControlsPanelBtn');
+        if (libBtn) { libBtn.setAttribute('aria-pressed', String(libOn)); libBtn.classList.toggle('text-lab-accent',libOn); libBtn.classList.toggle('opacity-50',!libOn); }
+        if (ctrlBtn) { ctrlBtn.setAttribute('aria-pressed', String(controlsOn)); ctrlBtn.classList.toggle('text-lab-accent',controlsOn); ctrlBtn.classList.toggle('opacity-50',!controlsOn); }
+        const label = document.getElementById('workspaceModeLabel');
+        if (label) label.textContent = libOn && controlsOn ? 'FULL DESK' : (!libOn && !controlsOn ? 'PREVIEW FOCUS' : (!libOn ? 'EDITING FOCUS' : 'LIBRARY FOCUS'));
+        if (persist) { try { localStorage.setItem(WORKSPACE_PREF_KEY, JSON.stringify({library:libOn,controls:controlsOn})); } catch(e) {} }
+      }
+      function resetWorkspaceLayout() { applyWorkspaceLayout({library:true,controls:true}); }
+      function toggleShortcutsDialog(force) {
+        const dialog = document.getElementById('shortcutsDialog');
+        if (!dialog) return;
+        const open = force === undefined ? dialog.classList.contains('hidden') : !!force;
+        dialog.classList.toggle('hidden', !open);
+        dialog.classList.toggle('flex', open);
+        if (open) document.getElementById('closeShortcutsBtn')?.focus();
+        else document.getElementById('showShortcutsBtn')?.focus();
+      }
+
       function bindControlsAndActions() {
+        document.getElementById('rawWorkflowBtn')?.addEventListener('click', () => showRawWorkflow());
+        document.getElementById('rawWorkflowClose')?.addEventListener('click', closeRawWorkflow);
+        document.getElementById('rawWorkflowDone')?.addEventListener('click', closeRawWorkflow);
+        document.getElementById('rawWorkflowModal')?.addEventListener('click', (event) => { if (event.target.id === 'rawWorkflowModal') closeRawWorkflow(); });
+
+        let workspacePrefs = {library:true,controls:true};
+        try { const saved = JSON.parse(localStorage.getItem(WORKSPACE_PREF_KEY) || 'null'); if (saved && typeof saved === 'object') workspacePrefs = {library:saved.library !== false,controls:saved.controls !== false}; } catch(e) {}
+        applyWorkspaceLayout(workspacePrefs, false);
+        document.getElementById('toggleLibraryPanelBtn')?.addEventListener('click', () => applyWorkspaceLayout({library:document.getElementById('filmLibrary')?.classList.contains('hidden'),controls:!document.getElementById('adjustmentsPanel')?.classList.contains('hidden')}));
+        document.getElementById('toggleControlsPanelBtn')?.addEventListener('click', () => applyWorkspaceLayout({library:!document.getElementById('filmLibrary')?.classList.contains('hidden'),controls:document.getElementById('adjustmentsPanel')?.classList.contains('hidden')}));
+        document.getElementById('resetWorkspaceBtn')?.addEventListener('click', resetWorkspaceLayout);
+        document.getElementById('showShortcutsBtn')?.addEventListener('click', () => toggleShortcutsDialog(true));
+        document.getElementById('closeShortcutsBtn')?.addEventListener('click', () => toggleShortcutsDialog(false));
+        document.getElementById('shortcutsDialog')?.addEventListener('click', (e) => { if (e.target?.id === 'shortcutsDialog') toggleShortcutsDialog(false); });
         document.getElementById('undoBtn')?.addEventListener('click', undoEdit);
         document.getElementById('redoBtn')?.addEventListener('click', redoEdit);
+        document.getElementById('saveProjectBtn')?.addEventListener('click', downloadProjectFile);
+        document.getElementById('openProjectBtn')?.addEventListener('click', () => document.getElementById('openProjectInput')?.click());
+        document.getElementById('openProjectInput')?.addEventListener('change', (e) => { openProjectFile(e.target.files?.[0]); e.target.value=''; });
 
         document.querySelectorAll('.lib-tab').forEach((tab) => {
           tab.addEventListener('click', () => {
@@ -4404,6 +5381,11 @@ ${curveNodes}
         document.querySelectorAll('.view-mode-btn').forEach((btn) => {
           btn.addEventListener('click', () => setViewMode(btn.dataset.viewMode));
         });
+        document.getElementById('grid4UseCurrentBtn')?.addEventListener('click', () => {
+          state.grid4Ids[0] = state.activePresetId || BUILTIN_PRESETS[0].id;
+          renderGrid4Overlay();
+          showToast('Current film look placed in comparison slot 1.');
+        });
 
         document.getElementById('renderQualityBtn')?.addEventListener('click', (e) => {
           state.highQualityPreview = !state.highQualityPreview;
@@ -4418,10 +5400,13 @@ ${curveNodes}
           const metaEl = document.getElementById('sceneMetaLabel');
           if (metaEl) metaEl.textContent = SCENE_META[state.scene] || SCENE_META.coastal;
           renderPreviewStage();
+          renderPhotoLibrary();
           showToast('Restored default 35mm test scenes.');
         });
 
         document.getElementById('exportContactSheetBtn')?.addEventListener('click', exportContactSheet);
+        document.getElementById('copyBatchLookBtn')?.addEventListener('click', copyCurrentBatchAdjustments);
+        document.getElementById('pasteBatchLookBtn')?.addEventListener('click', pasteBatchAdjustments);
 
         document.getElementById('saveCustomPresetBtn')?.addEventListener('click', saveCurrentLookAsCustomPreset);
 
@@ -4429,6 +5414,7 @@ ${curveNodes}
         document.getElementById('downloadXmpInlineBtn')?.addEventListener('click', exportCurrentXmp);
         document.getElementById('exportJsonBtn')?.addEventListener('click', exportCurrentJsonRecipe);
         document.getElementById('exportJpgBtn')?.addEventListener('click', exportCurrentGradedJpg);
+        document.getElementById('exportBatchJpgBtn')?.addEventListener('click', exportBatchGradedJpgsZip);
         document.getElementById('exportZipBtn')?.addEventListener('click', exportPresetPackZip);
 
         const matchLookInput = document.getElementById('matchLookPhotoInput');
@@ -4447,6 +5433,7 @@ ${curveNodes}
         if (matchRecipeSelect) {
           matchRecipeSelect.value = state.matchRecipe || 'complete';
           matchRecipeSelect.addEventListener('change', () => {
+            pushUndoState();
             state.matchRecipe = matchRecipeSelect.value;
             if (state.lastMatchedFull) {
               const scaled = scaleMatchedLookByStrength(state.lastMatchedFull, state.matchStrength, state.matchMode);
@@ -4521,7 +5508,13 @@ ${curveNodes}
 
         window.addEventListener('keydown', (e) => {
           const tag = document.activeElement?.tagName?.toLowerCase();
-          const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+          const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || document.activeElement?.isContentEditable;
+          if (e.key === 'Escape' && !document.getElementById('shortcutsDialog')?.classList.contains('hidden')) { toggleShortcutsDialog(false); return; }
+          if (isTyping) return;
+          if ((e.metaKey || e.ctrlKey) && e.key === '1') { e.preventDefault(); applyWorkspaceLayout({library:document.getElementById('filmLibrary')?.classList.contains('hidden'),controls:!document.getElementById('adjustmentsPanel')?.classList.contains('hidden')}); return; }
+          if ((e.metaKey || e.ctrlKey) && e.key === '2') { e.preventDefault(); applyWorkspaceLayout({library:!document.getElementById('filmLibrary')?.classList.contains('hidden'),controls:document.getElementById('adjustmentsPanel')?.classList.contains('hidden')}); return; }
+          if ((e.metaKey || e.ctrlKey) && e.key === '0') { e.preventDefault(); resetWorkspaceLayout(); return; }
+          if (!e.metaKey && !e.ctrlKey && !e.altKey && e.key === '?') { toggleShortcutsDialog(); return; }
           if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
             e.preventDefault();
             if (e.shiftKey) redoEdit();
@@ -4533,7 +5526,6 @@ ${curveNodes}
             redoEdit();
             return;
           }
-          if (isTyping) return;
           if (e.code === 'Space') {
             e.preventDefault();
             if (state.viewMode === 'split') {
@@ -4586,13 +5578,16 @@ ${curveNodes}
           });
         }
         mountAllSliders();
+        restoreProjectAutosave();
         syncIdentityInputsFromState();
         renderPresetButtons();
         bindSplitSlider();
         bindToneCurveEditor();
+        bindCurvePointEditor();
         bindSceneAndUpload();
         bindControlsAndActions();
         bindFilmFrameLab();
+        bindPhotoLibrary();
         setSplitPosition(state.splitPos);
         updateHistoryButtons();
         commitFullStateUpdate();
@@ -4605,5 +5600,68 @@ ${curveNodes}
       }
     })();
   </script>
+<!-- AOMSAMUT XMP STUDIO V7.1 Studio Health & Performance -->
+<script>
+(function () {
+  'use strict';
+  const panel = document.getElementById('studioHealthPanel');
+  const openBtn = document.getElementById('studioHealthBtn');
+  const closeBtn = document.getElementById('studioHealthClose');
+  const runBtn = document.getElementById('studioHealthRun');
+  const results = document.getElementById('studioHealthResults');
+  const summary = document.getElementById('studioHealthSummary');
+  if (!panel || !openBtn || !closeBtn || !runBtn || !results || !summary) return;
+
+  function closePanel() { panel.classList.add('hidden'); openBtn.focus(); }
+  openBtn.addEventListener('click', function () { panel.classList.remove('hidden'); runChecks(); });
+  closeBtn.addEventListener('click', closePanel);
+  panel.addEventListener('click', function (event) { if (event.target === panel) closePanel(); });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !panel.classList.contains('hidden')) closePanel(); });
+
+  function row(label, ok, detail, severity) {
+    return { label, ok, detail, severity: severity || (ok ? 'pass' : 'warn') };
+  }
+  function runChecks() {
+    runBtn.disabled = true; runBtn.textContent = 'Checking…';
+    const checks = [];
+    const required = ['studioWorkspace','undoBtn','redoBtn','exportJpgBtn','exportXmpBtn','saveProjectBtn','openProjectBtn','exportBatchJpgBtn'];
+    const missing = required.filter(id => !document.getElementById(id));
+    checks.push(row('Core studio controls', missing.length === 0, missing.length ? 'Missing: ' + missing.join(', ') : 'All checked controls are present.'));
+
+    let canvasOK = false;
+    try { const c = document.createElement('canvas'); canvasOK = !!(c.getContext && c.getContext('2d')); } catch (_) {}
+    checks.push(row('Canvas rendering API', canvasOK, canvasOK ? '2D canvas context is available.' : 'Canvas 2D is unavailable in this browser.', 'pass'));
+
+    const fileAPIs = !!(window.File && window.FileReader && window.Blob && window.URL && URL.createObjectURL);
+    checks.push(row('Local file APIs', fileAPIs, fileAPIs ? 'File reading and Blob URL APIs are available.' : 'One or more file APIs are unavailable.'));
+
+    let storageOK = false;
+    try { const key = '__aomsamut_v71_health_test__'; localStorage.setItem(key, 'ok'); storageOK = localStorage.getItem(key) === 'ok'; localStorage.removeItem(key); } catch (_) {}
+    checks.push(row('Browser local storage', storageOK, storageOK ? 'A temporary write/read/delete test passed on this browser.' : 'Storage is blocked or full; autosave and library metadata may not persist.'));
+
+    const imageCount = Array.from(document.images).filter(img => img.complete && img.naturalWidth > 0).length;
+    checks.push(row('Image element status', true, imageCount + ' image element(s) currently report loaded. This does not test user-selected source photos.'));
+
+    const loadedCanvases = Array.from(document.querySelectorAll('canvas')).filter(c => c.width > 0 && c.height > 0);
+    checks.push(row('Canvas dimensions', true, loadedCanvases.length + ' non-empty canvas element(s) detected.'));
+
+    const loadedImgs = Array.from(document.querySelectorAll('img')).filter(img => img.complete && img.naturalWidth > 0);
+    const megapixels = loadedImgs.reduce((sum, img) => sum + (img.naturalWidth * img.naturalHeight / 1e6), 0);
+    if (loadedImgs.length) checks.push(row('Loaded image size advisory', megapixels < 80, 'Approx. ' + megapixels.toFixed(1) + ' megapixels across loaded image elements. Large images may need more memory; this is not a measurement of available RAM.', megapixels < 80 ? 'pass' : 'warn'));
+
+    const failed = checks.filter(c => !c.ok && c.severity !== 'warn').length;
+    const warnings = checks.filter(c => c.severity === 'warn' || !c.ok).length;
+    summary.textContent = failed ? failed + ' check(s) need attention · ' + warnings + ' warning(s).' : 'Checks completed · ' + warnings + ' warning(s).';
+    results.innerHTML = checks.map(c => {
+      const tone = c.severity === 'warn' || !c.ok ? 'border-amber-500/30 bg-amber-500/5' : 'border-emerald-500/25 bg-emerald-500/5';
+      const mark = c.severity === 'warn' || !c.ok ? '!' : '✓';
+      return '<div class="rounded-xl border ' + tone + ' px-3 py-2"><div class="flex items-center gap-2"><span class="text-xs font-semibold">' + mark + '</span><span class="text-xs font-medium text-lab-ink"></span></div><p class="mt-1 text-[11px] leading-relaxed text-lab-muted"></p></div>';
+    }).join('');
+    Array.from(results.children).forEach((el, i) => { el.querySelector('span:last-child').textContent = checks[i].label; el.querySelector('p').textContent = checks[i].detail; });
+    runBtn.disabled = false; runBtn.textContent = 'Run again';
+  }
+  runBtn.addEventListener('click', runChecks);
+})();
+</script>
 </body>
 </html>
