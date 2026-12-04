@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- AOMSAMUT XMP STUDIO V7.3 Professional Colour Management · based on V7.1 -->
+<!-- AOMSAMUT XMP STUDIO V7.8 Match Look & Adobe XMP Professional · based on V7.7.1 -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOMSAMUT XMP STUDIO V7.3 Professional Colour Management</title>
+  <title>AOMSAMUT XMP STUDIO V7.8 Match Look & Adobe XMP Professional</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -674,15 +674,15 @@
         </button>
       </div>
 
-      <!-- V7.5 Export Profiles + V7.4 Export & Metadata Integrity -->
+      <!-- V7.6 Export Profiles + V7.4 Export & Metadata Integrity -->
       <section id="exportIntegrityPanel" class="rounded-xl border border-lab-line bg-lab-surface p-3 space-y-3">
-        <div class="flex items-center justify-between gap-2"><div><h3 class="text-[11px] font-bold uppercase tracking-widest text-lab-ink">Export & Metadata</h3><p class="text-[10px] text-lab-muted mt-0.5">Reusable export profiles for web, social, print and custom output</p></div><span class="rounded-md border border-lab-accent/40 px-2 py-1 text-[9px] font-mono text-lab-accent">V7.5</span></div>
+        <div class="flex items-center justify-between gap-2"><div><h3 class="text-[11px] font-bold uppercase tracking-widest text-lab-ink">Export & Metadata</h3><p class="text-[10px] text-lab-muted mt-0.5">Reusable export profiles for web, social, print and custom output</p></div><span class="rounded-md border border-lab-accent/40 px-2 py-1 text-[9px] font-mono text-lab-accent">V7.6</span></div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <label class="text-[10px] text-lab-muted space-y-1">JPEG quality<select id="exportQuality" class="w-full rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-xs text-lab-ink"><option value="0.92">High · 92%</option><option value="0.97" selected>Very high · 97%</option><option value="1">Maximum · 100%</option><option value="0.85">Smaller · 85%</option></select></label>
           <label class="text-[10px] text-lab-muted space-y-1">Max long edge<select id="exportMaxEdge" class="w-full rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-xs text-lab-ink"><option value="0">Original (up to safety limit)</option><option value="6000">6000 px</option><option value="4000">4000 px</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1600">1600 px</option></select></label>
           <label class="text-[10px] text-lab-muted space-y-1 col-span-2">Export filename<input id="exportFilename" type="text" maxlength="90" value="AOMSAMUT_graded" class="w-full rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-xs text-lab-ink" /></label>
           <div class="col-span-2 rounded-lg border border-lab-line bg-lab-bg/70 p-2 space-y-2">
-            <div class="flex items-center justify-between gap-2"><label for="exportProfileSelect" class="text-[10px] font-semibold text-lab-ink">Export profile</label><span class="text-[9px] text-lab-muted">V7.5</span></div>
+            <div class="flex items-center justify-between gap-2"><label for="exportProfileSelect" class="text-[10px] font-semibold text-lab-ink">Export profile</label><span class="text-[9px] text-lab-muted">V7.6</span></div>
             <div class="flex gap-2">
               <select id="exportProfileSelect" class="min-w-0 flex-1 rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-xs text-lab-ink">
                 <option value="quality">High Quality · Full Size</option>
@@ -781,7 +781,7 @@
               <div class="flex justify-between text-[9px] text-lab-muted"><span>Texture / grain estimate</span><span id="refMetricTexture">—</span></div><div class="h-1.5 rounded-full bg-lab-panel overflow-hidden"><div id="refMetricTextureBar" class="h-full rounded-full bg-lab-accent" style="width:0%"></div></div>
               <div class="flex justify-between text-[9px] text-lab-muted"><span>Highlight energy</span><span id="refMetricHalation">—</span></div><div class="h-1.5 rounded-full bg-lab-panel overflow-hidden"><div id="refMetricHalationBar" class="h-full rounded-full bg-lab-accent" style="width:0%"></div></div>
             </div>
-            <p id="referenceAnalysisNote" class="text-[9px] leading-relaxed text-lab-muted">Reference matching analyses tonal distribution, colour balance, texture and highlight structure. Grain and halation are visual estimates, not reliable recovery of the original capture settings.</p>
+            <p id="referenceAnalysisNote" class="text-[9px] leading-relaxed text-lab-muted">Reference matching analyses tonal distribution, colour balance, texture and highlight structure. Grain and halation are visual estimates, not reliable recovery of the original capture settings.</p><p class="text-[10px] leading-relaxed text-amber-300/90">Match Look creates an estimated style recipe from reference images; it does not perform pixel-by-pixel target matching. Use one reference with similar lighting for the most consistent result. Grain, halation and vignette are not guessed from scene texture or lighting.</p>
           </div>
         </div>
 
@@ -795,6 +795,22 @@
           </button>
         </div>
       </div>
+
+      <!-- V7.7 RAW source development controls -->
+      <section id="rawDevelopPanel" class="space-y-3 bg-lab-panel/80 border border-lab-accent/50 rounded-xl p-3">
+        <div class="flex items-center justify-between gap-2">
+          <div><div class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V7.7 · RAW Source Development</div><p class="text-[10px] text-lab-muted mt-1">Corrections are applied before the film look.</p></div>
+          <button id="rawDevelopReset" type="button" class="text-[10px] font-mono text-lab-muted hover:text-lab-ink border border-lab-line rounded-lg px-2 py-1">Reset</button>
+        </div>
+        <div class="rounded-lg bg-lab-bg/80 border border-lab-line p-2 text-[9px] leading-relaxed text-lab-muted">These controls adjust the decoded 8-bit working image. They are not sensor-level RAW recovery; clipped highlights cannot be reconstructed after demosaicing.</div>
+        <div class="space-y-2.5">
+          <div><div class="flex justify-between text-[10px]"><label for="rawDevExposure" class="text-lab-ink">Exposure compensation</label><output id="rawDevExposureOut" class="font-mono text-lab-accent">0.00 EV</output></div><input id="rawDevExposure" class="lab-slider w-full" type="range" min="-2" max="2" step="0.05" value="0"></div>
+          <div><div class="flex justify-between text-[10px]"><label for="rawDevTemp" class="text-lab-ink">Temperature</label><output id="rawDevTempOut" class="font-mono text-lab-accent">0</output></div><input id="rawDevTemp" class="lab-slider w-full" type="range" min="-100" max="100" step="1" value="0"></div>
+          <div><div class="flex justify-between text-[10px]"><label for="rawDevTint" class="text-lab-ink">Tint</label><output id="rawDevTintOut" class="font-mono text-lab-accent">0</output></div><input id="rawDevTint" class="lab-slider w-full" type="range" min="-100" max="100" step="1" value="0"></div>
+          <div><div class="flex justify-between text-[10px]"><label for="rawDevHighlights" class="text-lab-ink">Highlight compression</label><output id="rawDevHighlightsOut" class="font-mono text-lab-accent">0%</output></div><input id="rawDevHighlights" class="lab-slider w-full" type="range" min="0" max="100" step="1" value="0"></div>
+          <div><div class="flex justify-between text-[10px]"><label for="rawDevShadows" class="text-lab-ink">Shadow lift</label><output id="rawDevShadowsOut" class="font-mono text-lab-accent">0%</output></div><input id="rawDevShadows" class="lab-slider w-full" type="range" min="0" max="100" step="1" value="0"></div>
+        </div>
+      </section>
 
       <!-- Basic Tone & Color Sliders -->
       <div class="space-y-2.5 bg-lab-panel/70 border border-lab-line rounded-xl p-3">
@@ -944,14 +960,15 @@
   <div id="rawWorkflowModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 p-4" role="dialog" aria-modal="true" aria-labelledby="rawWorkflowTitle">
     <div class="w-full max-w-xl rounded-2xl border border-lab-line bg-lab-card shadow-2xl overflow-hidden">
       <div class="flex items-start justify-between gap-3 p-5 border-b border-lab-line">
-        <div><p class="text-[10px] uppercase tracking-[.2em] text-lab-accent font-semibold">V6.5 · RAW workflow bridge</p><h2 id="rawWorkflowTitle" class="text-lg font-semibold text-lab-ink mt-1">RAW &amp; DNG compatibility</h2><p class="text-xs text-lab-muted mt-1">A transparent workflow guide — not a fake RAW decoder.</p></div>
+        <div><p class="text-[10px] uppercase tracking-[.2em] text-lab-accent font-semibold">V7.7 · LIBRAW WEBASSEMBLY</p><h2 id="rawWorkflowTitle" class="text-lg font-semibold text-lab-ink mt-1">RAW &amp; DNG development</h2><p class="text-xs text-lab-muted mt-1">Decode camera RAW files locally in your browser.</p></div>
         <button id="rawWorkflowClose" type="button" class="rounded-lg px-3 py-1.5 text-sm border border-lab-line text-lab-ink hover:bg-lab-panel" aria-label="Close">✕</button>
       </div>
       <div class="p-5 space-y-4 text-sm text-lab-ink">
-        <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3"><p class="font-semibold text-amber-300">Important limitation</p><p class="text-xs text-lab-muted mt-1">This browser build does not yet contain a LibRaw-class decoder. Selecting a camera RAW file will not silently convert it or treat it as a normal photo. The original RAW data remains untouched.</p></div>
+        <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3"><p class="font-semibold text-emerald-300">Browser RAW decoder</p><p class="text-xs text-lab-muted mt-1">V7.6 loads LibRaw WebAssembly on demand from a public CDN. RAW decoding runs in a browser worker. Your original RAW file is not uploaded to AOMSAMUT or another server. An internet connection is required the first time the decoder loads.</p></div>
         <div><p class="font-semibold">RAW formats recognised</p><p class="text-xs text-lab-muted mt-1">Adobe DNG, Canon CR2 / CR3, Nikon NEF / NRW, Sony ARW / SRF / SR2, Fujifilm RAF, Olympus ORF, Panasonic RW2, Pentax PEF and several other common RAW extensions.</p></div>
-        <div><p class="font-semibold">Recommended workflow today</p><ol class="list-decimal pl-5 mt-2 space-y-1 text-xs text-lab-muted"><li>Develop the RAW file in a RAW-capable application such as darktable, RawTherapee, Lightroom or your camera manufacturer's software.</li><li>Export a 16-bit TIFF when available, preferably in a wide-gamut colour space, with sharpening and noise reduction kept neutral if you want to shape them here.</li><li>Open that TIFF in AOMSAMUT Studio for the film look, colour grading, frame effects and JPG export.</li><li>Keep the original RAW and its XMP sidecar together as your source archive.</li></ol></div>
-        <p data-raw-status class="text-[11px] text-lab-muted border-t border-lab-line pt-3">V6.5 adds RAW file recognition and a safe hand-off workflow. Direct sensor decoding, demosaicing, camera-matrix colour, white-balance recovery and highlight reconstruction are not yet implemented.</p>
+        <div><p class="font-semibold">What the decoder does</p><ul class="list-disc pl-5 mt-2 space-y-1 text-xs text-lab-muted"><li>Reads supported RAW formats including DNG, CR2, CR3, NEF, ARW, RAF, ORF and RW2 (camera/codec support varies).</li><li>Uses LibRaw demosaicing and camera white balance to create an sRGB preview image.</li><li>Passes the decoded image into the existing AOMSAMUT film and colour workflow.</li><li>Leaves the original RAW file unchanged.</li></ul></div>
+        <div class="rounded-xl border border-lab-line bg-lab-panel p-3"><p class="font-semibold text-xs">Important notes</p><p class="text-xs text-lab-muted mt-1">The first decode downloads the decoder module and WebAssembly assets. Large RAW files can take time and use significant memory. The current bridge creates an 8-bit sRGB working image; it is not a 16-bit linear RAW pipeline and does not preserve the sensor mosaic for later reprocessing. V7.7 adds pre-film exposure, temperature, tint, highlight-compression and shadow-lift controls to this decoded image; these cannot recover sensor data already clipped during decoding.</p></div>
+        <p data-raw-status class="text-[11px] text-lab-muted border-t border-lab-line pt-3">RAW engine: not loaded yet. Choose a RAW file to initialise the decoder. If the CDN or worker cannot load, regular image editing remains available.</p>
       </div>
       <div class="flex justify-end p-4 border-t border-lab-line"><button id="rawWorkflowDone" type="button" class="px-4 py-2 rounded-xl bg-lab-accent text-white text-xs font-semibold">Got it</button></div>
     </div>
@@ -962,6 +979,7 @@
       'use strict';
 
       const STORAGE_KEY = 'aomsamut_xmp_studio_custom_presets_v1';
+      // V7.6: Lazy-load LibRaw WebAssembly from jsDelivr; RAW pixels are decoded locally in its worker.
       const AOMSAMUT_STUDIO_VERSION = '3.0.0';
       const MAX_HISTORY = 30;
       const MAX_PREVIEW_DIM = 1100;
@@ -2062,9 +2080,13 @@
         const midLumaAdj = (p.LumaMidtones || 0) * 0.4;
         const hiLumaAdj = (p.LumaHighlights || 0) * 0.4;
 
-        const exposureFinal = (Number(p.Exposure2012 || 0) + midLumaAdj * 0.015).toFixed(2);
-        const shadowsFinal = Math.round((p.Shadows2012 || 0) + shadowLumaAdj);
-        const highlightsFinal = Math.round((p.Highlights2012 || 0) + hiLumaAdj);
+        const rd = rawDevelop || { exposure: 0, temp: 0, tint: 0, highlights: 0, shadows: 0 };
+        // Map source-stage tonal controls into Adobe's closest standard controls.
+        // Relative WB sliders are deliberately stored in the AOMSAMUT namespace,
+        // not mislabeled as Adobe Kelvin/Tint values.
+        const exposureFinal = (Number(p.Exposure2012 || 0) + Number(rd.exposure || 0) + midLumaAdj * 0.015).toFixed(2);
+        const shadowsFinal = Math.round((p.Shadows2012 || 0) + shadowLumaAdj + Number(rd.shadows || 0) * 0.6);
+        const highlightsFinal = Math.round((p.Highlights2012 || 0) + hiLumaAdj - Number(rd.highlights || 0) * 0.6);
 
         const rgbPts = (eff.curves && eff.curves.rgb) || [{ x: 0, y: 0 }, { x: 1, y: 1 }];
         const curveXml = (points) => (points || [{ x: 0, y: 0 }, { x: 1, y: 1 }])
@@ -2082,11 +2104,18 @@
         }).join('\n');
 
         return `<?xml version="1.0" encoding="UTF-8"?>
-<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="AOMSAMUT XMP STUDIO V5">
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="AOMSAMUT XMP STUDIO V7.8">
  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
   <rdf:Description rdf:about=""
     xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
     xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+    xmlns:aoms="https://aomsamut.com/ns/xmp/1.0/"
+    aoms:SchemaVersion="1.0"
+    aoms:RawDevelopExposureEV="${Number(rd.exposure || 0).toFixed(2)}"
+    aoms:RawDevelopTemperatureOffset="${Math.round(Number(rd.temp || 0))}"
+    aoms:RawDevelopTintOffset="${Math.round(Number(rd.tint || 0))}"
+    aoms:RawDevelopHighlightCompression="${Math.round(Number(rd.highlights || 0))}"
+    aoms:RawDevelopShadowLift="${Math.round(Number(rd.shadows || 0))}"
     crs:PresetType="Normal"
     crs:Cluster=""
     crs:Name="${escapeXml(eff.name)}"
@@ -2129,7 +2158,7 @@
     crs:SupportsAmount="True"
 ${hslAttrs}>
 ${curveNodes}
-   <xmp:CreatorTool>AOMSAMUT XMP STUDIO V5.4 · Film Comparison Lab</xmp:CreatorTool>
+   <xmp:CreatorTool>AOMSAMUT XMP STUDIO V7.8 · Match Look & Adobe XMP Professional</xmp:CreatorTool>
   </rdf:Description>
  </rdf:RDF>
 </x:xmpmeta>`;
@@ -2242,7 +2271,13 @@ ${curveNodes}
         const appOnly = [
           ['V3Halation', 'Halation strength'], ['V3HalationThreshold', 'Halation threshold'],
           ['V3HighlightRollOff', 'Custom highlight roll-off'], ['V3HighlightWarmth', 'Highlight warmth'],
-          ['V3GrainChroma', 'Chromatic grain'], ['V3GrainFine', 'Fine-grain character']
+          ['V3GrainChroma', 'Chromatic grain'], ['V3GrainFine', 'Fine-grain character'],
+          ['V56BloomAmount', 'Custom bloom / glow'], ['V56BloomThreshold', 'Custom bloom threshold'],
+          ['V56BloomSoftness', 'Custom bloom softness'], ['V56GrainSoftness', 'Custom grain softness'],
+          ['V64ToeLift', 'Film toe lift'], ['V64HighlightChroma', 'Highlight chroma compression'],
+          ['V64ChannelBlend', 'Film channel interaction'], ['V64PrintDensity', 'Print density response'],
+          ['V55SkinProtect', 'Skin-tone protection'],
+          ['LumaShadows', 'Shadow luminance balance'], ['LumaMidtones', 'Midtone luminance balance'], ['LumaHighlights', 'Highlight luminance balance']
         ].filter(([key]) => Math.abs(Number(p[key] || 0)) > 0);
         const hasCustomHsl = Boolean(eff.hsl && HSL_CHANNELS.some(ch => ['hue','sat','lum'].some(k => Math.abs(Number(eff.hsl[ch]?.[k] || 0)) > 0)));
         const hasCustomCurves = Boolean(eff.curves && ['rgb','red','green','blue'].some(ch => {
@@ -2254,9 +2289,13 @@ ${curveNodes}
           'HSL colour adjustments and RGB tone curves',
           'V5.5 skin-tone protection is a local rendering control and is not represented as a standard Lightroom XMP setting',
           'Three-zone colour grading',
-          'Standard grain and post-crop vignette fields'
+          'Standard grain and post-crop vignette fields',
+          'RAW-stage exposure / highlight / shadow controls mapped to closest Adobe tonal controls (combined with existing values)'
         ];
         const appDetails = appOnly.map(([,label]) => label);
+        const rd = rawDevelop || {};
+        if (Number(rd.temp || 0) || Number(rd.tint || 0)) appDetails.push('Relative RAW temperature/tint offsets (saved in AOMSAMUT XMP namespace; not interpreted by Adobe as Kelvin/Tint)');
+        if (Number(rd.highlights || 0) || Number(rd.shadows || 0)) appDetails.push('RAW highlight/shadow source-stage values also retained in AOMSAMUT namespace; Adobe receives a closest tonal approximation');
         if (hasCustomHsl) mappedDetails.push('Custom HSL channel adjustments');
         if (hasCustomCurves) mappedDetails.push('Custom RGB tone curves');
         if (frameSettings?.enabled) appDetails.push('Film Frame Lab border (not part of Lightroom XMP)');
@@ -2686,6 +2725,40 @@ ${curveNodes}
         return knee + norm * span;
       }
 
+      // V7.8: source corrections retained in AOMSAMUT XMP namespace; Adobe receives explicit closest-standard mappings.
+      // Relative WB offsets are not misrepresented as Kelvin/Tint metadata.
+      const rawDevelop = { exposure: 0, temp: 0, tint: 0, highlights: 0, shadows: 0 };
+      function updateRawDevelopReadouts() {
+        const values = [
+          ['rawDevExposure','rawDevExposureOut',v => `${Number(v).toFixed(2)} EV`],
+          ['rawDevTemp','rawDevTempOut',v => `${Number(v)}`],
+          ['rawDevTint','rawDevTintOut',v => `${Number(v)}`],
+          ['rawDevHighlights','rawDevHighlightsOut',v => `${Number(v)}%`],
+          ['rawDevShadows','rawDevShadowsOut',v => `${Number(v)}%`]
+        ];
+        values.forEach(([inputId, outputId, format]) => {
+          const input = document.getElementById(inputId), output = document.getElementById(outputId);
+          if (input && output) output.textContent = format(input.value);
+        });
+      }
+      function readRawDevelopControls() {
+        rawDevelop.exposure = Number(document.getElementById('rawDevExposure')?.value || 0);
+        rawDevelop.temp = Number(document.getElementById('rawDevTemp')?.value || 0);
+        rawDevelop.tint = Number(document.getElementById('rawDevTint')?.value || 0);
+        rawDevelop.highlights = Number(document.getElementById('rawDevHighlights')?.value || 0);
+        rawDevelop.shadows = Number(document.getElementById('rawDevShadows')?.value || 0);
+        updateRawDevelopReadouts();
+        if (typeof renderPreviewStage === 'function') renderPreviewStage();
+      }
+      ['rawDevExposure','rawDevTemp','rawDevTint','rawDevHighlights','rawDevShadows'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', readRawDevelopControls);
+      });
+      document.getElementById('rawDevelopReset')?.addEventListener('click', () => {
+        ['rawDevExposure','rawDevTemp','rawDevTint','rawDevHighlights','rawDevShadows'].forEach(id => { const el = document.getElementById(id); if (el) el.value = '0'; });
+        readRawDevelopControls();
+      });
+      updateRawDevelopReadouts();
+
       function renderFilteredOntoCanvas(srcCanvas, dstCanvas, eff) {
         if (!srcCanvas || !dstCanvas) return;
         const w = srcCanvas.width;
@@ -2700,6 +2773,36 @@ ${curveNodes}
         try { dstCtx = dstCanvas.getContext('2d', { colorSpace: 'srgb' }); } catch (_) { dstCtx = dstCanvas.getContext('2d'); }
         const imgData = srcCtx.getImageData(0, 0, w, h);
         const data = imgData.data;
+        // V7.7 source stage: exposure/WB approximation and tonal shaping before film rendering.
+        const rd = rawDevelop;
+        const rdExp = Math.pow(2, rd.exposure);
+        const warm = rd.temp / 100, greenTint = rd.tint / 100;
+        const gainR = rdExp * (1 + warm * 0.18 - greenTint * 0.025);
+        const gainG = rdExp * (1 + greenTint * 0.10);
+        const gainB = rdExp * (1 - warm * 0.18 - greenTint * 0.025);
+        const hiStrength = rd.highlights / 100, shStrength = rd.shadows / 100;
+        if (rd.exposure || rd.temp || rd.tint || rd.highlights || rd.shadows) {
+          for (let i = 0; i < data.length; i += 4) {
+            let r = Math.min(1, Math.max(0, data[i] / 255 * gainR));
+            let g = Math.min(1, Math.max(0, data[i + 1] / 255 * gainG));
+            let b = Math.min(1, Math.max(0, data[i + 2] / 255 * gainB));
+            const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            if (hiStrength > 0 && lum > 0.55) {
+              const t = (lum - 0.55) / 0.45;
+              const compressed = 0.55 + 0.45 * (t / (1 + hiStrength * t * 2.2));
+              const scale = compressed / Math.max(0.0001, lum);
+              r *= scale; g *= scale; b *= scale;
+            }
+            if (shStrength > 0 && lum < 0.45) {
+              const t = (0.45 - lum) / 0.45;
+              const lift = shStrength * 0.22 * t * t;
+              r += lift; g += lift; b += lift;
+            }
+            data[i] = Math.round(Math.min(1, r) * 255);
+            data[i + 1] = Math.round(Math.min(1, g) * 255);
+            data[i + 2] = Math.round(Math.min(1, b) * 255);
+          }
+        }
         const p = eff.params;
         // V3: build a blurred highlight-only energy map once per render (not per pixel).
         const haloAmount = (Number(p.V3Halation || 0) / 100);
@@ -4264,10 +4367,83 @@ ${curveNodes}
         modal.classList.remove('flex');
       }
 
+      const RAW_FILE_RE = /\.(dng|cr2|cr3|nef|nrw|arw|srf|sr2|raf|orf|rw2|pef|3fr|fff|iiq|rwl|erf|kdc|dcr|mos|mrw|x3f)$/i;
+      let rawDecoderModulePromise = null;
+      async function loadRawDecoderModule() {
+        if (!rawDecoderModulePromise) {
+          rawDecoderModulePromise = import('https://cdn.jsdelivr.net/npm/libraw-wasm-nothread@1.6.0-nothread.1/+esm')
+            .catch((error) => { rawDecoderModulePromise = null; throw error; });
+        }
+        return rawDecoderModulePromise;
+      }
+
+      async function decodeRawFileToPng(file) {
+        const status = document.querySelector('[data-raw-status]');
+        const setStatus = (message) => { if (status) status.textContent = message; };
+        let decoder = null;
+        try {
+          if (file.size > 150 * 1024 * 1024) throw new Error('This RAW file is over 150 MB. Try a smaller file to avoid browser memory limits.');
+          showRawWorkflow(`Loading RAW decoder for "${file.name}"…`);
+          setStatus('Loading LibRaw WebAssembly from jsDelivr…');
+          const mod = await loadRawDecoderModule();
+          const LibRawCtor = mod.default || mod.LibRaw || mod.default?.LibRaw;
+          if (typeof LibRawCtor !== 'function') throw new Error('The RAW decoder module loaded, but its LibRaw constructor was not found.');
+          decoder = new LibRawCtor();
+          setStatus(`Decoding ${file.name} locally…`);
+          const bytes = new Uint8Array(await file.arrayBuffer());
+          await decoder.open(bytes, {
+            useCameraWb: true,
+            useAutoWb: false,
+            useCameraMatrix: 1,
+            outputColor: 1,
+            outputBps: 8,
+            userQual: 3,
+            noAutoBright: true,
+            highlight: 2
+          });
+          let metadata = null;
+          try { metadata = await decoder.metadata(); } catch (_) {}
+          const decoded = await decoder.imageData();
+          const width = Number(decoded?.width || decoded?.cols || decoded?.w || metadata?.width || 0);
+          const height = Number(decoded?.height || decoded?.rows || decoded?.h || metadata?.height || 0);
+          const pixelData = decoded?.data || decoded?.pixels || decoded?.imageData;
+          if (!width || !height || !pixelData || pixelData.length < width * height * 3) {
+            throw new Error('LibRaw opened this file but returned an unsupported pixel buffer. The original RAW file is unchanged.');
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width; canvas.height = height;
+          const ctx = canvas.getContext('2d', { colorSpace: 'srgb' });
+          if (!ctx) throw new Error('Could not create the sRGB canvas needed for RAW conversion.');
+          let rgba;
+          if (pixelData.length >= width * height * 4) {
+            rgba = new Uint8ClampedArray(pixelData);
+          } else {
+            rgba = new Uint8ClampedArray(width * height * 4);
+            for (let src = 0, dst = 0; src < width * height * 3; src += 3, dst += 4) {
+              rgba[dst] = pixelData[src]; rgba[dst + 1] = pixelData[src + 1]; rgba[dst + 2] = pixelData[src + 2]; rgba[dst + 3] = 255;
+            }
+          }
+          ctx.putImageData(new ImageData(rgba, width, height), 0, 0);
+          const blob = await new Promise((resolve, reject) => canvas.toBlob((b) => b ? resolve(b) : reject(new Error('Could not create the decoded working image.')), 'image/png'));
+          const stem = file.name.replace(/\.[^/.]+$/, '') || 'RAW Photo';
+          const decodedFile = new File([blob], `${stem}_RAW_DEVELOPED.png`, { type: 'image/png', lastModified: file.lastModified || Date.now() });
+          const camera = [metadata?.make, metadata?.model].filter(Boolean).join(' ');
+          setStatus(`Decoded successfully · ${width}×${height}px${camera ? ` · ${camera}` : ''}. Working image is 8-bit sRGB.`);
+          closeRawWorkflow();
+          addUploadedImageToBatch(decodedFile, true);
+          showToast(`RAW decoded: ${stem} (${width}×${height}px).`);
+        } catch (error) {
+          setStatus(`RAW decode failed: ${error?.message || 'Unknown error'}`);
+          showRawWorkflow(`Could not decode "${file.name}": ${error?.message || 'Unknown error'}. Your original RAW file has not been changed.`);
+        } finally {
+          try { decoder?.dispose?.(); } catch (_) {}
+        }
+      }
+
       function addUploadedImageToBatch(file, makeActive = true) {
-        const rawExtension = /\.(dng|cr2|cr3|nef|nrw|arw|srf|sr2|raf|orf|rw2|pef|3fr|fff|iiq|rwl|erf|kdc|dcr|mos|mrw|x3f)$/i.test(file?.name || '');
+        const rawExtension = RAW_FILE_RE.test(file?.name || '');
         if (file && rawExtension) {
-          showRawWorkflow(`"${file.name}" is recognised as a camera RAW file, but direct RAW decoding is not available in this browser build yet. Export a 16-bit TIFF from a RAW developer, then open that TIFF here.`);
+          decodeRawFileToPng(file);
           return;
         }
         const imageExtension = /\.(jpg|jpeg|png|webp|gif|bmp|avif|heic|heif|tif|tiff)$/i.test(file?.name || '');
@@ -4371,18 +4547,10 @@ ${curveNodes}
         });
 
         const baseName = slugifyFilename(eff.name);
-        sheet.toBlob((blob) => {
-          if (!blob) return;
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `${baseName}_Contact_Sheet.jpg`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1200);
-          showToast(`Exported ${baseName}_Contact_Sheet.jpg`);
-        }, 'image/jpeg', 0.92);
+        canvasToBlobSafe(sheet, 'image/jpeg', 0.92).then(blob => {
+          triggerStudioDownload(blob, `${baseName}_Contact_Sheet.jpg`);
+          showToast(`Contact sheet export started: ${baseName}_Contact_Sheet.jpg`);
+        }).catch(err => showToast(err?.message || 'Contact sheet export failed.'));
       }
 
       function exportCurrentXmp() {
@@ -4391,15 +4559,8 @@ ${curveNodes}
         try { validateXmpXml(xml); } catch (err) { showToast(err.message || 'XMP validation failed.'); return; }
         const filename = `${slugifyFilename(eff.name)}.xmp`;
         const blob = new Blob([xml], { type: 'application/rdf+xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1200);
-        showToast(`Exported ${filename}`);
+        try { triggerStudioDownload(blob, filename); showToast(`Export started: ${filename}. Check your browser downloads.`); }
+        catch (err) { showToast(err?.message || 'Could not download the XMP file.'); }
       }
 
       function exportCurrentJsonRecipe() {
@@ -4419,18 +4580,11 @@ ${curveNodes}
         };
         const filename = `${slugifyFilename(eff.name)}_recipe.json`;
         const blob = new Blob([JSON.stringify(recipe, null, 2)], { type: 'application/json;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1200);
-        showToast(`Exported ${filename}`);
+        try { triggerStudioDownload(blob, filename); showToast(`Export started: ${filename}. Check your browser downloads.`); }
+        catch (err) { showToast(err?.message || 'Could not download the JSON file.'); }
       }
 
-      // V7.5 Export Profiles: reusable output settings, stored only in this browser.
+      // V7.6 Export Profiles: reusable output settings, stored only in this browser.
       (function initExportProfiles() {
         const select = document.getElementById('exportProfileSelect');
         const quality = document.getElementById('exportQuality');
@@ -4503,6 +4657,48 @@ ${curveNodes}
       document.getElementById('refreshExportMetadata')?.addEventListener('click', refreshExportMetadata);
       document.getElementById('exportJpgBtn')?.addEventListener('click', refreshExportMetadata);
 
+      // V7.7.1: centralised, defensive browser download path.
+      function triggerStudioDownload(blob, filename) {
+        if (!(blob instanceof Blob) || blob.size === 0) throw new Error('The browser created an empty export file.');
+        if (!window.URL || typeof URL.createObjectURL !== 'function') throw new Error('This browser does not support local file downloads.');
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename || 'AOMSAMUT_export';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        try { a.click(); }
+        finally {
+          a.remove();
+          // Keep the object URL alive long enough for Chrome/Safari to begin the download.
+          window.setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_) {} }, 30000);
+        }
+      }
+
+      function canvasToBlobSafe(canvas, type, quality) {
+        return new Promise((resolve, reject) => {
+          if (!canvas || !canvas.width || !canvas.height) return reject(new Error('There is no rendered image to export.'));
+          try {
+            if (typeof canvas.toBlob === 'function') {
+              canvas.toBlob(blob => {
+                if (blob && blob.size) resolve(blob);
+                else reject(new Error('The browser could not encode this image. Try a smaller image or lower export dimensions.'));
+              }, type || 'image/jpeg', quality);
+              return;
+            }
+            const dataUrl = canvas.toDataURL(type || 'image/jpeg', quality);
+            const parts = dataUrl.split(',');
+            const mime = (parts[0].match(/data:([^;]+)/) || [])[1] || type || 'image/jpeg';
+            const binary = atob(parts[1]);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            resolve(new Blob([bytes], { type: mime }));
+          } catch (err) {
+            reject(new Error(err?.message || 'Canvas export was blocked. The image may be too large or its canvas may be restricted.'));
+          }
+        });
+      }
+
       function exportCurrentGradedJpg() {
         const eff = computeEffectiveState(state);
         const exportBase = (document.getElementById('exportFilename')?.value || `${slugifyFilename(eff.name)}_graded`).trim();
@@ -4563,25 +4759,12 @@ ${curveNodes}
         const w = exportCanvas.width;
         const h = exportCanvas.height;
 
-        try {
-          exportCanvas.toBlob((blob) => {
-          if (!blob) {
-            showToast('JPG export failed. Try Fast preview or a smaller source image.');
-            return;
-          }
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1200);
-          showToast(`Exported ${filename} (${w}×${h}px) · sRGB canvas pipeline`);
-          }, 'image/jpeg', Math.min(1, Math.max(0.5, Number(document.getElementById('exportQuality')?.value || 0.97))));
-        } catch (err) {
-          showToast(err?.message || 'JPG export failed. Try a smaller image.');
-        }
+        canvasToBlobSafe(exportCanvas, 'image/jpeg', Math.min(1, Math.max(0.5, Number(document.getElementById('exportQuality')?.value || 0.97))))
+          .then(blob => {
+            triggerStudioDownload(blob, filename);
+            showToast(`Export started: ${filename} (${w}×${h}px). Check your browser downloads.`);
+          })
+          .catch(err => showToast(err?.message || 'JPG export failed. Try a smaller image.'));
       }
 
       function bindSceneAndUpload() {
@@ -4642,7 +4825,7 @@ ${curveNodes}
               importXmpFile(xmpFile);
               return;
             }
-            const imgFiles = files.filter((f) => f.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif|bmp|avif)$/i.test(f.name));
+            const imgFiles = files.filter((f) => f.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif|bmp|avif|dng|cr2|cr3|nef|nrw|arw|srf|sr2|raf|orf|rw2|pef|3fr|fff|iiq|rwl|erf|kdc|dcr|mos|mrw|x3f)$/i.test(f.name));
             imgFiles.forEach((f, idx) => addUploadedImageToBatch(f, idx === imgFiles.length - 1));
           });
         }
@@ -4800,15 +4983,18 @@ ${curveNodes}
         const SplitToningHighlightSaturation = rgbToSplitSat(hiR, hiG, hiB, hiColorCount);
 
         const avgDiff = diffCount > 0 ? diffSum / diffCount : 0.03;
-        const GrainAmount = Math.round(Math.min(55, Math.max(0, (avgDiff - 0.025) * 900)));
-        const GrainSize = Math.round(Math.min(55, Math.max(12, 20 + GrainAmount * 0.4)));
-        const GrainFrequency = Math.round(Math.min(75, Math.max(35, 48 + GrainAmount * 0.35)));
+        // Grain cannot be reliably separated from scene texture, sharpening or JPEG artefacts.
+        // Leave it neutral rather than inventing film grain from edge energy.
+        const GrainAmount = 0;
+        const GrainSize = 25;
+        const GrainFrequency = 50;
 
         const avgCenter = centerN > 0 ? centerL / centerN : meanL;
         const avgCorner = cornerN > 0 ? cornerL / cornerN : meanL;
         const radialDiff = avgCorner - avgCenter;
-        const VignetteAmount = Math.round(Math.min(40, Math.max(-45, radialDiff * 190)));
-        const VignetteMidpoint = Math.round(Math.min(68, Math.max(32, 50 - VignetteAmount * 0.25)));
+        // A scene's lighting/composition is not evidence of lens/post-crop vignette.
+        const VignetteAmount = 0;
+        const VignetteMidpoint = 50;
 
         const hsl = createDefaultHsl();
         HSL_CHANNELS.forEach((ch) => {
@@ -4819,7 +5005,8 @@ ${curveNodes}
             const skinGuard = (ch === 'red' || ch === 'orange') ? 0.65 : 1.0;
             hsl[ch].sat = Math.round(Math.min(55, Math.max(-55, (chSat - meanSat) * 145 * skinGuard)));
             hsl[ch].lum = Math.round(Math.min(50, Math.max(-50, (chLum - meanL) * 140 * skinGuard)));
-            hsl[ch].hue = Math.round(Math.min(25, Math.max(-25, (chSat - 0.35) * 35 * skinGuard)));
+            // Mean saturation does not reveal hue displacement; do not fabricate HSL hue shifts.
+            hsl[ch].hue = 0;
           }
         });
         // Preserve natural warm skin-like colours by moderating red/orange shifts when present.
@@ -4875,7 +5062,8 @@ ${curveNodes}
         const suggestedV3 = {
           V3GrainChroma: Math.round(Math.max(4, Math.min(38, (meanSat * 24) + (textureScore * 0.08)))),
           V3GrainFine: Math.round(Math.max(28, Math.min(94, 92 - textureScore * 0.42))),
-          V3Halation: Math.round(Math.max(0, Math.min(42, highlightEnergy * 0.34 + (warmHighlight > 22 ? 5 : 0)))),
+          // Halation cannot be identified reliably from a flattened reference JPEG.
+          V3Halation: 0,
           V3HalationThreshold: Math.round(Math.max(62, Math.min(94, 94 - highlightEnergy * 0.18))),
           V3HighlightRollOff: Math.round(Math.max(12, Math.min(82, 24 + highlightEnergy * 0.52 + highlightClipRatio * 900))),
           V3HighlightWarmth: Math.round(Math.max(0, Math.min(72, 18 + warmHighlight * 0.62)))
@@ -4986,8 +5174,8 @@ ${curveNodes}
           referenceCount: count,
           group: 'AOMSAMUT Custom 35mm',
           desc: count === 1
-            ? `Matched tone, HSL, tone curve, grain & color from "${analyses[0].label}".`
-            : `Averaged mood board look from ${count} reference photos.`,
+            ? `Estimated tonal and colour recipe from "${analyses[0].label}". Grain, halation and vignette are left neutral because they cannot be reliably inferred from a flattened image.`
+            : `Averaged tonal and colour estimates from ${count} reference photos; scene-dependent effects are left neutral.`,
           monochrome,
           params: normalizeParams(avgParams),
           hsl: avgHsl,
@@ -5289,10 +5477,7 @@ ${curveNodes}
               const fctx = framed.getContext('2d');
               if (fctx) { fctx.drawImage(graded, 0, 0); paintFilmFrame(fctx, w, h, frameSettings); output = framed; }
             }
-            const blob = await new Promise((resolve, reject) => {
-              try { output.toBlob((b) => b ? resolve(b) : reject(new Error(`JPG encoding failed for ${item.label || 'photo ' + (i + 1)}.`)), 'image/jpeg', 0.97); }
-              catch (e) { reject(e); }
-            });
+            const blob = await canvasToBlobSafe(output, 'image/jpeg', Number(document.getElementById('exportQuality')?.value || 0.97));
             const bytes = new Uint8Array(await blob.arrayBuffer());
             totalBytes += bytes.byteLength;
             if (totalBytes > 200 * 1024 * 1024) throw new Error('Batch ZIP would exceed 200 MB. Export fewer or smaller photos.');
@@ -5306,13 +5491,8 @@ ${curveNodes}
             showToast(`Preparing batch export: ${i + 1} of ${items.length}`);
           }
           const zip = buildStoredZipBlob(entries);
-          const url = URL.createObjectURL(zip);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `AOMSAMUT_Graded_Photos_${entries.length}.zip`;
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 2000);
-          showToast(`Exported ${entries.length} graded JPGs in one ZIP file.`);
+          triggerStudioDownload(zip, `AOMSAMUT_Graded_Photos_${entries.length}.zip`);
+          showToast(`Batch ZIP export started (${entries.length} photos). Check your browser downloads.`);
         } catch (err) {
           showToast(err?.message || 'Batch export failed. Try fewer or smaller photos.');
         } finally {
@@ -5345,15 +5525,10 @@ ${curveNodes}
         });
 
         const blob = buildStoredZipBlob(entries);
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `AOMSAMUT_35mm_Preset_Pack_${entries.length}_XMP.zip`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast(`Exported ${entries.length} .XMP presets in .ZIP pack.`);
+        try {
+          triggerStudioDownload(blob, `AOMSAMUT_35mm_Preset_Pack_${entries.length}_XMP.zip`);
+          showToast(`Preset pack export started (${entries.length} XMP files). Check your browser downloads.`);
+        } catch (err) { showToast(err?.message || 'Preset pack export failed.'); }
       }
 
       function importXmpFile(file) {
