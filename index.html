@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- AOMSAMUT XMP STUDIO V11.5 Full Look Component Matching · based on V11.0 -->
+<!-- AOMSAMUT XMP STUDIO V11.8 Visual Comparison & Calibration -->
 <head>
   <!-- V10.10 Film Colour Separation Engine · built from V10.8 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOMSAMUT XMP STUDIO V11.5 Full Look Component Matching</title>
+  <title>AOMSAMUT XMP STUDIO V11.8 Visual Comparison & Calibration</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,6 +42,18 @@
     ::-webkit-scrollbar-track { background: #111114; }
     ::-webkit-scrollbar-thumb { background: #2d2d34; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #3f3f48; }
+
+    
+    /* V11.8.3: keep range controls directly touchable on mobile browsers. */
+    input[type="range"].lab-slider { touch-action: pan-y; position: relative; z-index: 2; }
+    #v118WipeStage { touch-action: pan-y; }
+    #v118WipeBase, #v118WipeTopClip, #v118WipeTop { pointer-events: none; }
+
+    /* V12.1: shared-stage canvases stay pixel-aligned; keep the wipe edge crisp. */
+    #v118WipeBase, #v118WipeTop { display:block; width:100%; height:100%; }
+    #v118WipeTopClip { inset:0; will-change:clip-path; }
+    #v118WipeDivider { z-index:3; width:2px; transform:translateX(-1px); }
+
 
     input[type="range"].lab-slider {
       -webkit-appearance: none;
@@ -353,6 +365,7 @@
         <button id="matchLookBtn" type="button" title="Match look from 1 or more reference photos (HSL, tone curve, grain/vignette, strength)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-accent border border-lab-accent/40 transition flex items-center gap-1.5 whitespace-nowrap">
           <span>Match Look</span>
         </button>
+          <p class="mt-2 text-[10px] leading-relaxed text-lab-muted">V12.0 matching workflow: load your original photo first, then select 1–5 reference photos. The Studio analyses them, adapts the look to your target, refines the rendered result, and refreshes comparison. Match Look compares measurable image-wide tone and colour. It cannot recover the original edit history, camera settings, film stock, local masks, or optical effects from a flattened reference. Export both the Adobe XMP preset and the AOMSAMUT Look Profile when you need the complete Studio recipe.</p>
         <input id="matchLookPhotoInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif" multiple class="hidden" />
         <button id="exportJsonBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition flex items-center gap-1.5 whitespace-nowrap">
           <span>Export .JSON</span>
@@ -793,7 +806,7 @@
             <button id="quickSaveMatchedPresetBtn" type="button" class="px-2 py-1 rounded-lg text-[10px] font-mono font-semibold bg-lab-bg hover:bg-lab-card text-lab-accent border border-lab-accent/40 transition shrink-0">Save Match Preset</button>
           </div>
           <div id="v111MatchProfilePanel" class="rounded-lg border border-lab-accent/35 bg-lab-bg/80 p-2.5 space-y-2">
-            <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V11.5 · Component Match Profile</span><span id="v111MatchProfileState" class="text-[9px] font-mono text-lab-muted">Awaiting reference</span></div>
+            <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V11.7 · Match Look Profile</span><span id="v111MatchProfileState" class="text-[9px] font-mono text-lab-muted">Awaiting reference</span></div>
             <p class="text-[9px] leading-relaxed text-lab-muted">One shared profile connects reference analysis, Studio adjustments and XMP. Each category is labelled by what can be measured, estimated or preserved—not guessed.</p>
             <div id="v111MatchProfileGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
               <div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">Tone & colour</div><div class="text-[10px] text-lab-ink">Analysis enabled</div></div>
@@ -803,6 +816,19 @@
               <div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">Adobe XMP</div><div class="text-[10px] text-lab-ink">Mapped + audited</div></div>
               <div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">AOMSAMUT data</div><div class="text-[10px] text-lab-ink">Full profile preserved</div></div>
             </div>
+            <section id="v117MatchLookLab" class="rounded-lg border border-lab-line bg-lab-panel/70 p-2 space-y-2">
+              <div class="flex items-center justify-between gap-2"><div><div class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V11.7 · Match Look Lab</div><div class="text-[9px] text-lab-muted">Inspect the transferred look and fine-tune supported controls.</div></div><span id="v117LabEvidence" class="text-[9px] font-mono text-lab-muted">No reference loaded</span></div>
+              <div id="v117LabTabs" class="flex flex-wrap gap-1">
+                <button type="button" data-v117-tab="overview" class="v117-tab rounded-md bg-lab-accent text-white px-2 py-1 text-[9px]">Overview</button>
+                <button type="button" data-v117-tab="tone" class="v117-tab rounded-md border border-lab-line px-2 py-1 text-[9px]">Tone</button>
+                <button type="button" data-v117-tab="colour" class="v117-tab rounded-md border border-lab-line px-2 py-1 text-[9px]">Colour</button>
+                <button type="button" data-v117-tab="film" class="v117-tab rounded-md border border-lab-line px-2 py-1 text-[9px]">Film &amp; Texture</button>
+                <button type="button" data-v117-tab="optics" class="v117-tab rounded-md border border-lab-line px-2 py-1 text-[9px]">Optics</button>
+                <button type="button" data-v117-tab="xmp" class="v117-tab rounded-md border border-lab-line px-2 py-1 text-[9px]">XMP</button>
+              </div>
+              <div id="v117LabContent" class="space-y-2" aria-live="polite"><p class="text-[10px] text-lab-muted">Load a reference photo and run Match Look to inspect its measured profile here.</p></div>
+              <div class="flex items-center justify-between gap-2"><span id="v117LabEditStatus" class="text-[9px] text-lab-muted">Edits update the current Studio look.</span><button type="button" id="v117LabResetBtn" class="rounded-md border border-lab-line px-2 py-1 text-[9px]">Reset tab edits</button></div>
+            </section>
             <div class="flex flex-wrap gap-2"><button type="button" id="v111ExportLookProfileBtn" class="rounded-lg border border-lab-accent/40 px-2.5 py-1.5 text-[10px] font-semibold text-lab-accent">Export full Look Profile</button><button type="button" id="v111ImportLookProfileBtn" class="rounded-lg border border-lab-line px-2.5 py-1.5 text-[10px] text-lab-ink">Import Look Profile</button><input id="v111ImportLookProfileInput" type="file" accept=".json,application/json" class="hidden" /></div>
             <p id="v111MatchProfileNote" class="text-[9px] leading-relaxed text-lab-muted">Adobe XMP carries standard Camera Raw controls plus AOMSAMUT's private namespace. AOMSAMUT-only effects are preserved for Studio round trips; Adobe may ignore them.</p>
           </div>
@@ -862,29 +888,21 @@
                 <div class="space-y-1"><div class="text-[9px] uppercase text-lab-muted">Original</div><canvas id="comparisonOriginalCanvas" width="480" height="320" class="w-full rounded-lg border border-lab-line bg-lab-panel"></canvas></div>
                 <div class="space-y-1"><div class="text-[9px] uppercase text-lab-muted">Edited result</div><canvas id="comparisonResultCanvas" width="480" height="320" class="w-full rounded-lg border border-lab-line bg-lab-panel"></canvas></div>
               </div>
+              <div class="rounded-lg border border-lab-line bg-lab-bg p-2 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2"><label for="v118WipeRange" class="text-[9px] text-lab-muted">Before / after wipe</label><output id="v118WipeValue" class="text-[9px] font-mono text-lab-accent">50%</output></div>
+                <input id="v118WipeRange" type="range" min="0" max="100" value="50" aria-label="Before and after comparison position" title="Drag to reveal the reference or edited image" class="w-full lab-slider" />
+                <div class="flex flex-wrap items-center gap-2"><label for="v118ZoomRange" class="text-[9px] text-lab-muted">Synchronized zoom</label><input id="v118ZoomRange" type="range" min="1" max="4" step="0.1" value="1" aria-label="Synchronized comparison zoom" title="Zoom both comparison images together" class="flex-1 lab-slider" /><output id="v118ZoomValue" class="text-[9px] font-mono text-lab-accent">1.0×</output><button id="v118ResetViewBtn" type="button" aria-label="Reset comparison view" class="rounded-md border border-lab-line px-2 py-1 text-[9px]">Reset view</button></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div class="space-y-1"><div class="text-[9px] uppercase text-lab-muted">Reference ↔ Edited</div><div id="v118WipeStage" class="relative overflow-hidden rounded-lg border border-lab-line bg-black aspect-[3/2]"><canvas id="v118WipeBase" class="absolute inset-0 w-full h-full"></canvas><div id="v118WipeTopClip" class="absolute inset-0 overflow-hidden" style="clip-path:inset(0 50% 0 0)"><canvas id="v118WipeTop" class="absolute inset-0 w-full h-full"></canvas></div><div id="v118WipeDivider" class="absolute top-0 bottom-0 left-1/2 w-px bg-white shadow-lg pointer-events-none"></div></div></div>
+                  <div class="space-y-1"><div class="text-[9px] uppercase text-lab-muted">Regional sampling</div><div id="v118RegionInfo" class="rounded-lg bg-lab-bg border border-lab-line p-2 text-[9px] leading-relaxed text-lab-muted min-h-16">Move over the comparison to inspect corresponding sample coordinates when both images are loaded.</div></div>
+                </div>
+              </div>
               <div id="comparisonMetrics" class="text-[9px] leading-relaxed text-lab-muted">Load a reference and an original photo, then refresh to capture the comparison.</div>
             </div>
             <p id="referenceAnalysisNote" class="text-[9px] leading-relaxed text-lab-muted">Reference matching analyses tonal distribution, colour balance, texture and highlight structure. Channel percentiles and shadow/midtone/highlight chroma are analysed separately. Grain and halation remain visual estimates, not reliable recovery of original capture settings.</p><p class="text-[10px] leading-relaxed text-amber-300/90">V10.3 adds bounded per-stock calibration offsets for density, highlight shoulder, exposure saturation, colour crossover and grain; V10.2 adds four-stock comparison; V10.1 adds selectable Portra 400, Gold 200, Fujifilm 400 and CineStill 800T character recipes using the V10 rendering controls; V10.0 adds a restrained film-density, highlight-shoulder, exposure-aware saturation and luminance-conditioned colour-crossover layer; V9.8 adds fixed-baseline optical A/B preview snapshots; V9.7 adds selectable optical character starting points and editable lens/focus profiles; V9.6 adds a radial focus plane and gradual edge defocus over V9.5 edge-weighted lens softness, colour fringing and optical falloff; V9.4 dual-radius halation and bloom, V9.3 multi-scale grain and V9.2 spatial rendering; V9.1 colour-range protection controls remain on top of V9.0 channel-percentile, regional-chroma and shadow/highlight diagnostics; V8.9 target-scene adaptation and comparison tools remain and retains manual calibration controls to image-derived tonal analysis with the European 35mm colour profile. It adapts exposure from each reference but applies a consistent warm-highlight / green-cyan-shadow character. It is a reproducible style estimate, not recovery of the original film stock or camera settings.</p>
           </div>
         </div>
-        <section id="v107CalibrationPanel" class="rounded-xl border border-lab-accent/40 bg-lab-panel/70 p-3 space-y-2" aria-live="polite">
-          <div class="flex items-center justify-between gap-2"><div class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V10.7 · Reference Calibration</div><span id="v107CalibrationStatus" class="text-[9px] font-mono text-lab-muted">No calibration loaded</span></div>
-          <p class="text-[10px] leading-relaxed text-lab-muted">Analyse a reference photograph and your current result using the same sampling method. Review tonal and colour differences before changing the look. This is a diagnostic calibration aid, not automatic film-stock identification.</p>
-          <div class="flex flex-wrap gap-2">
-            <input id="v107ReferenceInput" type="file" accept="image/*" class="hidden" />
-            <button id="v107LoadReferenceBtn" type="button" class="px-3 py-1.5 rounded-lg text-[10px] font-mono bg-lab-bg border border-lab-line text-lab-ink hover:border-lab-accent">Load calibration reference</button>
-            <button id="v107AnalyzeBtn" type="button" class="px-3 py-1.5 rounded-lg text-[10px] font-mono bg-lab-accent text-white hover:opacity-90">Analyse current result</button>
-            <button id="v107ClearBtn" type="button" class="px-3 py-1.5 rounded-lg text-[10px] font-mono bg-lab-bg border border-lab-line text-lab-muted">Clear</button>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div class="rounded-lg bg-lab-bg p-2"><div class="text-[9px] uppercase text-lab-muted">Midtone Δ</div><div id="v107MidDelta" class="text-xs font-mono text-lab-ink">—</div></div>
-            <div class="rounded-lg bg-lab-bg p-2"><div class="text-[9px] uppercase text-lab-muted">Contrast Δ</div><div id="v107ContrastDelta" class="text-xs font-mono text-lab-ink">—</div></div>
-            <div class="rounded-lg bg-lab-bg p-2"><div class="text-[9px] uppercase text-lab-muted">Saturation Δ</div><div id="v107SatDelta" class="text-xs font-mono text-lab-ink">—</div></div>
-            <div class="rounded-lg bg-lab-bg p-2"><div class="text-[9px] uppercase text-lab-muted">Warm/cool Δ</div><div id="v107WbDelta" class="text-xs font-mono text-lab-ink">—</div></div>
-          </div>
-          <div id="v107CalibrationAdvice" class="text-[10px] leading-relaxed text-lab-muted">Load a reference and analyse your current result to see calibration guidance.</div>
-          <div class="text-[9px] text-lab-muted">Note: scene content, lighting and exposure affect these statistics. Use similar scenes for meaningful calibration; differences are not proof of a film-stock match.</div>
-        </section>
+        
 
         <div class="flex items-center justify-between pt-1">
           <div>
@@ -990,20 +1008,7 @@
         </div>
         <p class="text-[9px] leading-relaxed text-lab-muted">These are radial raster effects, not physical lens profiles or depth-aware subject detection. All values remain editable and are included in the project state.</p>
         <!-- V9.8 Optical A/B Preview Lab -->
-        <div id="v98OpticalPreviewLab" class="border-t border-lab-line/70 pt-2.5 space-y-2">
-          <div class="flex items-center justify-between gap-2"><span class="text-[9px] font-mono uppercase tracking-widest text-lab-accent">V9.8 · Optical A/B Preview</span><span id="v98OpticalPreviewStatus" class="text-[9px] text-lab-muted">No baseline captured</span></div>
-          <p class="text-[9px] leading-relaxed text-lab-muted">Capture the current image as your baseline, adjust lens settings or choose another optical profile, then update the comparison. This keeps the baseline fixed while you experiment.</p>
-          <div class="flex flex-wrap gap-2">
-            <button id="v98CaptureOpticalBaselineBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-lab-panel border border-lab-line text-lab-ink">Capture baseline</button>
-            <button id="v98UpdateOpticalCompareBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-lab-accent text-white">Update comparison</button>
-            <button id="v98ClearOpticalBaselineBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-lab-panel border border-lab-line text-lab-ink">Clear baseline</button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div class="space-y-1"><div class="text-[9px] uppercase text-lab-muted">A · Baseline</div><canvas id="v98OpticalBaselineCanvas" width="480" height="320" class="w-full rounded-lg border border-lab-line bg-lab-panel"></canvas></div>
-            <div class="space-y-1"><div class="text-[9px] uppercase text-lab-muted">B · Current optical result</div><canvas id="v98OpticalCurrentCanvas" width="480" height="320" class="w-full rounded-lg border border-lab-line bg-lab-panel"></canvas></div>
-          </div>
-          <p class="text-[9px] leading-relaxed text-lab-muted">The comparison is a visual snapshot of the rendered preview, not a depth map or physical lens simulation. Capture a new baseline whenever you want to compare from a different starting point.</p>
-        </div>
+        
       </div>
 
       <!-- V6.4 Film Response Controls -->
@@ -2648,31 +2653,133 @@
 
       // V11.1: one canonical AOMSAMUT Look Profile shared by matching, Studio state and XMP.
       const V111_LOOK_PROFILE_SCHEMA = 'aomsamut.look-profile/1.0';
+      // V11.6 deterministic fingerprint detects accidental profile corruption; it is not cryptographic authentication.
+      function v116StableStringify(value) {
+        if (Array.isArray(value)) return '[' + value.map(v116StableStringify).join(',') + ']';
+        if (value && typeof value === 'object') return '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + v116StableStringify(value[k])).join(',') + '}';
+        return JSON.stringify(value);
+      }
+      function v116ProfileFingerprint(profile) {
+        const copy=cloneData(profile); if(copy&&typeof copy==='object') delete copy.integrity;
+        const input=v116StableStringify(copy); let hash=0x811c9dc5;
+        for(let i=0;i<input.length;i++){hash^=input.charCodeAt(i);hash=Math.imul(hash,0x01000193)>>>0;}
+        return hash.toString(16).padStart(8,'0');
+      }
+      function v116SealProfile(profile) {
+        const sealed=cloneData(profile);
+        sealed.integrity={algorithm:'FNV-1a-32',digest:v116ProfileFingerprint(sealed),purpose:'accidental-corruption-detection',security:'not a cryptographic signature'};
+        return sealed;
+      }
+      function v116VerifyProfile(profile) {
+        if(!profile||!profile.integrity)return {status:'legacy-unsealed',valid:true,message:'Legacy profile has no fingerprint.'};
+        if(profile.integrity.algorithm!=='FNV-1a-32'||!profile.integrity.digest)return {status:'unsupported-integrity',valid:false,message:'Unknown integrity format.'};
+        const valid=v116ProfileFingerprint(profile)===String(profile.integrity.digest).toLowerCase();
+        return {status:valid?'verified':'mismatch',valid,message:valid?'Fingerprint verified.':'Profile data changed or is corrupted.'};
+      }
+
       function v111BuildLookProfile(eff = null) {
         const source = eff || { name: state.name, group: state.group, desc: state.desc, monochrome: state.monochrome, params: state.params, hsl: state.hsl, curves: state.curves };
         const full = state.lastMatchedFull || null;
         return {
           schema: V111_LOOK_PROFILE_SCHEMA,
-          engine: 'AOMSAMUT XMP STUDIO V11.5',
+          engine: 'AOMSAMUT XMP STUDIO V11.6',
           createdAt: new Date().toISOString(),
           identity: { name: String(source.name || 'AOMSAMUT Look').slice(0,60), group: String(source.group || 'AOMSAMUT Looks').slice(0,60), description: String(source.desc || '').slice(0,500), monochrome: !!source.monochrome },
           look: { params: normalizeParams(source.params || state.params), hsl: normalizeHsl(source.hsl || state.hsl), curves: cloneData(source.curves || state.curves || createDefaultCurves(source.params || state.params)) },
           rawDevelop: { exposure:Number(rawDevelop?.exposure||0), temp:Number(rawDevelop?.temp||0), tint:Number(rawDevelop?.tint||0), highlights:Number(rawDevelop?.highlights||0), shadows:Number(rawDevelop?.shadows||0) },
           matching: { strength:Number(state.matchStrength ?? 100), mode:state.matchMode || 'relative', recipe:state.matchRecipe || 'complete', referenceCount:Number(full?.referenceCount || 0), referenceMetrics:full?.referenceMetrics || null, deepAnalysis:full?.referenceMetrics?.deepAnalysis || null, targetAdaptation:full?.targetAdaptation || null, refinement:full?.refinement || null, analysisLimits:['Grain, halation, bloom, vignette and optical characteristics cannot be reliably recovered from a flattened reference; only explicitly measured or conservatively estimated values are used.','Scene lighting and composition are not treated as proof of an applied effect.'] },
-          compatibility: { adobeCameraRaw:'standard-controls-mapped', aomsamutPrivateNamespace:'full-profile-preserved', unsupportedAdobeEffects:'preserved-as-AOMSAMUT-data' }
+          compatibility: { adobeCameraRaw:'standard-controls-mapped', aomsamutPrivateNamespace:'full-profile-preserved-and-fingerprinted', unsupportedAdobeEffects:'preserved-as-AOMSAMUT-data', integrity:'FNV-1a-32 corruption check; not cryptographic authentication' }
         };
       }
       function v111DownloadLookProfile() {
-        const profile = v111BuildLookProfile();
+        const profile = v116SealProfile(v111BuildLookProfile());
         const blob = new Blob([JSON.stringify(profile, null, 2)], { type:'application/json' });
         triggerStudioDownload(blob, `${slugifyFilename(profile.identity.name)}.aomsamut-look.json`);
         showToast('Full AOMSAMUT Look Profile exported.');
       }
+      // V11.7 Match Look Lab: inspect evidence and adjust live supported controls.
+      let v117ActiveLabTab = 'overview';
+      const v117LabGroups = {
+        tone: [['Exposure2012','Exposure',-5,5,0.05],['Contrast2012','Contrast',-100,100,1],['Highlights2012','Highlights',-100,100,1],['Shadows2012','Shadows',-100,100,1],['Whites2012','Whites',-100,100,1],['Blacks2012','Blacks',-100,100,1],['Clarity2012','Clarity',-100,100,1]],
+        colour: [['Vibrance','Vibrance',-100,100,1],['Saturation','Saturation',-100,100,1],['SplitToningShadowHue','Shadow Hue',0,360,1],['SplitToningShadowSaturation','Shadow Saturation',0,100,1],['SplitToningHighlightHue','Highlight Hue',0,360,1],['SplitToningHighlightSaturation','Highlight Saturation',0,100,1],['SplitToningBalance','Split Toning Balance',-100,100,1]],
+        film: [['GrainAmount','Grain Amount',0,100,1],['GrainSize','Grain Size',0,100,1],['GrainFrequency','Grain Frequency',0,100,1],['ParametricShadows','Shadow Curve',-100,100,1],['ParametricMidtones','Midtone Curve',-100,100,1],['ParametricHighlights','Highlight Curve',-100,100,1]],
+        optics: [['VignetteAmount','Vignette Amount',-100,100,1],['VignetteMidpoint','Vignette Midpoint',0,100,1]]
+      };
+      function v117Escape(value) {
+        return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      }
+      function v117MetricLine(label, value, detail='') {
+        return `<div class="flex items-start justify-between gap-3 border-b border-lab-line/60 py-1"><span class="text-[9px] text-lab-muted">${v117Escape(label)}</span><span class="text-[9px] text-lab-ink text-right">${v117Escape(value)}${detail ? `<span class="block text-[8px] text-lab-muted">${v117Escape(detail)}</span>` : ''}</span></div>`;
+      }
+      function v117RenderLab(tab=v117ActiveLabTab, profile=null) {
+        v117ActiveLabTab=tab;
+        const host=document.getElementById('v117LabContent');
+        if(!host)return;
+        const p=profile || (state.lastMatchedFull ? v111BuildLookProfile() : null);
+        document.querySelectorAll('[data-v117-tab]').forEach(btn=>{
+          const active=btn.dataset.v117Tab===tab;
+          btn.className=`v117-tab rounded-md px-2 py-1 text-[9px] ${active?'bg-lab-accent text-white':'border border-lab-line text-lab-muted'}`;
+          btn.setAttribute('aria-pressed',String(active));
+        });
+        const metrics=p?.matching?.deepAnalysis || p?.matching?.referenceMetrics?.deepAnalysis || null;
+        const base=p?.matching?.referenceMetrics || null;
+        if(tab==='overview') {
+          const passes=p?.matching?.refinement?.passes || [];
+          host.innerHTML=`<div class="grid grid-cols-2 gap-2">
+            <div class="rounded-md bg-lab-bg p-2">${v117MetricLine('References',p?.matching?.referenceCount ?? 0)}${v117MetricLine('Match recipe',p?.matching?.recipe || 'Not set')}${v117MetricLine('Transfer mode',p?.matching?.mode || 'Not set')}${v117MetricLine('Strength',`${p?.matching?.strength ?? 100}%`)}</div>
+            <div class="rounded-md bg-lab-bg p-2">${v117MetricLine('Luminance samples',metrics?.sampling?.pixels ?? 'Not measured')}${v117MetricLine('Tonal zones',metrics?.zones ? '3 measured' : 'Not available')}${v117MetricLine('Spatial regions',metrics?.spatial?.length ?? 'Not available')}${v117MetricLine('Refinement passes',passes.length || 'None')}</div>
+          </div><p class="text-[9px] leading-relaxed text-lab-muted">Measured values describe the pixels in the reference. They do not prove which camera, film stock, lens, lighting setup or editing steps produced them. Target adaptation is designed to preserve the target scene.</p>`;
+        } else if(v117LabGroups[tab]) {
+          const group=v117LabGroups[tab];
+          const params=state.params || {};
+          const measured = tab==='tone' ? 'Luminance distribution and tonal zones are measured.' : tab==='colour' ? 'RGB, hue and saturation distributions are measured; HSL edits are retained as profile controls.' : tab==='film' ? 'Grain and film stock are estimates unless supplied by the profile; they cannot be uniquely recovered from a flattened image.' : 'Optical effects are not inferred from scene content. These are manual controls only.';
+          host.innerHTML=`<p class="text-[9px] text-lab-muted">${measured}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2">${group.map(([key,label,min,max,step])=>{const value=Number(params[key] ?? 0);return `<label class="block rounded-md bg-lab-bg p-2"><span class="flex justify-between gap-2 text-[9px]"><span>${label}</span><output data-v117-value="${key}" class="font-mono text-lab-accent">${Number.isFinite(value)?value:0}</output></span><input type="range" data-v117-param="${key}" min="${min}" max="${max}" step="${step}" value="${Number.isFinite(value)?value:0}" class="lab-slider w-full mt-1"></label>`;}).join('')}</div>`;
+        } else if(tab==='xmp') {
+          const params=p?.look?.params || state.params || {};
+          const count=Object.keys(params).length;
+          host.innerHTML=`<div class="rounded-md bg-lab-bg p-2">${v117MetricLine('Studio controls',count,'Stored in AOMSAMUT profile')}${v117MetricLine('HSL channels',Object.keys(p?.look?.hsl || state.hsl || {}).length,'Private profile data')}${v117MetricLine('Tone curves',p?.look?.curves?'Included':'Not available','Private profile data')}${v117MetricLine('Adobe mapping','Standard subset','Not every Studio effect has an Adobe Camera Raw equivalent')}${v117MetricLine('Integrity',p?.integrity?v116VerifyProfile(p).status:'Not sealed','Fingerprint is a corruption check, not a signature')}</div><p class="text-[9px] text-lab-muted">AOMSAMUT-only effects remain in the private namespace/profile. Adobe applications may ignore those private fields; this Studio has not certified Adobe round-trip rendering.</p>`;
+        }
+        const evidence=document.getElementById('v117LabEvidence');
+        if(evidence)evidence.textContent=p ? `${p.matching?.referenceCount || 0} ref · ${base?'analysis available':'limited evidence'}` : 'No reference loaded';
+      }
+      function v117HandleLabInput(event) {
+        const input=event.target.closest('[data-v117-param]');
+        if(!input)return;
+        const key=input.dataset.v117Param;
+        const value=Number(input.value);
+        if(!Number.isFinite(value))return;
+        state.params[key]=value;
+        const out=document.querySelector(`[data-v117-value="${key}"]`);
+        if(out)out.textContent=String(value);
+        const status=document.getElementById('v117LabEditStatus');
+        if(status)status.textContent=`${key} updated · preview refreshing`;
+        onParamsMutated({fast:true});
+      }
+      function v117InitMatchLookLab() {
+        const host=document.getElementById('v117LabContent');
+        if(!host || host.dataset.v117Ready)return;
+        host.dataset.v117Ready='1';
+        document.getElementById('v117LabTabs')?.addEventListener('click',event=>{
+          const btn=event.target.closest('[data-v117-tab]'); if(btn)v117RenderLab(btn.dataset.v117Tab);
+        });
+        host.addEventListener('pointerdown',event=>{if(event.target.closest('[data-v117-param]'))pushUndoState();});
+        host.addEventListener('input',v117HandleLabInput);
+        document.getElementById('v117LabResetBtn')?.addEventListener('click',()=>{
+          const group=v117LabGroups[v117ActiveLabTab]; if(!group)return;
+          pushUndoState();
+          group.forEach(([key])=>{state.params[key]=Number(state.baseSnapshot?.[key] ?? 0);});
+          onParamsMutated({fast:false}); v117RenderLab(v117ActiveLabTab);
+          const status=document.getElementById('v117LabEditStatus'); if(status)status.textContent='Current tab reset to base values.';
+        });
+      }
+
       function v111RenderMatchProfile(profile = null) {
         const p = profile || (state.lastMatchedFull ? v111BuildLookProfile() : null);
         const stateEl = document.getElementById('v111MatchProfileState');
         const grid = document.getElementById('v111MatchProfileGrid');
         if (stateEl) stateEl.textContent = p ? `Profile ready · ${p.matching?.referenceCount || 0} reference(s)` : 'Awaiting reference';
+        v117InitMatchLookLab();
+        v117RenderLab(v117ActiveLabTab, p);
         if (!grid || !p) return;
         const items = [
           ['Tone & colour','Measured · target-adapted'], ['HSL & curves','Included in profile'],
@@ -2682,7 +2789,7 @@
         grid.innerHTML = items.map(([a,b]) => `<div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">${a}</div><div class="text-[10px] text-lab-ink">${b}</div></div>`).join('');
         const note = document.getElementById('v111MatchProfileNote');
         const deep = p.matching?.deepAnalysis;
-        if (note) note.textContent = `Profile schema ${p.schema}. ${Object.keys(p.look?.params || {}).length} AOMSAMUT controls, HSL, curves and match diagnostics are retained in the private XMP payload. ${deep ? `V11.2 analysis: ${deep.sampling?.pixels || 0} sampled pixels, 16-bin luminance, 12-bin saturation/hue, 3 tonal zones and 3×3 spatial regions. ` : ''}${p.matching?.targetAdaptation?.algorithm ? `V11.3 perceptual adaptation: ${Object.keys(p.matching.targetAdaptation.appliedCorrections || {}).length} bounded corrections. ` : ''}${p.matching?.refinement?.algorithm ? `V11.4 render feedback: ${p.matching.refinement.passes?.length || 0} measurement passes; best score ${p.matching.refinement.finalScore}. ` : ''}Adobe-compatible settings are mapped separately; visual effects that cannot be inferred are not fabricated.`;
+        if (note) note.textContent = `Profile schema ${p.schema}. ${p.integrity ? `Integrity ${v116VerifyProfile(p).status}. ` : 'Legacy profile without fingerprint. '} ${Object.keys(p.look?.params || {}).length} AOMSAMUT controls, HSL, curves and match diagnostics are retained in the private XMP payload. ${deep ? `V11.2 analysis: ${deep.sampling?.pixels || 0} sampled pixels, 16-bin luminance, 12-bin saturation/hue, 3 tonal zones and 3×3 spatial regions. ` : ''}${p.matching?.targetAdaptation?.algorithm ? `V11.3 perceptual adaptation: ${Object.keys(p.matching.targetAdaptation.appliedCorrections || {}).length} bounded corrections. ` : ''}${p.matching?.refinement?.algorithm ? `V11.4 render feedback: ${p.matching.refinement.passes?.length || 0} measurement passes; best score ${p.matching.refinement.finalScore}. ` : ''}Adobe-compatible settings are mapped separately; visual effects that cannot be inferred are not fabricated.`;
       }
       function v111ImportLookProfileFile(file) {
         const reader = new FileReader();
@@ -2690,6 +2797,8 @@
           try {
             const profile = JSON.parse(String(reader.result || ''));
             if (profile.schema !== V111_LOOK_PROFILE_SCHEMA || !profile.look?.params) throw new Error('This is not a supported AOMSAMUT Look Profile.');
+            const integrity=v116VerifyProfile(profile);
+            if(!integrity.valid) throw new Error(`Look Profile integrity check failed: ${integrity.message}`);
             pushUndoState();
             state.name = String(profile.identity?.name || 'Imported Look').slice(0,60);
             state.group = String(profile.identity?.group || 'AOMSAMUT Imported').slice(0,60);
@@ -2800,8 +2909,8 @@
     crs:SupportsAmount="True"
 ${hslAttrs}>
 ${curveNodes}
-   <aoms:LookProfileJSON>${escapeXml(JSON.stringify(v111BuildLookProfile(eff)))}</aoms:LookProfileJSON>
-   <xmp:CreatorTool>${escapeXml("AOMSAMUT XMP STUDIO V11.5 · Intelligent Match Look & XMP Sync")}</xmp:CreatorTool>
+   <aoms:LookProfileJSON>${escapeXml(JSON.stringify(v116SealProfile(v111BuildLookProfile(eff))))}</aoms:LookProfileJSON>
+   <xmp:CreatorTool>${escapeXml("AOMSAMUT XMP STUDIO V11.6 · Profile Integrity & XMP Interoperability")}</xmp:CreatorTool>
   </rdf:Description>
  </rdf:RDF>
 </x:xmpmeta>`;
@@ -2923,7 +3032,7 @@ ${curveNodes}
         if (profileNode?.textContent) {
           try {
             const candidate = JSON.parse(profileNode.textContent);
-            if (candidate?.schema === V111_LOOK_PROFILE_SCHEMA && candidate.look?.params) {
+            if (candidate?.schema === V111_LOOK_PROFILE_SCHEMA && candidate.look?.params && v116VerifyProfile(candidate).valid) {
               aomsamutLookProfile = candidate;
               Object.assign(params, normalizeParams(candidate.look.params));
               if (candidate.rawDevelop) Object.assign(rawDevelop, candidate.rawDevelop);
@@ -4308,6 +4417,7 @@ ${curveNodes}
         dstCtx.putImageData(imgData, 0, 0);
         if (dstCanvas === document.getElementById('previewCanvas')) {
           renderHistogram(histR, histG, histB, histL, clippedLow, clippedHigh, totalPixels);
+          if (typeof v118UpdateWipe === 'function') v118UpdateWipe();
         }
       }
 
@@ -5459,45 +5569,39 @@ ${curveNodes}
         if (note) note.textContent = profile?.detail || "Canvas pixel processing uses the browser sRGB 2D canvas pipeline.";
       }
 
-      function loadImageFromFile(file, onLoaded) {
+      function loadImageFromFile(file, onLoaded, onError = null) {
         const objUrl = URL.createObjectURL(file);
         const img = new Image();
         let settled = false;
-
-        img.onload = () => {
+        const finishError = (message) => {
           if (settled) return;
           settled = true;
-          URL.revokeObjectURL(objUrl);
-          onLoaded(img);
+          try { URL.revokeObjectURL(objUrl); } catch (_) {}
+          if (typeof onError === 'function') onError(new Error(message));
+          else showToast(message);
         };
-
+        const finishSuccess = (loadedImage) => {
+          if (settled) return;
+          settled = true;
+          try { URL.revokeObjectURL(objUrl); } catch (_) {}
+          if (typeof onLoaded === 'function') onLoaded(loadedImage);
+        };
+        img.onload = () => finishSuccess(img);
         img.onerror = () => {
-          URL.revokeObjectURL(objUrl);
+          try { URL.revokeObjectURL(objUrl); } catch (_) {}
           if (settled) return;
           const reader = new FileReader();
           reader.onload = () => {
             if (settled) return;
             const fallbackImg = new Image();
-            fallbackImg.onload = () => {
-              if (settled) return;
-              settled = true;
-              onLoaded(fallbackImg);
-            };
-            fallbackImg.onerror = () => {
-              if (settled) return;
-              settled = true;
-              showToast(`Could not decode "${file.name}".`);
-            };
+            fallbackImg.onload = () => finishSuccess(fallbackImg);
+            fallbackImg.onerror = () => finishError(`Could not decode "${file.name}". Use a supported JPEG, PNG or WebP image.`);
             fallbackImg.src = String(reader.result || '');
           };
-          reader.onerror = () => {
-            if (settled) return;
-            settled = true;
-            showToast(`Could not read "${file.name}".`);
-          };
-          reader.readAsDataURL(file);
+          reader.onerror = () => finishError(`Could not read "${file.name}".`);
+          try { reader.readAsDataURL(file); }
+          catch (err) { finishError(`Could not read "${file.name}".`); }
         };
-
         img.src = objUrl;
       }
 
@@ -6757,6 +6861,105 @@ ${curveNodes}
         return n ? {r:r/n,g:g/n,b:b/n,l:l/n} : null;
       }
 
+      // V11.8 visual comparison: responsive wipe, linked zoom and regional pixel sampling.
+      let v118WipePosition=50, v118Zoom=1;
+      // V12.1 comparison renderer: both layers share one stage geometry and DPR.
+      // This avoids subtly different canvas sizes/scales and reduces resampling artefacts.
+      function v118DrawFit(canvas, source, zoom=1, sharedRect=null) {
+        if(!canvas || !source) return false;
+        const rect = sharedRect || canvas.getBoundingClientRect();
+        if(!rect || rect.width < 2 || rect.height < 2) return false;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.round(rect.width * dpr));
+        const h = Math.max(1, Math.round(rect.height * dpr));
+        if(canvas.width !== w) canvas.width = w;
+        if(canvas.height !== h) canvas.height = h;
+
+        const ctx = canvas.getContext('2d', { alpha: false });
+        if(!ctx) return false;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = '#111111';
+        ctx.fillRect(0, 0, w, h);
+
+        const sw = source.naturalWidth || source.videoWidth || source.width;
+        const sh = source.naturalHeight || source.videoHeight || source.height;
+        if(!sw || !sh) return false;
+
+        const safeZoom = Math.max(1, Math.min(4, Number(zoom) || 1));
+        const scale = Math.min(w / sw, h / sh) * safeZoom;
+        const dw = sw * scale;
+        const dh = sh * scale;
+        const dx = (w - dw) / 2;
+        const dy = (h - dh) / 2;
+
+        // High-quality downsampling; never stretch the source to fill the stage.
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(source, dx, dy, dw, dh);
+        return true;
+      }
+      function v118UpdateWipe() {
+        const ref = window.__aomsamutCompareReferenceImage;
+        const result = document.getElementById('previewCanvas');
+        const stage = document.getElementById('v118WipeStage');
+        const base = document.getElementById('v118WipeBase');
+        const top = document.getElementById('v118WipeTop');
+        if(!ref || !result?.width || !stage || !base || !top) return;
+
+        const rect = stage.getBoundingClientRect();
+        if(rect.width < 2 || rect.height < 2) return;
+
+        const baseOk = v118DrawFit(base, result, v118Zoom, rect);
+        const topOk = v118DrawFit(top, ref, v118Zoom, rect);
+        if(!baseOk || !topOk) return;
+
+        const position = Math.max(0, Math.min(100, Number(v118WipePosition) || 0));
+        const clip = document.getElementById('v118WipeTopClip');
+        const divider = document.getElementById('v118WipeDivider');
+        if(clip) clip.style.clipPath = `inset(0 ${100-position}% 0 0)`;
+        if(divider) divider.style.left = `${position}%`;
+
+        const value = document.getElementById('v118WipeValue');
+        if(value) value.textContent = `${Math.round(position)}%`;
+        const zoomValue = document.getElementById('v118ZoomValue');
+        if(zoomValue) zoomValue.textContent = `${v118Zoom.toFixed(1)}×`;
+      }
+      function v118SampleRegion(event) {
+        const stage=document.getElementById('v118WipeStage'), info=document.getElementById('v118RegionInfo');
+        const ref=window.__aomsamutCompareReferenceImage,result=document.getElementById('previewCanvas');
+        if(!stage||!info||!ref||!result?.width)return;
+        const r=stage.getBoundingClientRect(),px=event.clientX-r.left,py=event.clientY-r.top;
+        const sample=(source)=>{
+          const sw=source.naturalWidth||source.width,sh=source.naturalHeight||source.height;
+          const scale=Math.min(r.width/sw,r.height/sh)*v118Zoom;
+          const ox=(r.width-sw*scale)/2,oy=(r.height-sh*scale)/2;
+          const sx=(px-ox)/scale,sy=(py-oy)/scale;
+          if(sx<0||sy<0||sx>=sw||sy>=sh)return 'outside image';
+          const c=document.createElement('canvas');c.width=1;c.height=1;
+          const ctx=c.getContext('2d');ctx.drawImage(source,sx,sy,1,1,0,0,1,1);
+          const d=ctx.getImageData(0,0,1,1).data;return `RGB ${d[0]}, ${d[1]}, ${d[2]}`;
+        };
+        try{info.textContent=`Stage position ${Math.round(px/r.width*100)}% × ${Math.round(py/r.height*100)}% · Reference: ${sample(ref)} · Edited: ${sample(result)}. Samples account for fit and zoom; scene differences still limit direct comparison.`;}catch(err){info.textContent='Regional sampling is unavailable for this image.';}
+      }
+      function v118InitComparison() {
+        const wipe=document.getElementById('v118WipeRange'),zoom=document.getElementById('v118ZoomRange');
+        if(wipe&&!wipe.dataset.ready){wipe.dataset.ready='1';wipe.addEventListener('input',()=>{v118WipePosition=Number(wipe.value);v118UpdateWipe();});}
+        if(zoom&&!zoom.dataset.ready){zoom.dataset.ready='1';zoom.addEventListener('input',()=>{v118Zoom=Number(zoom.value)||1;v118UpdateWipe();});}
+        const reset=document.getElementById('v118ResetViewBtn');
+        if(reset&&!reset.dataset.ready){reset.dataset.ready='1';reset.addEventListener('click',()=>{v118WipePosition=50;v118Zoom=1;if(wipe)wipe.value='50';if(zoom)zoom.value='1';v118UpdateWipe();});}
+        const stage=document.getElementById('v118WipeStage');
+        if(stage&&!stage.dataset.ready){stage.dataset.ready='1';stage.addEventListener('pointermove',v118SampleRegion);stage.addEventListener('pointerleave',()=>{const el=document.getElementById('v118RegionInfo');if(el)el.textContent='Move over the comparison to inspect corresponding sample coordinates.';});}
+        if(!window.__v118ResizeBound){window.__v118ResizeBound=true;window.addEventListener('resize',()=>{if(window.__aomsamutCompareReferenceImage)requestAnimationFrame(()=>requestAnimationFrame(v118UpdateWipe));},{passive:true});}
+      }
+
+      // V11.8.3 reliability fix: comparison controls are live even before images load.
+      // Refreshing the images redraws the canvases; it is not required to activate controls.
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', v118InitComparison, { once: true });
+      } else {
+        v118InitComparison();
+      }
+
       function refreshReferenceComparison() {
         const ref = window.__aomsamutCompareReferenceImage;
         const original = document.getElementById('originalCanvas');
@@ -6767,6 +6970,7 @@ ${curveNodes}
         drawComparisonImage('comparisonReferenceCanvas', ref);
         drawComparisonImage('comparisonOriginalCanvas', original);
         drawComparisonImage('comparisonResultCanvas', result);
+        v118InitComparison(); v118UpdateWipe();
         const a=comparisonCanvasStats('comparisonReferenceCanvas'), b=comparisonCanvasStats('comparisonResultCanvas');
         const metrics=document.getElementById('comparisonMetrics');
         if (a && b && metrics) {
@@ -6781,7 +6985,7 @@ ${curveNodes}
         const original=document.getElementById('originalCanvas');
         const result=document.getElementById('previewCanvas');
         if(!ref || !original?.width || !result?.width) { showToast('Load reference and original photos, then refresh comparison.'); return; }
-        const report={tool:'AOMSAMUT XMP STUDIO',version:'V10.2',createdAt:new Date().toISOString(),profile:'European 35mm Colour Match',reference:{width:ref.naturalWidth||ref.width,height:ref.naturalHeight||ref.height},original:{width:original.width,height:original.height},result:{width:result.width,height:result.height},sampledStats:{reference:comparisonCanvasStats('comparisonReferenceCanvas'),result:comparisonCanvasStats('comparisonResultCanvas')},limitations:'Image-wide RGB/luminance averages are diagnostic only and do not establish perceptual or pixel-identical matching.'};
+        const report={tool:'AOMSAMUT XMP STUDIO',version:'V12.1',createdAt:new Date().toISOString(),profile:'European 35mm Colour Match',reference:{width:ref.naturalWidth||ref.width,height:ref.naturalHeight||ref.height},original:{width:original.width,height:original.height},result:{width:result.width,height:result.height},sampledStats:{reference:comparisonCanvasStats('comparisonReferenceCanvas'),result:comparisonCanvasStats('comparisonResultCanvas')},limitations:'Image-wide RGB/luminance averages are diagnostic only and do not establish perceptual or pixel-identical matching.'};
         const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='AOMSAMUT_V9_8_Comparison_Report.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
       }
 
@@ -7022,34 +7226,47 @@ ${curveNodes}
       function applyReferenceLookFromFiles(files) {
         const list = Array.from(files || []).slice(0, 5);
         if (!list.length) return;
-        pushUndoState();
-
-        Promise.all(
-          list.map((file) => new Promise((resolve) => {
-            loadImageFromFile(file, (img) => {
-              if (!window.__aomsamutCompareReferenceImage) window.__aomsamutCompareReferenceImage = img;
+        const statusEl = document.getElementById('matchLookStatusLabel');
+        const matchButton = document.getElementById('matchLookBtn');
+        if (matchButton) matchButton.disabled = true;
+        if (statusEl) statusEl.textContent = `Reading ${list.length} reference photo${list.length === 1 ? '' : 's'}…`;
+        const loadOne = (file) => new Promise((resolve) => {
+          loadImageFromFile(file, (img) => {
+            try {
               const cleanLabel = file.name.replace(/\.[^/.]+$/, '').trim() || 'Reference';
-              resolve(analyzeSingleReferenceImage(img, cleanLabel));
-            });
-          }))
-        ).then((analyses) => {
-          const valid = analyses.filter(Boolean);
-          if (!valid.length) return;
-          const combined = combineReferenceLooks(valid);
+              const analysis = analyzeSingleReferenceImage(img, cleanLabel);
+              resolve({ analysis, image: img, file, error: null });
+            } catch (error) {
+              resolve({ analysis: null, image: null, file, error });
+            }
+          }, (error) => resolve({ analysis: null, image: null, file, error }));
+        });
+
+        Promise.all(list.map(loadOne)).then((results) => {
+          const valid = results.filter(item => item.analysis);
+          const failed = results.filter(item => !item.analysis);
+          if (!valid.length) {
+            if (statusEl) statusEl.textContent = 'No usable reference images. Try JPEG, PNG or WebP.';
+            showToast('No reference photos could be analysed. Check the file format and try again.');
+            return;
+          }
+          pushUndoState();
+          if (!window.__aomsamutCompareReferenceImage) window.__aomsamutCompareReferenceImage = valid[0].image;
+
+          const combined = combineReferenceLooks(valid.map(item => item.analysis));
           const targetCanvas = document.getElementById('originalCanvas');
-          const adaptiveLook = targetCanvas && targetCanvas.width ? adaptReferenceLookToTarget(combined, targetCanvas) : combined;
-          const refinedLook = targetCanvas && targetCanvas.width ? v114RefineMatchedLook(adaptiveLook, targetCanvas, 2) : adaptiveLook;
+          const hasTarget = !!(targetCanvas && targetCanvas.width && targetCanvas.height);
+          const adaptiveLook = hasTarget ? adaptReferenceLookToTarget(combined, targetCanvas) : combined;
+          const refinedLook = hasTarget ? v114RefineMatchedLook(adaptiveLook, targetCanvas, 2) : adaptiveLook;
+
           renderReferenceAnalysis(combined.referenceMetrics, combined.referenceCount || valid.length);
           state.lastMatchedFull = refinedLook;
-          v111RenderMatchProfile();
-          ['calWarmth','calShadow','calContrast','calColour','calGrain'].forEach(id => { const el=document.getElementById(id); if(el) el.value='0'; });
           state.matchStrength = 100;
           const strengthSlider = document.getElementById('matchStrengthSlider');
           const strengthVal = document.getElementById('matchStrengthValue');
-          const statusEl = document.getElementById('matchLookStatusLabel');
           if (strengthSlider) strengthSlider.value = '100';
           if (strengthVal) strengthVal.textContent = '100%';
-          if (statusEl) statusEl.textContent = combined.name;
+          if (statusEl) statusEl.textContent = combined.name || 'Reference look analysed';
 
           state.activePresetId = `matched_${Date.now()}`;
           state.baseSnapshot = normalizeParams(refinedLook.params);
@@ -7059,7 +7276,24 @@ ${curveNodes}
 
           const scaled = scaleMatchedLookByStrength(refinedLook, state.matchStrength, state.matchMode);
           applyScaledMatchedLookToState(scaled);
-          showToast(`Applied perceptual match with render feedback using ${valid.length} reference photo${valid.length === 1 ? '' : 's'}.`);
+          v111RenderMatchProfile();
+          if (window.__aomsamutCompareReferenceImage && typeof refreshReferenceComparison === 'function') {
+            requestAnimationFrame(() => refreshReferenceComparison());
+          }
+
+          const warning = failed.length ? ` ${failed.length} file(s) could not be decoded and were skipped.` : '';
+          if (!hasTarget) {
+            if (statusEl) statusEl.textContent = 'Reference analysed · load an original photo for target adaptation and render comparison';
+            showToast(`Reference look analysed from ${valid.length} photo(s). Load your original photo to calculate target-specific corrections.${warning}`);
+          } else {
+            showToast(`Reference look applied and refined against your original photo using ${valid.length} reference photo(s).${warning}`);
+          }
+        }).catch((error) => {
+          console.error('Reference matching failed:', error);
+          if (statusEl) statusEl.textContent = 'Matching failed. Check the selected images and try again.';
+          showToast('Reference matching failed. Please try smaller or standard-format images.');
+        }).finally(() => {
+          if (matchButton) matchButton.disabled = false;
         });
       }
 
@@ -7761,17 +7995,12 @@ ${curveNodes}
         const v107Input=document.getElementById('v107ReferenceInput');
         document.getElementById('v107LoadReferenceBtn')?.addEventListener('click',()=>{ if(v107Input){v107Input.value='';v107Input.click();} });
         v107Input?.addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;loadImageFromFile(file,img=>{window.__aomsamutV107ReferenceImage=img;v107SetText('v107CalibrationStatus',file.name);v107SetText('v107CalibrationAdvice','Reference loaded. Render your target photo, then choose Analyse current result.');});});
-        document.getElementById('v107AnalyzeBtn')?.addEventListener('click',runV107Calibration);
-        document.getElementById('v107ClearBtn')?.addEventListener('click',clearV107Calibration);
 
         const compareInput=document.getElementById('comparisonReferenceInput');
         document.getElementById('loadCompareReferenceBtn')?.addEventListener('click',()=>{ if(compareInput){compareInput.value='';compareInput.click();} });
         compareInput?.addEventListener('change',e=>{ const file=e.target.files?.[0]; if(!file)return; loadImageFromFile(file,img=>{window.__aomsamutCompareReferenceImage=img; const status=document.getElementById('comparisonStatus'); if(status)status.textContent=file.name; refreshReferenceComparison();}); });
         document.getElementById('refreshComparisonBtn')?.addEventListener('click',refreshReferenceComparison);
         document.getElementById('downloadComparisonReportBtn')?.addEventListener('click',downloadReferenceComparisonReport);
-        document.getElementById('v98CaptureOpticalBaselineBtn')?.addEventListener('click',captureV98OpticalBaseline);
-        document.getElementById('v98UpdateOpticalCompareBtn')?.addEventListener('click',updateV98OpticalComparison);
-        document.getElementById('v98ClearOpticalBaselineBtn')?.addEventListener('click',clearV98OpticalBaseline);
 
         const matchLookInput = document.getElementById('matchLookPhotoInput');
         document.getElementById('matchLookBtn')?.addEventListener('click', () => {
