@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- AOMSAMUT XMP STUDIO V8.7 Adobe Interoperability & Validation · based on V7.7.1 -->
+<!-- AOMSAMUT XMP STUDIO V10.5.2.1 XMP Export Repair · based on V10.4 -->
 <head>
+  <!-- V10.9 Advanced Film Density Curves · built from V10.8 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOMSAMUT XMP STUDIO V8.7 Adobe Interoperability & Validation</title>
+  <title>AOMSAMUT XMP STUDIO V10.9 Advanced Film Density Curves</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -704,10 +705,10 @@
 
       <!-- V7.6 Export Profiles + V7.4 Export & Metadata Integrity -->
       <section id="exportIntegrityPanel" class="rounded-xl border border-lab-line bg-lab-surface p-3 space-y-3">
-        <div class="flex items-center justify-between gap-2"><div><h3 class="text-[11px] font-bold uppercase tracking-widest text-lab-ink">Export & Metadata</h3><p class="text-[10px] text-lab-muted mt-0.5">Reusable export profiles for web, social, print and custom output</p></div><span class="rounded-md border border-lab-accent/40 px-2 py-1 text-[9px] font-mono text-lab-accent">V7.6</span></div>
+        <div class="flex items-center justify-between gap-2"><div><h3 class="text-[11px] font-bold uppercase tracking-widest text-lab-ink">Export & Metadata</h3><p class="text-[10px] text-lab-muted mt-0.5">Reusable export profiles with performance-aware JPG rendering</p></div><span class="rounded-md border border-lab-accent/40 px-2 py-1 text-[9px] font-mono text-lab-accent">V7.6</span></div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <label class="text-[10px] text-lab-muted space-y-1">JPEG quality<select id="exportQuality" class="w-full rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-xs text-lab-ink"><option value="0.92">High · 92%</option><option value="0.97" selected>Very high · 97%</option><option value="1">Maximum · 100%</option><option value="0.85">Smaller · 85%</option></select></label>
-          <label class="text-[10px] text-lab-muted space-y-1">Max long edge<select id="exportMaxEdge" class="w-full rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-xs text-lab-ink"><option value="0">Original (up to safety limit)</option><option value="6000">6000 px</option><option value="4000">4000 px</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1600">1600 px</option></select></label>
+          <label class="text-[10px] text-lab-muted space-y-1">Max long edge<select id="exportMaxEdge" class="w-full rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-xs text-lab-ink"><option value="0">Original (up to 12 MP desktop / 6 MP mobile)</option><option value="6000">6000 px</option><option value="4000">4000 px</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1600">1600 px</option></select></label>
           <label class="text-[10px] text-lab-muted space-y-1 col-span-2">Export filename<input id="exportFilename" type="text" maxlength="90" value="AOMSAMUT_graded" class="w-full rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-xs text-lab-ink" /></label>
           <div class="col-span-2 rounded-lg border border-lab-line bg-lab-bg/70 p-2 space-y-2">
             <div class="flex items-center justify-between gap-2"><label for="exportProfileSelect" class="text-[10px] font-semibold text-lab-ink">Export profile</label><span class="text-[9px] text-lab-muted">V7.6</span></div>
@@ -791,7 +792,8 @@
             <span id="matchLookStatusLabel" class="text-[10px] font-mono text-lab-muted truncate">Ready · Pick 1+ reference photos</span>
             <button id="quickSaveMatchedPresetBtn" type="button" class="px-2 py-1 rounded-lg text-[10px] font-mono font-semibold bg-lab-bg hover:bg-lab-card text-lab-accent border border-lab-accent/40 transition shrink-0">Save Match Preset</button>
           </div>
-          <div id="referenceAnalysisPanel" class="rounded-xl bg-lab-bg/80 border border-lab-line p-2.5 space-y-2" aria-live="polite">
+          <div class="rounded-lg border border-lab-accent/30 bg-lab-panel/60 px-3 py-2 text-[10px] leading-relaxed text-lab-muted"><strong class="text-lab-accent">V9.3 FILM TEXTURE ENGINE</strong> · Adds a low-frequency luminance map and restrained local micro-contrast. The effect is scene-wide and luminance-aware; it is not semantic object segmentation or face/sky recognition.</div>
+        <div id="referenceAnalysisPanel" class="rounded-xl bg-lab-bg/80 border border-lab-line p-2.5 space-y-2" aria-live="polite">
             <div class="flex items-center justify-between"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Reference Analysis</span><span id="referenceAnalysisCount" class="text-[9px] font-mono text-lab-muted">No reference loaded</span></div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div><div class="text-[9px] text-lab-muted uppercase">Exposure</div><div id="refMetricExposure" class="text-xs font-mono text-lab-ink">—</div></div>
@@ -810,7 +812,7 @@
               <div class="flex justify-between text-[9px] text-lab-muted"><span>Highlight energy</span><span id="refMetricHalation">—</span></div><div class="h-1.5 rounded-full bg-lab-panel overflow-hidden"><div id="refMetricHalationBar" class="h-full rounded-full bg-lab-accent" style="width:0%"></div></div>
             </div>
             <div class="rounded-lg border border-lab-accent/30 bg-lab-panel/70 p-2.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Active Reference Profile</span><span class="text-[9px] font-mono text-lab-muted">V9.1 · SUBJECT COLOUR PROTECTION</span></div>
+              <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Active Reference Profile</span><span class="text-[9px] font-mono text-lab-muted">V9.3 · FILM TEXTURE ENGINE</span></div>
               <div class="text-xs font-semibold text-lab-ink">European 35mm · Warm Street & Lifestyle</div>
               <p class="text-[10px] leading-relaxed text-lab-muted">Creamy golden highlights · green-cyan shadow bias · natural muted greens · soft cyan blues · restrained saturation · organic fine-to-medium grain.</p>
               <div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded bg-lab-bg text-[9px] text-lab-muted">Warm highlights</span><span class="px-1.5 py-0.5 rounded bg-lab-bg text-[9px] text-lab-muted">Deep green shadows</span><span class="px-1.5 py-0.5 rounded bg-lab-bg text-[9px] text-lab-muted">Creamy whites</span><span class="px-1.5 py-0.5 rounded bg-lab-bg text-[9px] text-lab-muted">Analog grain</span></div>
@@ -848,9 +850,27 @@
               </div>
               <div id="comparisonMetrics" class="text-[9px] leading-relaxed text-lab-muted">Load a reference and an original photo, then refresh to capture the comparison.</div>
             </div>
-            <p id="referenceAnalysisNote" class="text-[9px] leading-relaxed text-lab-muted">Reference matching analyses tonal distribution, colour balance, texture and highlight structure. Channel percentiles and shadow/midtone/highlight chroma are analysed separately. Grain and halation remain visual estimates, not reliable recovery of original capture settings.</p><p class="text-[10px] leading-relaxed text-amber-300/90">V9.1 adds colour-range protection controls on top of V9.0 channel-percentile, regional-chroma and shadow/highlight diagnostics; V8.9 target-scene adaptation and comparison tools remain and retains manual calibration controls to image-derived tonal analysis with the European 35mm colour profile. It adapts exposure from each reference but applies a consistent warm-highlight / green-cyan-shadow character. It is a reproducible style estimate, not recovery of the original film stock or camera settings.</p>
+            <p id="referenceAnalysisNote" class="text-[9px] leading-relaxed text-lab-muted">Reference matching analyses tonal distribution, colour balance, texture and highlight structure. Channel percentiles and shadow/midtone/highlight chroma are analysed separately. Grain and halation remain visual estimates, not reliable recovery of original capture settings.</p><p class="text-[10px] leading-relaxed text-amber-300/90">V10.3 adds bounded per-stock calibration offsets for density, highlight shoulder, exposure saturation, colour crossover and grain; V10.2 adds four-stock comparison; V10.1 adds selectable Portra 400, Gold 200, Fujifilm 400 and CineStill 800T character recipes using the V10 rendering controls; V10.0 adds a restrained film-density, highlight-shoulder, exposure-aware saturation and luminance-conditioned colour-crossover layer; V9.8 adds fixed-baseline optical A/B preview snapshots; V9.7 adds selectable optical character starting points and editable lens/focus profiles; V9.6 adds a radial focus plane and gradual edge defocus over V9.5 edge-weighted lens softness, colour fringing and optical falloff; V9.4 dual-radius halation and bloom, V9.3 multi-scale grain and V9.2 spatial rendering; V9.1 colour-range protection controls remain on top of V9.0 channel-percentile, regional-chroma and shadow/highlight diagnostics; V8.9 target-scene adaptation and comparison tools remain and retains manual calibration controls to image-derived tonal analysis with the European 35mm colour profile. It adapts exposure from each reference but applies a consistent warm-highlight / green-cyan-shadow character. It is a reproducible style estimate, not recovery of the original film stock or camera settings.</p>
           </div>
         </div>
+        <section id="v107CalibrationPanel" class="rounded-xl border border-lab-accent/40 bg-lab-panel/70 p-3 space-y-2" aria-live="polite">
+          <div class="flex items-center justify-between gap-2"><div class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V10.7 · Reference Calibration</div><span id="v107CalibrationStatus" class="text-[9px] font-mono text-lab-muted">No calibration loaded</span></div>
+          <p class="text-[10px] leading-relaxed text-lab-muted">Analyse a reference photograph and your current result using the same sampling method. Review tonal and colour differences before changing the look. This is a diagnostic calibration aid, not automatic film-stock identification.</p>
+          <div class="flex flex-wrap gap-2">
+            <input id="v107ReferenceInput" type="file" accept="image/*" class="hidden" />
+            <button id="v107LoadReferenceBtn" type="button" class="px-3 py-1.5 rounded-lg text-[10px] font-mono bg-lab-bg border border-lab-line text-lab-ink hover:border-lab-accent">Load calibration reference</button>
+            <button id="v107AnalyzeBtn" type="button" class="px-3 py-1.5 rounded-lg text-[10px] font-mono bg-lab-accent text-white hover:opacity-90">Analyse current result</button>
+            <button id="v107ClearBtn" type="button" class="px-3 py-1.5 rounded-lg text-[10px] font-mono bg-lab-bg border border-lab-line text-lab-muted">Clear</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="rounded-lg bg-lab-bg p-2"><div class="text-[9px] uppercase text-lab-muted">Midtone Δ</div><div id="v107MidDelta" class="text-xs font-mono text-lab-ink">—</div></div>
+            <div class="rounded-lg bg-lab-bg p-2"><div class="text-[9px] uppercase text-lab-muted">Contrast Δ</div><div id="v107ContrastDelta" class="text-xs font-mono text-lab-ink">—</div></div>
+            <div class="rounded-lg bg-lab-bg p-2"><div class="text-[9px] uppercase text-lab-muted">Saturation Δ</div><div id="v107SatDelta" class="text-xs font-mono text-lab-ink">—</div></div>
+            <div class="rounded-lg bg-lab-bg p-2"><div class="text-[9px] uppercase text-lab-muted">Warm/cool Δ</div><div id="v107WbDelta" class="text-xs font-mono text-lab-ink">—</div></div>
+          </div>
+          <div id="v107CalibrationAdvice" class="text-[10px] leading-relaxed text-lab-muted">Load a reference and analyse your current result to see calibration guidance.</div>
+          <div class="text-[9px] text-lab-muted">Note: scene content, lighting and exposure affect these statistics. Use similar scenes for meaningful calibration; differences are not proof of a film-stock match.</div>
+        </section>
 
         <div class="flex items-center justify-between pt-1">
           <div>
@@ -862,6 +882,15 @@
           </button>
         </div>
       </div>
+
+      <!-- V10.8 Camera Input & Exposure Normalisation · retained -->
+      <section id="cameraInputPanel" class="space-y-2 bg-lab-panel/80 border border-lab-accent/50 rounded-xl p-3">
+        <div class="flex items-center justify-between gap-2"><div><div class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V10.8 · Camera Input Normalisation</div><p class="text-[10px] text-lab-muted mt-1">Starting-point corrections before applying a film stock.</p></div><button id="cameraInputReset" type="button" class="text-[10px] font-mono text-lab-muted border border-lab-line rounded-lg px-2 py-1">Reset</button></div>
+        <label for="cameraInputProfile" class="block text-[10px] text-lab-muted">Lighting / input starting point</label>
+        <select id="cameraInputProfile" class="w-full rounded-lg bg-lab-bg border border-lab-line px-2.5 py-2 text-xs text-lab-ink"><option value="neutral">Neutral / already corrected</option><option value="daylight">Daylight</option><option value="shade">Open shade</option><option value="tungsten">Tungsten / warm indoor</option><option value="fluorescent">Fluorescent / green indoor</option></select>
+        <div class="grid grid-cols-2 gap-2"><button id="cameraAutoExposure" type="button" class="rounded-lg border border-lab-accent/40 bg-lab-accent/10 px-2 py-2 text-[10px] font-semibold text-lab-accent">Estimate exposure</button><button id="cameraNeutralReset" type="button" class="rounded-lg border border-lab-line px-2 py-2 text-[10px] text-lab-ink">Clear corrections</button></div>
+        <p id="cameraInputStatus" class="text-[9px] leading-relaxed text-lab-muted" aria-live="polite">Profiles provide conservative starting corrections only. They do not identify the camera model or recover clipped RAW data.</p>
+      </section>
 
       <!-- V7.7 RAW source development controls -->
       <section id="rawDevelopPanel" class="space-y-3 bg-lab-panel/80 border border-lab-accent/50 rounded-xl p-3">
@@ -929,11 +958,121 @@
         <div id="v56FilmSlidersContainer" class="space-y-2.5"></div>
       </div>
 
+      <!-- V9.7 Professional Optical Profiles -->
+      <div class="space-y-2.5 bg-lab-panel/70 border border-lab-accent/40 rounded-xl p-3">
+        <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V9.7 · Professional Optical Profiles</span><span class="text-[9px] font-mono text-lab-muted">Lens character starting points</span></div>
+        <p class="text-[10px] leading-relaxed text-lab-muted">Choose a restrained optical starting point, then fine-tune the controls below. Profiles adjust only lens and focus settings; they do not change your colour grade, grain or exposure.</p>
+        <div id="v97OpticalPresetButtons" class="grid grid-cols-2 gap-2">
+          <button type="button" data-optical-preset="clean" class="rounded-lg border border-lab-line bg-lab-bg px-2.5 py-2 text-left text-[10px] text-lab-ink hover:border-lab-accent">Clean Portrait<span class="block text-[9px] text-lab-muted mt-0.5">Natural, minimal optics</span></button>
+          <button type="button" data-optical-preset="classic" class="rounded-lg border border-lab-line bg-lab-bg px-2.5 py-2 text-left text-[10px] text-lab-ink hover:border-lab-accent">Classic 50mm<span class="block text-[9px] text-lab-muted mt-0.5">Subtle edge character</span></button>
+          <button type="button" data-optical-preset="portrait" class="rounded-lg border border-lab-line bg-lab-bg px-2.5 py-2 text-left text-[10px] text-lab-ink hover:border-lab-accent">Vintage Portrait<span class="block text-[9px] text-lab-muted mt-0.5">Gentle focus falloff</span></button>
+          <button type="button" data-optical-preset="dreamy" class="rounded-lg border border-lab-line bg-lab-bg px-2.5 py-2 text-left text-[10px] text-lab-ink hover:border-lab-accent">Dreamy Vintage<span class="block text-[9px] text-lab-muted mt-0.5">Soft, expressive edges</span></button>
+        </div>
+        <div id="v95OpticalSlidersContainer" class="space-y-2.5"></div>
+        <div class="border-t border-lab-line/70 pt-2.5">
+          <div class="text-[9px] font-mono uppercase tracking-widest text-lab-muted mb-2">Focus plane refinement</div>
+          <div id="v96FocusSlidersContainer" class="space-y-2.5"></div>
+        </div>
+        <p class="text-[9px] leading-relaxed text-lab-muted">These are radial raster effects, not physical lens profiles or depth-aware subject detection. All values remain editable and are included in the project state.</p>
+        <!-- V9.8 Optical A/B Preview Lab -->
+        <div id="v98OpticalPreviewLab" class="border-t border-lab-line/70 pt-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2"><span class="text-[9px] font-mono uppercase tracking-widest text-lab-accent">V9.8 · Optical A/B Preview</span><span id="v98OpticalPreviewStatus" class="text-[9px] text-lab-muted">No baseline captured</span></div>
+          <p class="text-[9px] leading-relaxed text-lab-muted">Capture the current image as your baseline, adjust lens settings or choose another optical profile, then update the comparison. This keeps the baseline fixed while you experiment.</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="v98CaptureOpticalBaselineBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-lab-panel border border-lab-line text-lab-ink">Capture baseline</button>
+            <button id="v98UpdateOpticalCompareBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-lab-accent text-white">Update comparison</button>
+            <button id="v98ClearOpticalBaselineBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-lab-panel border border-lab-line text-lab-ink">Clear baseline</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="space-y-1"><div class="text-[9px] uppercase text-lab-muted">A · Baseline</div><canvas id="v98OpticalBaselineCanvas" width="480" height="320" class="w-full rounded-lg border border-lab-line bg-lab-panel"></canvas></div>
+            <div class="space-y-1"><div class="text-[9px] uppercase text-lab-muted">B · Current optical result</div><canvas id="v98OpticalCurrentCanvas" width="480" height="320" class="w-full rounded-lg border border-lab-line bg-lab-panel"></canvas></div>
+          </div>
+          <p class="text-[9px] leading-relaxed text-lab-muted">The comparison is a visual snapshot of the rendered preview, not a depth map or physical lens simulation. Capture a new baseline whenever you want to compare from a different starting point.</p>
+        </div>
+      </div>
+
       <!-- V6.4 Film Response Controls -->
       <div class="space-y-2.5 bg-lab-panel/70 border border-lab-accent/40 rounded-xl p-3">
         <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V6.4 · Film Response Engine</span><span class="text-[9px] font-mono text-lab-muted">Colour + density response</span></div>
         <p class="text-[10px] leading-relaxed text-lab-muted">Creative film-response controls for lifted toe, highlight colour compression and subtle channel interaction. These are adjustable looks, not laboratory film-stock emulations.</p>
         <div id="v64FilmResponseSlidersContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- V10 Authentic Film Rendering Engine -->
+      <div class="space-y-2.5 bg-lab-panel/70 border border-lab-accent/50 rounded-xl p-3">
+        <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V10 · Authentic Film Rendering</span><span class="text-[9px] font-mono text-lab-muted">Subtle by design</span></div>
+        <p class="text-[10px] leading-relaxed text-lab-muted">A restrained film-density and colour-response layer. It shapes tonal density, protects bright colour, varies saturation with exposure and adds a very subtle warm-highlight / cool-shadow crossover. Start with the Natural 35mm recipe, then fine-tune.</p>
+        <button id="v10NaturalFilmBtn" type="button" class="w-full rounded-lg border border-lab-accent/50 bg-lab-accent/10 px-3 py-2 text-left text-[10px] font-semibold text-lab-accent hover:bg-lab-accent/15">Apply Natural 35mm <span class="block text-[9px] font-normal text-lab-muted mt-0.5">Gentle density · restrained colour · natural highlights</span></button>
+        <div class="space-y-2">
+          <div class="text-[9px] font-mono uppercase tracking-widest text-lab-muted">V10.3 · Film Stock Calibration Lab</div>
+          <div id="v101StockProfileButtons" class="grid grid-cols-2 gap-2">
+            <button type="button" data-v101-stock="portra" aria-pressed="false" class="rounded-lg border border-lab-line bg-lab-bg px-2.5 py-2 text-left text-[10px] text-lab-ink hover:border-lab-accent">Portra 400<span class="block text-[9px] text-lab-muted mt-0.5">Soft portrait · gentle colour</span></button>
+            <button type="button" data-v101-stock="gold" aria-pressed="false" class="rounded-lg border border-lab-line bg-lab-bg px-2.5 py-2 text-left text-[10px] text-lab-ink hover:border-lab-accent">Gold 200<span class="block text-[9px] text-lab-muted mt-0.5">Warm daylight · golden tone</span></button>
+            <button type="button" data-v101-stock="fuji" aria-pressed="false" class="rounded-lg border border-lab-line bg-lab-bg px-2.5 py-2 text-left text-[10px] text-lab-ink hover:border-lab-accent">Fujifilm 400<span class="block text-[9px] text-lab-muted mt-0.5">Cooler greens · clean colour</span></button>
+            <button type="button" data-v101-stock="cinestill" aria-pressed="false" class="rounded-lg border border-lab-line bg-lab-bg px-2.5 py-2 text-left text-[10px] text-lab-ink hover:border-lab-accent">CineStill 800T<span class="block text-[9px] text-lab-muted mt-0.5">Tungsten · restrained halation</span></button>
+          </div>
+          <p class="text-[9px] leading-relaxed text-lab-muted">These profiles combine tonal response, colour behaviour and texture starting points. They are creative approximations, not exact chemical or laboratory stock emulations.</p>
+        </div>
+        <!-- V10.2 Film Stock Comparison Lab -->
+        <div class="mt-3 rounded-xl border border-lab-accent/40 bg-lab-bg/70 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V10.2 · Film Stock Comparison Lab</span><span class="text-[9px] text-lab-muted">Same photo · four looks</span></div>
+          <p class="text-[9px] leading-relaxed text-lab-muted">Render all four film character recipes against the same original photo. This comparison does not change your current edit. Choose “Use profile” to apply one to the main editor.</p>
+          <button id="v102CompareStocksBtn" type="button" class="w-full rounded-lg border border-lab-accent/60 bg-lab-accent/10 px-3 py-2 text-[10px] font-semibold text-lab-accent hover:bg-lab-accent/20">Compare all four film stocks</button>
+          <div id="v102FilmCompareGrid" class="grid grid-cols-2 gap-2">
+            <div class="col-span-2 rounded-lg border border-lab-line bg-lab-panel p-3 text-center text-[10px] text-lab-muted">Load a photograph, then compare the four film stocks.</div>
+          </div>
+          <div id="v102FilmCompareStatus" class="text-[9px] text-lab-muted" aria-live="polite">Ready when a photo is loaded.</div>
+        </div>
+        <!-- V10.4 Custom Film Stock Creator -->
+        <div class="mt-3 rounded-xl border border-lab-accent/40 bg-lab-bg/70 p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V10.3 · Stock Calibration</span><span id="v103ActiveStockLabel" class="text-[9px] text-lab-muted">No stock selected</span></div>
+          <p class="text-[9px] leading-relaxed text-lab-muted">Fine-tune the selected stock recipe with small, reversible offsets. These adjustments are applied to the stock's starting values and also appear in the comparison previews. They do not change the underlying built-in recipes.</p>
+          <div id="v103CalibrationControls" class="space-y-2"></div>
+          <div class="flex gap-2">
+            <button id="v103ResetCalibrationBtn" type="button" class="flex-1 rounded-lg border border-lab-line bg-lab-panel px-2 py-2 text-[10px] text-lab-ink hover:border-lab-accent">Reset calibration</button>
+            <button id="v103ApplyCalibrationBtn" type="button" class="flex-1 rounded-lg border border-lab-accent/50 bg-lab-accent/10 px-2 py-2 text-[10px] font-semibold text-lab-accent hover:bg-lab-accent/20">Apply fine-tuning</button>
+          </div>
+          <div id="v103CalibrationStatus" class="text-[9px] text-lab-muted" aria-live="polite">Choose a film stock above to begin calibration.</div>
+        </div>
+        <!-- V10.4 Custom Film Stock Creator -->
+        <div class="mt-3 rounded-xl border border-lab-accent/50 bg-lab-bg/80 p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V10.4 · Custom Film Stock Creator</span><span class="text-[9px] text-lab-muted">Your recipes</span></div>
+          <p class="text-[9px] leading-relaxed text-lab-muted">Save the current film settings as your own named recipe. Custom recipes stay in this browser until exported; export a backup if you want to move them to another device.</p>
+          <div class="flex gap-2">
+            <input id="v104CustomStockName" type="text" maxlength="32" placeholder="Name your film recipe" class="min-w-0 flex-1 rounded-lg border border-lab-line bg-lab-panel px-3 py-2 text-[10px] text-lab-ink placeholder:text-lab-muted" aria-label="Custom film recipe name" />
+            <button id="v104SaveCustomStockBtn" type="button" class="rounded-lg bg-lab-accent px-3 py-2 text-[10px] font-semibold text-white">Save recipe</button>
+          </div>
+          <!-- V10.5 Recipe Library: search, favourites and collections -->
+          <div class="rounded-lg border border-lab-line bg-lab-panel/70 p-2.5 space-y-2">
+            <div class="text-[9px] font-mono uppercase tracking-widest text-lab-accent">V10.5 · Recipe Library & Search</div>
+            <input id="v105RecipeSearch" type="search" placeholder="Search your recipes…" class="w-full rounded-lg border border-lab-line bg-lab-bg px-3 py-2 text-[10px] text-lab-ink placeholder:text-lab-muted" aria-label="Search film recipes" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="v105RecipeCollectionFilter" class="min-w-0 rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-[10px] text-lab-ink" aria-label="Filter by collection"><option value="all">All collections</option></select>
+              <button id="v105FavoritesOnlyBtn" type="button" aria-pressed="false" class="rounded-lg border border-lab-line bg-lab-bg px-2 py-2 text-[10px] text-lab-ink">☆ Favourites only</button>
+            </div>
+            <div class="flex gap-2">
+              <input id="v105NewCollectionName" type="text" maxlength="24" placeholder="New collection name" class="min-w-0 flex-1 rounded-lg border border-lab-line bg-lab-bg px-3 py-2 text-[10px] text-lab-ink placeholder:text-lab-muted" aria-label="New collection name" />
+              <button id="v105CreateCollectionBtn" type="button" class="rounded-lg border border-lab-accent/50 bg-lab-accent/10 px-2.5 py-2 text-[10px] text-lab-accent">Create</button>
+            </div>
+            <div id="v105RecipeLibrarySummary" class="text-[9px] text-lab-muted" aria-live="polite">Organise recipes into collections and mark favourites.</div>
+          </div>
+          <div id="v104CustomStockList" class="space-y-2"><div class="rounded-lg border border-lab-line bg-lab-panel p-2 text-[9px] text-lab-muted">No custom recipes saved yet.</div></div>
+          <div class="flex flex-wrap gap-2">
+            <button id="v104ExportCustomStocksBtn" type="button" class="rounded-lg border border-lab-line bg-lab-panel px-2.5 py-1.5 text-[9px] text-lab-ink">Export recipes</button>
+            <button id="v104ImportCustomStocksBtn" type="button" class="rounded-lg border border-lab-line bg-lab-panel px-2.5 py-1.5 text-[9px] text-lab-ink">Import recipes</button>
+            <input id="v104ImportCustomStocksFile" type="file" accept="application/json,.json" class="hidden" />
+          </div>
+          <div id="v104CustomStockStatus" class="text-[9px] text-lab-muted" aria-live="polite">Recipes are stored locally in this browser.</div>
+        </div>
+        <div id="v10FilmSlidersContainer" class="space-y-2.5"></div>
+        <div class="mt-3 rounded-xl border border-lab-accent/40 bg-lab-bg/70 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V10.9 · Advanced Film Density Curves</span><span class="text-[9px] text-lab-muted">Independent tonal regions</span></div>
+          <p class="text-[9px] leading-relaxed text-lab-muted">Shape the shadow toe, midtone density and highlight shoulder independently. Defaults are neutral; use small adjustments to retain natural contrast and detail.</p>
+          <div id="v109DensitySlidersContainer" class="space-y-2.5"></div>
+          <button id="v109ResetDensityBtn" type="button" class="w-full rounded-lg border border-lab-line bg-lab-panel px-2.5 py-1.5 text-[10px] text-lab-ink">Reset density curves</button>
+          <div id="v109DensityStatus" class="text-[9px] text-lab-muted" aria-live="polite">Neutral curve response.</div>
+        </div>
+        <p class="text-[9px] leading-relaxed text-lab-muted">These are aesthetic film-response approximations, not a chemical simulation or recovered film-stock data. Rendering remains in the browser's 8-bit sRGB canvas pipeline.</p>
       </div>
 
       <!-- V3 Film Image Engine -->
@@ -1579,11 +1718,36 @@
         { key: 'V56GrainSoftness', label: 'Grain Texture Softness', min: 0, max: 100, step: 1, decimals: 0 }
       ];
 
+      const V95_OPTICAL_SLIDERS = [
+        { key: 'V95LensSoftness', label: 'Lens Softness', min: 0, max: 50, step: 1, decimals: 0 },
+        { key: 'V95ChromaticAberration', label: 'Axial / Lateral Colour Fringing', min: 0, max: 30, step: 1, decimals: 0 },
+        { key: 'V95OpticalFalloff', label: 'Optical Edge Falloff', min: 0, max: 60, step: 1, decimals: 0 }
+      ];
+
+      const V96_FOCUS_SLIDERS = [
+        { key: 'V96FocusFalloff', label: 'Focus Falloff', min: 0, max: 60, step: 1, decimals: 0 },
+        { key: 'V96FocusRadius', label: 'Focus Zone Radius', min: 20, max: 90, step: 1, decimals: 0 },
+        { key: 'V96FocusTransition', label: 'Focus Transition', min: 5, max: 60, step: 1, decimals: 0 }
+      ];
+
       const V64_FILM_RESPONSE_SLIDERS = [
         { key: 'V64ToeLift', label: 'Film Toe Lift', min: 0, max: 40, step: 1, decimals: 0 },
         { key: 'V64HighlightChroma', label: 'Highlight Colour Compression', min: 0, max: 100, step: 1, decimals: 0 },
         { key: 'V64ChannelBlend', label: 'Channel Interaction', min: 0, max: 30, step: 1, decimals: 0 },
         { key: 'V64PrintDensity', label: 'Print Density', min: 0, max: 100, step: 1, decimals: 0 }
+      ];
+
+      const V10_FILM_SLIDERS = [
+        { key: 'V10Density', label: 'Film Density', min: 0, max: 100, step: 1, decimals: 0 },
+        { key: 'V10Shoulder', label: 'Highlight Shoulder', min: 0, max: 100, step: 1, decimals: 0 },
+        { key: 'V10ExposureSat', label: 'Exposure-aware Saturation', min: 0, max: 100, step: 1, decimals: 0 },
+        { key: 'V10ColourCrossover', label: 'Colour Crossover', min: 0, max: 100, step: 1, decimals: 0 }
+      ];
+
+      const V109_DENSITY_SLIDERS = [
+        { key: 'V109ShadowToe', label: 'Shadow Toe', min: -40, max: 40, step: 1, decimals: 0 },
+        { key: 'V109MidDensity', label: 'Midtone Density', min: -40, max: 40, step: 1, decimals: 0 },
+        { key: 'V109HighlightShoulder', label: 'Highlight Shoulder', min: -40, max: 40, step: 1, decimals: 0 }
       ];
 
       const V5_COLOUR_SLIDERS = [
@@ -1607,7 +1771,11 @@
         ...CURVE_SLIDERS,
         ...V3_FILM_SLIDERS,
         ...V56_FILM_SLIDERS,
+        ...V95_OPTICAL_SLIDERS,
+        ...V96_FOCUS_SLIDERS,
         ...V64_FILM_RESPONSE_SLIDERS,
+        ...V10_FILM_SLIDERS,
+        ...V109_DENSITY_SLIDERS,
         ...V5_COLOUR_SLIDERS,
         ...V55_SKIN_SLIDERS
       ];
@@ -1620,7 +1788,12 @@
         GrainAmount: 0, GrainSize: 25, GrainFrequency: 50,
         V3GrainChroma: 12, V3GrainFine: 72, V3Halation: 0, V3HalationThreshold: 78, V3HighlightRollOff: 42, V3HighlightWarmth: 38,
         V56BloomAmount: 0, V56BloomThreshold: 78, V56BloomSoftness: 55, V56GrainSoftness: 35,
+        V95LensSoftness: 0, V95ChromaticAberration: 0, V95OpticalFalloff: 0,
+        V96FocusFalloff: 0, V96FocusRadius: 55, V96FocusTransition: 25,
         V64ToeLift: 0, V64HighlightChroma: 0, V64ChannelBlend: 0, V64PrintDensity: 0,
+        V10Density: 0, V10Shoulder: 0, V10ExposureSat: 0, V10ColourCrossover: 0,
+        V109ShadowToe: 0, V109MidDensity: 0, V109HighlightShoulder: 0,
+        V103CalDensity: 0, V103CalShoulder: 0, V103CalExposureSat: 0, V103CalCrossover: 0, V103CalGrain: 0,
         V5ShadowHue: 220, V5ShadowSat: 0, V5MidHue: 35, V5MidSat: 0, V5HighlightHue: 45, V5HighlightSat: 0,
         V55SkinProtect: 0,
         VignetteAmount: 0, VignetteMidpoint: 50,
@@ -2003,6 +2176,255 @@
         });
       }
 
+      const V97_OPTICAL_PRESETS = {
+        clean:    { V95LensSoftness: 0,  V95ChromaticAberration: 0, V95OpticalFalloff: 0,  V96FocusFalloff: 0,  V96FocusRadius: 58, V96FocusTransition: 28 },
+        classic:  { V95LensSoftness: 8,  V95ChromaticAberration: 2, V95OpticalFalloff: 8,  V96FocusFalloff: 6,  V96FocusRadius: 58, V96FocusTransition: 24 },
+        portrait: { V95LensSoftness: 12, V95ChromaticAberration: 3, V95OpticalFalloff: 9,  V96FocusFalloff: 14, V96FocusRadius: 48, V96FocusTransition: 34 },
+        dreamy:   { V95LensSoftness: 20, V95ChromaticAberration: 5, V95OpticalFalloff: 13, V96FocusFalloff: 22, V96FocusRadius: 42, V96FocusTransition: 42 }
+      };
+
+      function applyOpticalPreset(name) {
+        const preset = V97_OPTICAL_PRESETS[name];
+        if (!preset || !state || !state.params) return;
+        Object.keys(preset).forEach((key) => { state.params[key] = preset[key]; });
+        mountAllSliders();
+        onParamsMutated({ fast: false });
+        const wrap = document.getElementById('v97OpticalPresetButtons');
+        if (wrap) wrap.querySelectorAll('[data-optical-preset]').forEach((button) => {
+          const active = button.dataset.opticalPreset === name;
+          button.classList.toggle('border-lab-accent', active);
+          button.classList.toggle('bg-lab-accent/10', active);
+          button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function applyNaturalFilmResponse() {
+        if (!state || !state.params) return;
+        pushUndoState();
+        Object.assign(state.params, {
+          V10Density: 28,
+          V10Shoulder: 24,
+          V10ExposureSat: 30,
+          V10ColourCrossover: 16
+        });
+        mountAllSliders();
+        onParamsMutated({ fast: false });
+        showToast('Natural 35mm film response applied.');
+      }
+
+      // V10.1 stock character recipes: restrained starting points that use the
+      // existing V10 renderer and grain/halation controls rather than adding a
+      // second, disconnected colour pipeline.
+      const V101_FILM_STOCK_PROFILES = {
+        portra: {
+          V10Density: 30, V10Shoulder: 34, V10ExposureSat: 36, V10ColourCrossover: 12,
+          GrainAmount: 18, GrainSize: 21, GrainFrequency: 47,
+          Vibrance: 3, Saturation: -3,
+          V3Halation: 2, V3HalationThreshold: 91, V3HighlightRollOff: 70, V3HighlightWarmth: 42,
+          SplitToningShadowHue: 198, SplitToningShadowSaturation: 5,
+          SplitToningHighlightHue: 42, SplitToningHighlightSaturation: 8, SplitToningBalance: 4
+        },
+        gold: {
+          V10Density: 34, V10Shoulder: 27, V10ExposureSat: 27, V10ColourCrossover: 22,
+          GrainAmount: 22, GrainSize: 24, GrainFrequency: 50,
+          Vibrance: 6, Saturation: -1,
+          V3Halation: 4, V3HalationThreshold: 88, V3HighlightRollOff: 61, V3HighlightWarmth: 56,
+          SplitToningShadowHue: 30, SplitToningShadowSaturation: 5,
+          SplitToningHighlightHue: 43, SplitToningHighlightSaturation: 11, SplitToningBalance: 9
+        },
+        fuji: {
+          V10Density: 28, V10Shoulder: 34, V10ExposureSat: 40, V10ColourCrossover: 17,
+          GrainAmount: 18, GrainSize: 20, GrainFrequency: 49,
+          Vibrance: 1, Saturation: -5,
+          V3Halation: 1, V3HalationThreshold: 93, V3HighlightRollOff: 72, V3HighlightWarmth: 30,
+          SplitToningShadowHue: 166, SplitToningShadowSaturation: 7,
+          SplitToningHighlightHue: 350, SplitToningHighlightSaturation: 6, SplitToningBalance: -3
+        },
+        cinestill: {
+          V10Density: 36, V10Shoulder: 31, V10ExposureSat: 30, V10ColourCrossover: 29,
+          GrainAmount: 25, GrainSize: 27, GrainFrequency: 53,
+          Vibrance: 4, Saturation: 0,
+          V3Halation: 14, V3HalationThreshold: 77, V3HighlightRollOff: 65, V3HighlightWarmth: 74,
+          SplitToningShadowHue: 205, SplitToningShadowSaturation: 9,
+          SplitToningHighlightHue: 34, SplitToningHighlightSaturation: 12, SplitToningBalance: -5
+        }
+      };
+
+      // V10.3 calibration offsets are intentionally bounded and applied on top
+      // of the stock recipes. They remain separate from the built-in recipes.
+      const V103_CALIBRATION_FIELDS = [
+        { key: 'V103CalDensity', target: 'V10Density', label: 'Density', hint: 'Shadow and midtone weight' },
+        { key: 'V103CalShoulder', target: 'V10Shoulder', label: 'Highlight shoulder', hint: 'Bright-area compression' },
+        { key: 'V103CalExposureSat', target: 'V10ExposureSat', label: 'Exposure saturation', hint: 'Colour restraint by brightness' },
+        { key: 'V103CalCrossover', target: 'V10ColourCrossover', label: 'Colour crossover', hint: 'Warm/cool tonal separation' },
+        { key: 'V103CalGrain', target: 'GrainAmount', label: 'Grain amount', hint: 'Overall grain visibility' }
+      ];
+      let v103SelectedStock = null;
+      function v103ProfileWithCalibration(name, params = {}) {
+        const base = V101_FILM_STOCK_PROFILES[name];
+        if (!base) return null;
+        const result = { ...base };
+        V103_CALIBRATION_FIELDS.forEach((field) => {
+          const offset = Number(params[field.key] || 0);
+          const baseValue = Number(base[field.target] ?? DEFAULT_PARAMS[field.target] ?? 0);
+          const max = field.target === 'GrainAmount' ? 100 : 100;
+          result[field.target] = Math.max(0, Math.min(max, baseValue + offset));
+        });
+        return result;
+      }
+      function renderV103CalibrationControls() {
+        const host = document.getElementById('v103CalibrationControls');
+        const label = document.getElementById('v103ActiveStockLabel');
+        if (!host || !state?.params) return;
+        if (label) label.textContent = v103SelectedStock ? V102_STOCK_LABELS[v103SelectedStock] : 'No stock selected';
+        host.innerHTML = '';
+        V103_CALIBRATION_FIELDS.forEach((field) => {
+          const value = Number(state.params[field.key] || 0);
+          const row = document.createElement('label');
+          row.className = 'block space-y-1';
+          const top = document.createElement('span');
+          top.className = 'flex items-center justify-between text-[10px] text-lab-ink';
+          const name = document.createElement('span'); name.textContent = field.label;
+          const val = document.createElement('span'); val.className = 'font-mono text-lab-accent'; val.textContent = `${value > 0 ? '+' : ''}${value}`;
+          top.append(name, val);
+          const input = document.createElement('input');
+          input.type = 'range'; input.min = '-20'; input.max = '20'; input.step = '1'; input.value = String(value);
+          input.className = 'w-full accent-[var(--lab-accent)]';
+          input.setAttribute('aria-label', `${field.label} calibration offset`);
+          const hint = document.createElement('span'); hint.className = 'block text-[9px] text-lab-muted'; hint.textContent = field.hint;
+          input.addEventListener('input', () => {
+            state.params[field.key] = Number(input.value);
+            val.textContent = `${Number(input.value) > 0 ? '+' : ''}${input.value}`;
+            if (v103SelectedStock) applyV103SelectedStock(false, false);
+            const status = document.getElementById('v103CalibrationStatus');
+            if (status) status.textContent = v103SelectedStock ? 'Calibration updated. Preview reflects the adjusted stock recipe.' : 'Choose a film stock above; offsets are saved but not applied yet.';
+          });
+          row.append(top, input, hint); host.appendChild(row);
+        });
+      }
+      function applyV103SelectedStock(withUndo = true, refreshControls = true) {
+        if (!v103SelectedStock || !state?.params) return;
+        const adjusted = v103ProfileWithCalibration(v103SelectedStock, state.params);
+        if (!adjusted) return;
+        if (withUndo) pushUndoState();
+        Object.assign(state.params, adjusted);
+        mountAllSliders();
+        onParamsMutated({ fast: false });
+        if (refreshControls) renderV103CalibrationControls();
+      }
+      function bindV103Calibration() {
+        renderV103CalibrationControls();
+        document.getElementById('v103ResetCalibrationBtn')?.addEventListener('click', () => {
+          if (!state?.params) return;
+          pushUndoState();
+          V103_CALIBRATION_FIELDS.forEach((field) => { state.params[field.key] = 0; });
+          if (v103SelectedStock) applyV103SelectedStock(false);
+          renderV103CalibrationControls();
+          const status = document.getElementById('v103CalibrationStatus');
+          if (status) status.textContent = 'Calibration offsets reset to zero.';
+          onParamsMutated({ fast: false });
+        });
+        document.getElementById('v103ApplyCalibrationBtn')?.addEventListener('click', () => {
+          if (!v103SelectedStock) { showToast('Choose a film stock before applying calibration.'); return; }
+          applyV103SelectedStock(true);
+          const status = document.getElementById('v103CalibrationStatus');
+          if (status) status.textContent = 'Fine-tuned stock recipe applied to the main edit.';
+          showToast('Film stock calibration applied.');
+        });
+      }
+
+      function applyV101FilmStockProfile(name) {
+        const profile = V101_FILM_STOCK_PROFILES[name];
+        if (!profile || !state || !state.params) return;
+        pushUndoState();
+        v103SelectedStock = name;
+        Object.assign(state.params, v103ProfileWithCalibration(name, state.params) || profile);
+        mountAllSliders();
+        renderV103CalibrationControls();
+        onParamsMutated({ fast: false });
+        const wrap = document.getElementById('v101StockProfileButtons');
+        if (wrap) wrap.querySelectorAll('[data-v101-stock]').forEach((button) => {
+          const active = button.dataset.v101Stock === name;
+          button.classList.toggle('border-lab-accent', active);
+          button.classList.toggle('bg-lab-accent/10', active);
+          button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        const labels = { portra: 'Kodak Portra 400', gold: 'Kodak Gold 200', fuji: 'Fujifilm 400', cinestill: 'CineStill 800T' };
+        showToast(`${labels[name]} character applied. Fine-tune any control to taste.`);
+      }
+
+      function bindV101FilmStockProfiles() {
+        const wrap = document.getElementById('v101StockProfileButtons');
+        if (!wrap || wrap.dataset.bound === 'true') return;
+        wrap.dataset.bound = 'true';
+        wrap.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-v101-stock]');
+          if (button) applyV101FilmStockProfile(button.dataset.v101Stock);
+        });
+      }
+
+
+      // V10.2: render each stock recipe from the same original canvas using an
+      // isolated state snapshot. The comparison never mutates the active edit.
+      const V102_STOCK_LABELS = {
+        portra: 'Portra 400', gold: 'Gold 200', fuji: 'Fujifilm 400', cinestill: 'CineStill 800T'
+      };
+      function renderV102FilmStockComparison() {
+        const source = document.getElementById('originalCanvas');
+        const grid = document.getElementById('v102FilmCompareGrid');
+        const status = document.getElementById('v102FilmCompareStatus');
+        if (!source || !source.width || !source.height) {
+          if (status) status.textContent = 'Load a photograph before comparing film stocks.';
+          showToast('Load a photograph before comparing film stocks.');
+          return;
+        }
+        if (!grid || !state || !state.params) return;
+        grid.innerHTML = '';
+        ['portra','gold','fuji','cinestill'].forEach((key) => {
+          const card = document.createElement('div');
+          card.className = 'min-w-0 rounded-lg border border-lab-line bg-lab-panel p-1.5 space-y-1.5';
+          const heading = document.createElement('div');
+          heading.className = 'px-1 text-[10px] font-semibold text-lab-ink';
+          heading.textContent = V102_STOCK_LABELS[key];
+          const canvas = document.createElement('canvas');
+          canvas.className = 'block w-full rounded-md bg-lab-bg';
+          canvas.setAttribute('aria-label', V102_STOCK_LABELS[key] + ' comparison preview');
+          const isolatedState = {
+            ...state,
+            params: { ...state.params, ...(v103ProfileWithCalibration(key, state.params) || V101_FILM_STOCK_PROFILES[key]) },
+            hsl: cloneData(state.hsl),
+            curves: cloneData(state.curves),
+            amount: 100
+          };
+          const effective = computeEffectiveState(isolatedState);
+          renderFilteredOntoCanvas(source, canvas, effective);
+          const apply = document.createElement('button');
+          apply.type = 'button';
+          apply.className = 'w-full rounded-md border border-lab-accent/50 bg-lab-accent/10 px-2 py-1.5 text-[9px] font-semibold text-lab-accent hover:bg-lab-accent/20';
+          apply.textContent = 'Use profile';
+          apply.addEventListener('click', () => applyV101FilmStockProfile(key));
+          card.append(heading, canvas, apply);
+          grid.appendChild(card);
+        });
+        if (status) status.textContent = 'Four previews rendered from the same original photo. Your active edit has not been changed.';
+      }
+      function bindV102FilmStockComparison() {
+        const button = document.getElementById('v102CompareStocksBtn');
+        if (!button || button.dataset.bound === 'true') return;
+        button.dataset.bound = 'true';
+        button.addEventListener('click', renderV102FilmStockComparison);
+      }
+
+      function bindOpticalPresetButtons() {
+        const wrap = document.getElementById('v97OpticalPresetButtons');
+        if (!wrap || wrap.dataset.bound === 'true') return;
+        wrap.dataset.bound = 'true';
+        wrap.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-optical-preset]');
+          if (button) applyOpticalPreset(button.dataset.opticalPreset);
+        });
+      }
+
       function mountAllSliders() {
         mountSliderGroup(
           'basicSlidersContainer',
@@ -2013,7 +2435,18 @@
         mountHslSliders();
         mountSliderGroup('v3FilmSlidersContainer', V3_FILM_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
         mountSliderGroup('v56FilmSlidersContainer', V56_FILM_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
+        mountSliderGroup('v95OpticalSlidersContainer', V95_OPTICAL_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
+        mountSliderGroup('v96FocusSlidersContainer', V96_FOCUS_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
         mountSliderGroup('v64FilmResponseSlidersContainer', V64_FILM_RESPONSE_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
+        mountSliderGroup('v10FilmSlidersContainer', V10_FILM_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
+        mountSliderGroup('v109DensitySlidersContainer', V109_DENSITY_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
+        document.getElementById('v109ResetDensityBtn')?.addEventListener('click', () => {
+          V109_DENSITY_SLIDERS.forEach((item) => { state.params[item.key] = 0; });
+          mountAllSliders();
+          onParamsMutated({ fast: false });
+          const note = document.getElementById('v109DensityStatus'); if (note) note.textContent = 'Density curves reset to neutral.';
+          scheduleRender();
+        });
         mountSliderGroup('v5ColourSlidersContainer', V5_COLOUR_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
         mountSliderGroup('v55SkinSlidersContainer', V55_SKIN_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
         mountSliderGroup(
@@ -2045,6 +2478,7 @@
             }
           }
         );
+        bindOpticalPresetButtons();
       }
 
       function syncSliderInputsFromState() {
@@ -2121,11 +2555,14 @@
       }
 
       function escapeXml(str) {
-        return String(str ?? '')
+        // XML 1.0 forbids most C0 control characters. They can arrive in
+        // imported preset names/descriptions even after normal entity escaping.
+        const clean = String(str ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '');
+        return clean
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
+          .replace(/\"/g, '&quot;')
           .replace(/'/g, '&apos;');
       }
 
@@ -2229,7 +2666,7 @@
     crs:SupportsAmount="True"
 ${hslAttrs}>
 ${curveNodes}
-   <xmp:CreatorTool>AOMSAMUT XMP STUDIO V8.7 · Match Look & Adobe XMP Professional</xmp:CreatorTool>
+   <xmp:CreatorTool>${escapeXml("AOMSAMUT XMP STUDIO V8.7 · Match Look & Adobe XMP Professional")}</xmp:CreatorTool>
   </rdf:Description>
  </rdf:RDF>
 </x:xmpmeta>`;
@@ -2481,9 +2918,13 @@ ${curveNodes}
       });
 
       function validateXmpXml(xml) {
-        const doc = new DOMParser().parseFromString(xml, 'application/xml');
-        const parserError = doc.getElementsByTagName('parsererror')[0];
-        if (parserError) throw new Error('Generated XMP is not valid XML. Export cancelled.');
+        const doc = new DOMParser().parseFromString(String(xml ?? ''), 'application/xml');
+        const parserError = doc.getElementsByTagName('parsererror')[0] ||
+          Array.from(doc.getElementsByTagName('*')).find(node => node.localName === 'parsererror');
+        if (parserError) {
+          const detail = String(parserError.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 220);
+          throw new Error(`Generated XMP is not valid XML${detail ? `: ${detail}` : ''}. Export cancelled.`);
+        }
         if (!doc.getElementsByTagNameNS('http://ns.adobe.com/camera-raw-settings/1.0/', 'Name').length && !/crs:Name=/.test(xml)) {
           throw new Error('Generated XMP is missing its preset name. Export cancelled.');
         }
@@ -2936,6 +3377,47 @@ ${curveNodes}
       });
       updateRawDevelopReadouts();
 
+      // V10.8 conservative camera-input starting points; all corrections use the existing pre-film RAW develop stage.
+      const cameraInputProfiles = {
+        neutral: { exposure: 0, temp: 0, tint: 0 },
+        daylight: { exposure: 0, temp: 0, tint: 0 },
+        shade: { exposure: 0, temp: -12, tint: 0 },
+        tungsten: { exposure: 0, temp: 24, tint: 2 },
+        fluorescent: { exposure: 0, temp: -4, tint: -10 }
+      };
+      function setCameraInputCorrections(profile) {
+        const p = cameraInputProfiles[profile] || cameraInputProfiles.neutral;
+        const set = (id, value) => { const el = document.getElementById(id); if (el) el.value = String(value); };
+        set('rawDevExposure', p.exposure); set('rawDevTemp', p.temp); set('rawDevTint', p.tint);
+        readRawDevelopControls();
+        const status = document.getElementById('cameraInputStatus');
+        if (status) status.textContent = `Applied conservative ${profile} starting correction. Fine-tune exposure and white balance for your photograph.`;
+      }
+      document.getElementById('cameraInputProfile')?.addEventListener('change', e => setCameraInputCorrections(e.target.value));
+      document.getElementById('cameraInputReset')?.addEventListener('click', () => {
+        const sel = document.getElementById('cameraInputProfile'); if (sel) sel.value = 'neutral';
+        setCameraInputCorrections('neutral');
+      });
+      document.getElementById('cameraNeutralReset')?.addEventListener('click', () => setCameraInputCorrections('neutral'));
+      document.getElementById('cameraAutoExposure')?.addEventListener('click', () => {
+        // Estimate from the current rendered source when available; use a conservative middle-grey target.
+        const candidates = ['sourceCanvas','originalCanvas','baseCanvas','workingCanvas'];
+        let canvas = null;
+        for (const key of candidates) { try { if (typeof window[key] !== 'undefined' && window[key] instanceof HTMLCanvasElement) { canvas = window[key]; break; } } catch (_) {} }
+        if (!canvas) { const status = document.getElementById('cameraInputStatus'); if (status) status.textContent = 'Load a photograph first. Automatic exposure estimate is unavailable until a readable source canvas is exposed by the editor.'; return; }
+        try {
+          const c = document.createElement('canvas'); c.width = Math.min(256, canvas.width); c.height = Math.max(1, Math.round(canvas.height * c.width / canvas.width));
+          const cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(canvas, 0, 0, c.width, c.height);
+          const d = cx.getImageData(0, 0, c.width, c.height).data; let sum = 0, n = 0;
+          for (let i=0;i<d.length;i+=16) { const y=(0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2])/255; if (y>0.015 && y<0.985) { sum += Math.log2(Math.max(0.001,y)); n++; } }
+          if (!n) throw new Error('No usable tonal samples');
+          const mean = sum/n; const ev = Math.max(-0.75, Math.min(0.75, -mean - 1.0));
+          const el = document.getElementById('rawDevExposure'); if (el) el.value = ev.toFixed(2);
+          readRawDevelopControls();
+          const status = document.getElementById('cameraInputStatus'); if (status) status.textContent = `Conservative exposure estimate: ${ev.toFixed(2)} EV from ${n.toLocaleString()} sampled tonal values. Treat this as a starting point, not a metered exposure reading.`;
+        } catch (err) { const status = document.getElementById('cameraInputStatus'); if (status) status.textContent = 'Could not analyse the source image. Adjust exposure manually instead.'; }
+      });
+
       function renderFilteredOntoCanvas(srcCanvas, dstCanvas, eff) {
         if (!srcCanvas || !dstCanvas) return;
         const w = srcCanvas.width;
@@ -2950,6 +3432,19 @@ ${curveNodes}
         try { dstCtx = dstCanvas.getContext('2d', { colorSpace: 'srgb' }); } catch (_) { dstCtx = dstCanvas.getContext('2d'); }
         const imgData = srcCtx.getImageData(0, 0, w, h);
         const data = imgData.data;
+        // V9.2 spatial tonal analysis: build a low-frequency luminance reference once.
+        // A restrained local-contrast pass later uses this map to preserve scene depth
+        // without applying a global contrast boost to every pixel.
+        let v92LocalBase = null;
+        try {
+          const localCanvas = document.createElement('canvas');
+          localCanvas.width = w; localCanvas.height = h;
+          const localCtx = localCanvas.getContext('2d', { willReadFrequently: true });
+          localCtx.filter = `blur(${Math.max(2, Math.round(Math.min(w, h) * 0.012))}px)`;
+          localCtx.drawImage(srcCanvas, 0, 0);
+          localCtx.filter = 'none';
+          v92LocalBase = localCtx.getImageData(0, 0, w, h).data;
+        } catch (err) { console.warn('V9.2 local tonal map unavailable; using standard rendering.', err); }
         // V7.7 source stage: exposure/WB approximation and tonal shaping before film rendering.
         const rd = rawDevelop;
         const rdExp = Math.pow(2, rd.exposure);
@@ -2981,33 +3476,70 @@ ${curveNodes}
           }
         }
         const p = eff.params;
+        // V9.5: prepare optical reference maps once per render. The blur is used
+        // only as a restrained edge-weighted lens response, not as global defocus.
+        const lensSoftness = Number(p.V95LensSoftness || 0) / 100;
+        const chromaFringe = Number(p.V95ChromaticAberration || 0) / 100;
+        const opticalFalloff = Number(p.V95OpticalFalloff || 0) / 100;
+        const focusFalloff = Number(p.V96FocusFalloff || 0) / 100;
+        const focusRadius = Number(p.V96FocusRadius ?? 55) / 100;
+        const focusTransition = Number(p.V96FocusTransition ?? 25) / 100;
+        let lensBlurData = null, opticalSourceData = null;
+        if (lensSoftness > 0.001 || focusFalloff > 0.001) {
+          try {
+            const lensCanvas = document.createElement('canvas');
+            lensCanvas.width = w; lensCanvas.height = h;
+            const lensCtx = lensCanvas.getContext('2d', { willReadFrequently: true });
+            const lensRadius = Math.max(1, Math.round(Math.min(w, h) * (0.0015 + lensSoftness * 0.008 + focusFalloff * 0.012)));
+            lensCtx.filter = `blur(${lensRadius}px)`;
+            lensCtx.drawImage(srcCanvas, 0, 0);
+            lensCtx.filter = 'none';
+            lensBlurData = lensCtx.getImageData(0, 0, w, h).data;
+          } catch (err) { console.warn('V9.5 lens softness map unavailable; continuing without it.', err); }
+        }
+        if (chromaFringe > 0.001) {
+          try { opticalSourceData = srcCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data; }
+          catch (err) { console.warn('V9.5 colour-fringe source unavailable; continuing without it.', err); }
+        }
         // V3: build a blurred highlight-only energy map once per render (not per pixel).
         const haloAmount = (Number(p.V3Halation || 0) / 100);
         const haloThreshold = Number(p.V3HalationThreshold || 78) / 100;
-        let haloData = null;
+        let haloData = null, haloWideData = null;
         if (haloAmount > 0.001) {
           const glowCanvas = document.createElement('canvas');
           glowCanvas.width = w; glowCanvas.height = h;
           const glowCtx = glowCanvas.getContext('2d', { willReadFrequently: true });
-          glowCtx.filter = `blur(${Math.max(2, Math.round(Math.min(w,h) * 0.018))}px) brightness(1.35)`;
+          const baseRadius = Math.max(2, Math.round(Math.min(w,h) * 0.018));
+          glowCtx.filter = `blur(${baseRadius}px) brightness(1.30)`;
+          glowCtx.drawImage(srcCanvas, 0, 0);
+          haloData = glowCtx.getImageData(0, 0, w, h).data;
+          glowCtx.clearRect(0, 0, w, h);
+          glowCtx.filter = `blur(${Math.max(baseRadius + 2, Math.round(baseRadius * 2.6))}px) brightness(1.16)`;
           glowCtx.drawImage(srcCanvas, 0, 0);
           glowCtx.filter = 'none';
-          haloData = glowCtx.getImageData(0, 0, w, h).data;
+          haloWideData = glowCtx.getImageData(0, 0, w, h).data;
         }
 
-        // V5.6: separate soft bloom map. Build it once per render from highlights,
-        // then blend a restrained neutral/warm glow into the processed image.
+        // V9.4: dual-radius highlight bloom. A tight veil preserves the source
+        // impression; a much softer low-energy veil gives bright areas a film-like
+        // shoulder glow without washing the whole frame.
         const bloomAmount = Number(p.V56BloomAmount || 0) / 100;
         const bloomThreshold = Number(p.V56BloomThreshold ?? 78) / 100;
-        let bloomData = null;
+        let bloomData = null, bloomWideData = null;
         if (bloomAmount > 0.001) {
           const bloomCanvas = document.createElement('canvas');
           bloomCanvas.width = w; bloomCanvas.height = h;
           const bloomCtx = bloomCanvas.getContext('2d', { willReadFrequently: true });
-          bloomCtx.filter = `blur(${Math.max(2, Math.round(Math.min(w,h) * (0.004 + Number(p.V56BloomSoftness || 55) / 100 * 0.025)))}px) brightness(1.25) contrast(1.12)`;
+          const softness = Number(p.V56BloomSoftness || 55) / 100;
+          const radius = Math.max(2, Math.round(Math.min(w,h) * (0.004 + softness * 0.025)));
+          bloomCtx.filter = `blur(${radius}px) brightness(1.22) contrast(1.10)`;
+          bloomCtx.drawImage(srcCanvas, 0, 0);
+          bloomData = bloomCtx.getImageData(0, 0, w, h).data;
+          bloomCtx.clearRect(0, 0, w, h);
+          bloomCtx.filter = `blur(${Math.max(radius + 2, Math.round(radius * 2.2))}px) brightness(1.10) contrast(1.04)`;
           bloomCtx.drawImage(srcCanvas, 0, 0);
           bloomCtx.filter = 'none';
-          bloomData = bloomCtx.getImageData(0, 0, w, h).data;
+          bloomWideData = bloomCtx.getImageData(0, 0, w, h).data;
         }
 
         const expGain = Math.pow(2, Number(p.Exposure2012 || 0) + (Number(p.LumaMidtones || 0) * 0.004));
@@ -3027,6 +3559,11 @@ ${curveNodes}
         const filmHighlightChroma = Number(p.V64HighlightChroma || 0) / 100;
         const filmChannelBlend = Number(p.V64ChannelBlend || 0) / 100;
         const filmPrintDensity = Number(p.V64PrintDensity || 0) / 100;
+        // V10: subtle film-density and exposure-dependent colour response controls.
+        const v10Density = Number(p.V10Density || 0) / 100;
+        const v10Shoulder = Number(p.V10Shoulder || 0) / 100;
+        const v10ExposureSat = Number(p.V10ExposureSat || 0) / 100;
+        const v10Crossover = Number(p.V10ColourCrossover || 0) / 100;
 
         const shSat = Math.min(1, Math.max(0, (Number(p.SplitToningShadowSaturation || 0) / 100) * 0.24));
         const hiSat = Math.min(1, Math.max(0, (Number(p.SplitToningHighlightSaturation || 0) / 100) * 0.24));
@@ -3114,6 +3651,19 @@ ${curveNodes}
           n = (n ^ (n >>> 16)) >>> 0;
           return (n / 4294967295) * 2 - 1;
         };
+        // V9.3: smooth, deterministic lattice noise creates correlated grain at
+        // multiple scales without allocating random buffers or changing per render.
+        const smoothNoise = (x, y, scale, seed) => {
+          const fx = x / scale, fy = y / scale;
+          const ix = Math.floor(fx), iy = Math.floor(fy);
+          const tx0 = fx - ix, ty0 = fy - iy;
+          const tx = tx0 * tx0 * (3 - 2 * tx0);
+          const ty = ty0 * ty0 * (3 - 2 * ty0);
+          const a = hashNoise(ix, iy, seed), b = hashNoise(ix + 1, iy, seed);
+          const c = hashNoise(ix, iy + 1, seed), d = hashNoise(ix + 1, iy + 1, seed);
+          const top = a + (b - a) * tx, bottom = c + (d - c) * tx;
+          return top + (bottom - top) * ty;
+        };
 
         for (let y = 0; y < h; y++) {
           const gy = Math.floor(y / grainSize);
@@ -3186,28 +3736,92 @@ ${curveNodes}
               const scale = compressed / Math.max(1, preShoulderLuma);
               r *= scale; g *= scale; b *= scale;
             }
-            // Local red/orange halation around bright sources, using the pre-blurred energy map.
-            if (haloData) {
-              const hl = (0.2126 * haloData[idx] + 0.7152 * haloData[idx + 1] + 0.0722 * haloData[idx + 2]) / 255;
-              const sourceLum = (0.2126 * data[idx] + 0.7152 * data[idx + 1] + 0.0722 * data[idx + 2]) / 255;
-              const energy = Math.max(0, Math.min(1, (hl - haloThreshold) / Math.max(0.04, 1 - haloThreshold)));
-              const sourceGate = Math.max(0.12, Math.min(1, (sourceLum - haloThreshold * 0.72) / 0.28));
-              const glow = energy * sourceGate * haloAmount * (0.18 + Number(p.V3HighlightWarmth || 38) / 100 * 0.28) * 92;
-              r += glow; g += glow * 0.30; b += glow * 0.12;
+            // V10: restrained characteristic density response. A smooth toe gently
+            // raises near-black detail while a shoulder compresses only the upper range;
+            // both operate on luminance and scale RGB together to preserve hue.
+            if (v10Density > 0.001 || v10Shoulder > 0.001) {
+              const yFilm = Math.max(0, Math.min(255, 0.2126 * r + 0.7152 * g + 0.0722 * b));
+              let yTarget = yFilm;
+              if (v10Density > 0.001) {
+                const toeMask = Math.pow(Math.max(0, 1 - yFilm / 255), 2.35);
+                const toeLift = v10Density * 7.5 * toeMask;
+                const midMask = Math.sin(Math.PI * Math.min(1, Math.max(0, yFilm / 255)));
+                const gentleDensity = v10Density * 0.035 * (yFilm - 118) * midMask;
+                yTarget += toeLift - gentleDensity;
+              }
+              if (v10Shoulder > 0.001 && yTarget > 168) {
+                const t = Math.min(1, (yTarget - 168) / 87);
+                const k = 0.55 + v10Shoulder * 1.25;
+                const compressed = 168 + 87 * (1 - Math.exp(-k * t)) / (1 - Math.exp(-k));
+                yTarget = yTarget * (1 - v10Shoulder * 0.42) + compressed * (v10Shoulder * 0.42);
+              }
+              const scaleFilm = yTarget / Math.max(1, yFilm);
+              r *= scaleFilm; g *= scaleFilm; b *= scaleFilm;
             }
 
-            // V5.6 soft bloom: low-frequency highlight veil, distinct from red halation.
-            if (bloomData) {
-              const bloomLum = (0.2126 * bloomData[idx] + 0.7152 * bloomData[idx + 1] + 0.0722 * bloomData[idx + 2]) / 255;
-              const bloomGate = Math.max(0, Math.min(1, (bloomLum - bloomThreshold) / Math.max(0.04, 1 - bloomThreshold)));
-              const bloom = bloomGate * bloomAmount * (0.08 + Number(p.V56BloomSoftness || 55) / 100 * 0.10) * 72;
+            // V10.9: independent, restrained characteristic-curve regions.
+            // Luminance-only scaling preserves hue and avoids channel clipping.
+            const v109Toe = Number(p.V109ShadowToe || 0) / 40;
+            const v109Mid = Number(p.V109MidDensity || 0) / 40;
+            const v109Shoulder = Number(p.V109HighlightShoulder || 0) / 40;
+            if (v109Toe || v109Mid || v109Shoulder) {
+              const y0 = Math.max(0, Math.min(255, 0.2126 * r + 0.7152 * g + 0.0722 * b));
+              const yn = y0 / 255;
+              const toeMask = Math.pow(1 - yn, 3.0);
+              const midMask = Math.exp(-Math.pow((yn - 0.48) / 0.23, 2));
+              const hiMask = Math.pow(yn, 3.0);
+              let delta = v109Toe * 5.0 * toeMask;
+              delta += v109Mid * 3.8 * (0.48 - yn) * midMask;
+              // Positive shoulder compresses the upper range; negative gently opens it.
+              if (v109Shoulder > 0 && yn > 0.58) delta -= v109Shoulder * 8.0 * hiMask * (yn - 0.58);
+              else if (v109Shoulder < 0 && yn > 0.58) delta += (-v109Shoulder) * 3.0 * hiMask * (yn - 0.58);
+              const y1 = Math.max(0, Math.min(255, y0 + delta));
+              const scale109 = y1 / Math.max(1, y0);
+              r *= scale109; g *= scale109; b *= scale109;
+            }
+
+            // Local red/orange halation around bright sources, using the pre-blurred energy map.
+            if (haloData && haloWideData) {
+              const hl = (0.2126 * haloData[idx] + 0.7152 * haloData[idx + 1] + 0.0722 * haloData[idx + 2]) / 255;
+              const hlWide = (0.2126 * haloWideData[idx] + 0.7152 * haloWideData[idx + 1] + 0.0722 * haloWideData[idx + 2]) / 255;
+              const sourceLum = (0.2126 * data[idx] + 0.7152 * data[idx + 1] + 0.0722 * data[idx + 2]) / 255;
+              const gate = (v) => Math.max(0, Math.min(1, (v - haloThreshold) / Math.max(0.04, 1 - haloThreshold)));
+              const sourceGate = Math.pow(Math.max(0, Math.min(1, (sourceLum - haloThreshold * 0.72) / 0.28)), 0.72);
+              const localGlow = gate(hl) * 0.72 + gate(hlWide) * 0.28;
+              const glow = localGlow * sourceGate * haloAmount * (0.15 + Number(p.V3HighlightWarmth || 38) / 100 * 0.24) * 78;
+              // Red/orange spectral bias is strongest near the highlight; wide spill is gentler.
+              r += glow; g += glow * 0.27; b += glow * 0.105;
+            }
+
+            // V9.4: blend tight and wide bloom scales with a restrained wide halo.
+            if (bloomData && bloomWideData) {
+              const lumAt = (arr) => (0.2126 * arr[idx] + 0.7152 * arr[idx + 1] + 0.0722 * arr[idx + 2]) / 255;
+              const gate = (v) => Math.max(0, Math.min(1, (v - bloomThreshold) / Math.max(0.04, 1 - bloomThreshold)));
+              const tightGate = gate(lumAt(bloomData));
+              const wideGate = gate(lumAt(bloomWideData));
+              const softness = Number(p.V56BloomSoftness || 55) / 100;
+              const bloom = (tightGate * 0.72 + wideGate * 0.28) * bloomAmount * (0.055 + softness * 0.085) * 68;
               r += bloom * 1.00;
-              g += bloom * 0.94;
-              b += bloom * 0.82;
+              g += bloom * 0.965;
+              b += bloom * 0.90;
             }
 
             const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
             const l01 = Math.min(1, Math.max(0, luma / 255));
+
+            // V10: very restrained luminance-conditioned colour crossover.
+            // Cool bias is confined to shadows; warmth is confined to highlights.
+            // Offsets are approximately luma-neutral to avoid a visible exposure shift.
+            if (v10Crossover > 0.001) {
+              const shadowMask = Math.pow(1 - l01, 2.0) * (1 - Math.pow(l01, 3));
+              const highlightMask = Math.pow(l01, 2.0) * (1 - Math.pow(1 - l01, 3));
+              const amount = v10Crossover * 3.2;
+              const cool = shadowMask * amount;
+              const warm = highlightMask * amount;
+              r += warm * 0.72 - cool * 0.58;
+              g += warm * 0.08 + cool * 0.12;
+              b += -warm * 0.52 + cool * 0.68;
+            }
 
             if (filmHighlightChroma > 0) {
               const hiMask = Math.pow(Math.max(0, Math.min(1, (l01 - 0.58) / 0.42)), 1.35);
@@ -3217,7 +3831,8 @@ ${curveNodes}
               b = luma + (b - luma) * chromaScale;
             }
             const hiDesatGuard = 1 - Math.pow(Math.max(0, (l01 - 0.85) / 0.15), 2) * 0.22;
-            const sFactor = Math.max(0, 1 + satAdj * 0.75 * hiDesatGuard);
+            const exposureSatGuard = 1 - v10ExposureSat * (0.18 * Math.pow(1 - l01, 2.0) + 0.34 * Math.pow(l01, 2.2));
+            const sFactor = Math.max(0, (1 + satAdj * 0.75 * hiDesatGuard) * exposureSatGuard);
             r = luma + (r - luma) * sFactor;
             g = luma + (g - luma) * sFactor;
             b = luma + (b - luma) * sFactor;
@@ -3292,6 +3907,40 @@ ${curveNodes}
               b = monoY;
             }
 
+            // V9.5: optical character is deliberately subtle and radially weighted.
+            const radial = Math.min(1, Math.hypot(x - cx, y - cy) / maxDist);
+            const edgeMask = Math.pow(Math.max(0, (radial - 0.24) / 0.76), 1.7);
+            if (lensBlurData && (edgeMask > 0 || focusFalloff > 0.001)) {
+              // V9.6: a soft radial focus plane, with a controllable in-focus
+              // radius and transition band. No semantic subject/depth detection.
+              const transition = Math.max(0.025, focusTransition * 0.75);
+              const focusT = Math.max(0, Math.min(1, (radial - focusRadius) / transition));
+              const focusMask = focusT * focusT * (3 - 2 * focusT);
+              const focusMix = focusFalloff * focusMask * 0.34;
+              const lensMix = lensSoftness * edgeMask * 0.42;
+              const blurMix = Math.min(0.34, Math.max(focusMix, lensMix));
+              r = r * (1 - blurMix) + lensBlurData[idx] * blurMix;
+              g = g * (1 - blurMix) + lensBlurData[idx + 1] * blurMix;
+              b = b * (1 - blurMix) + lensBlurData[idx + 2] * blurMix;
+            }
+            if (opticalSourceData && edgeMask > 0.01) {
+              const shift = Math.max(1, Math.round(chromaFringe * edgeMask * Math.min(w, h) * 0.0018));
+              const sx = x - (x - cx) / (radial || 1) * shift;
+              const sy = y - (y - cy) / (radial || 1) * shift;
+              const tx = x + (x - cx) / (radial || 1) * shift;
+              const ty = y + (y - cy) / (radial || 1) * shift;
+              const ridx = (Math.max(0, Math.min(h - 1, Math.round(sy))) * w + Math.max(0, Math.min(w - 1, Math.round(sx)))) * 4;
+              const bidx = (Math.max(0, Math.min(h - 1, Math.round(ty))) * w + Math.max(0, Math.min(w - 1, Math.round(tx)))) * 4;
+              const fringeMix = chromaFringe * edgeMask * 0.16;
+              r += (opticalSourceData[ridx] - opticalSourceData[idx]) * fringeMix;
+              b += (opticalSourceData[bidx + 2] - opticalSourceData[idx + 2]) * fringeMix;
+            }
+            if (opticalFalloff > 0.001) {
+              const fall = Math.pow(Math.max(0, (radial - 0.28) / 0.72), 1.85);
+              const lensShade = 1 - opticalFalloff * fall * 0.32;
+              r *= lensShade; g *= lensShade; b *= lensShade;
+            }
+
             if (Math.abs(vigAmt) > 0.001) {
               const dist = Math.hypot(x - cx, y - cy) / maxDist;
               const start = Math.max(0.05, vigMid * 0.85);
@@ -3303,17 +3952,46 @@ ${curveNodes}
             }
 
             if (grainAmt > 0.001) {
-              // Two-scale, deterministic film grain: coarse clumps + fine pixel texture.
-              const gx = Math.floor(x / grainSize), gy = Math.floor(y / grainSize);
-              const coarse = hashNoise(gx, gy, 0x68bc21eb);
+              // V9.3: multi-scale silver-halide-inspired grain. All noise is seeded
+              // from image coordinates, so preview and export render identically.
               const fine = hashNoise(x, y, 0x02e5be93);
-              const grainStrength = grainBaseStrength * (1 - Math.abs(l01 - 0.5) * 0.62);
-              const fineWeight = grainFineMix * 0.48 * (1 - grainSoftness * 0.72);
-              const noise = coarse * (1 - fineWeight) + fine * fineWeight;
-              const chroma = fine * grainStrength * grainChromaMix * 0.22;
-              r += noise * grainStrength + chroma;
-              g += noise * grainStrength - chroma * 0.35;
-              b += noise * grainStrength - chroma;
+              const medium = smoothNoise(x, y, Math.max(1.5, grainSize * 1.8), 0x51ed270b);
+              const coarse = smoothNoise(x, y, Math.max(3, grainSize * 4.2), 0x68bc21eb);
+              const fineWeight = grainFineMix * 0.38 * (1 - grainSoftness * 0.68);
+              const coarseWeight = 0.20 + grainSoftness * 0.18;
+              const mediumWeight = Math.max(0.12, 1 - fineWeight - coarseWeight);
+              const weightTotal = fineWeight + mediumWeight + coarseWeight;
+              const luminanceGrain = (fine * fineWeight + medium * mediumWeight + coarse * coarseWeight) / weightTotal;
+              const grainTone = 0.72 + 0.28 * Math.sin(Math.PI * Math.min(1, Math.max(0, lum01)));
+              const grainStrength = grainBaseStrength * grainTone;
+              // A very light edge restraint keeps grain from looking like digital
+              // sharpening noise around strong local transitions.
+              let textureFactor = 1;
+              if (v92LocalBase) {
+                const baseIdx = idx;
+                const baseLum = 0.2126 * v92LocalBase[baseIdx] + 0.7152 * v92LocalBase[baseIdx + 1] + 0.0722 * v92LocalBase[baseIdx + 2];
+                const nowLum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                textureFactor = 1 - Math.min(0.16, Math.abs(nowLum - baseLum) / 140 * 0.16);
+              }
+              const lumaNoise = luminanceGrain * grainStrength * textureFactor;
+              const chromaR = smoothNoise(x, y, Math.max(1.5, grainSize * 1.35), 0x4f1bbcdc);
+              const chromaB = smoothNoise(x, y, Math.max(1.5, grainSize * 1.35), 0x7a31d5a9);
+              const chromaScale = grainStrength * grainChromaMix * 0.105 * textureFactor;
+              r += lumaNoise + chromaR * chromaScale;
+              g += lumaNoise - (chromaR + chromaB) * chromaScale * 0.18;
+              b += lumaNoise + chromaB * chromaScale;
+            }
+
+            // V9.2: subtle spatial micro-contrast, weighted down in extreme highlights
+            // and deep shadows to avoid halos and brittle clipping.
+            if (v92LocalBase) {
+              const baseL = 0.2126 * v92LocalBase[idx] + 0.7152 * v92LocalBase[idx + 1] + 0.0722 * v92LocalBase[idx + 2];
+              const currentL = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+              const tonalSafety = Math.max(0, Math.min(1, (currentL - 7) / 28)) * Math.max(0, Math.min(1, (248 - currentL) / 32));
+              const localDelta = Math.max(-22, Math.min(22, currentL - baseL));
+              const localGain = 0.12 * tonalSafety;
+              const localShift = localDelta * localGain;
+              r += localShift; g += localShift; b += localShift;
             }
 
             const fr = Math.min(255, Math.max(0, Math.round(r)));
@@ -4930,72 +5608,85 @@ ${curveNodes}
         });
       }
 
-      function exportCurrentGradedJpg() {
-        const eff = computeEffectiveState(state);
-        const exportBase = (document.getElementById('exportFilename')?.value || `${slugifyFilename(eff.name)}_graded`).trim();
-        const filename = `${slugifyFilename(exportBase)}.jpg`;
-        const activeImg = getActiveSourceImage();
+      async function exportCurrentGradedJpg() {
+        const exportButton = document.getElementById('exportJpgBtn');
+        if (exportButton?.disabled) return;
+        const restoreExportButton = () => { if (exportButton) { exportButton.disabled = false; exportButton.style.opacity = ''; } };
+        const startedAt = performance.now();
+        const ownedCanvases = [];
+        if (exportButton) { exportButton.disabled = true; exportButton.style.opacity = '0.6'; }
+        try {
+          showToast('Preparing JPEG export…');
+          await new Promise(resolve => requestAnimationFrame(() => window.setTimeout(resolve, 25)));
+          const eff = computeEffectiveState(state);
+          const exportBase = (document.getElementById('exportFilename')?.value || `${slugifyFilename(eff.name)}_graded`).trim();
+          const filename = `${slugifyFilename(exportBase)}.jpg`;
+          const activeImg = getActiveSourceImage();
+          let exportCanvas = document.getElementById('previewCanvas');
+          let renderMs = 0;
+          let wasOptimised = false;
 
-        let srcCanvas = document.getElementById('previewCanvas');
-        let exportCanvas = srcCanvas;
-
-        if (activeImg) {
-          const origW = Math.max(2, activeImg.naturalWidth || activeImg.width || 800);
-          const origH = Math.max(2, activeImg.naturalHeight || activeImg.height || 600);
-          // Keep peak canvas/image-buffer memory manageable; retain aspect ratio up to 16 MP.
-          const isPhone = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
-          const maxPixels = isPhone ? 8000000 : 16000000;
-          const requestedEdge = Math.max(0, Number(document.getElementById('exportMaxEdge')?.value || 0));
-          const edgeScale = requestedEdge > 0 ? requestedEdge / Math.max(origW, origH) : 1;
-          const scale = Math.min(1, edgeScale, Math.sqrt(maxPixels / (origW * origH)));
-          const outW = Math.max(2, Math.round(origW * scale));
-          const outH = Math.max(2, Math.round(origH * scale));
-          const fullRaw = document.createElement('canvas');
-          fullRaw.width = outW;
-          fullRaw.height = outH;
-          const rawCtx = fullRaw.getContext('2d', { willReadFrequently: true });
-          if (!rawCtx) {
-            showToast('Your browser could not create an export canvas. Try a smaller photo.');
-            return;
+          if (activeImg) {
+            const origW = Math.max(2, activeImg.naturalWidth || activeImg.width || 800);
+            const origH = Math.max(2, activeImg.naturalHeight || activeImg.height || 600);
+            const isPhone = !!(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+            const maxPixels = isPhone ? 6000000 : 12000000;
+            const requestedEdge = Math.max(0, Number(document.getElementById('exportMaxEdge')?.value || 0));
+            const edgeScale = requestedEdge > 0 ? requestedEdge / Math.max(origW, origH) : 1;
+            const scale = Math.min(1, edgeScale, Math.sqrt(maxPixels / (origW * origH)));
+            const outW = Math.max(2, Math.round(origW * scale));
+            const outH = Math.max(2, Math.round(origH * scale));
+            const fullRaw = document.createElement('canvas');
+            fullRaw.width = outW; fullRaw.height = outH;
+            ownedCanvases.push(fullRaw);
+            const rawCtx = fullRaw.getContext('2d', { willReadFrequently: true });
+            if (!rawCtx) throw new Error('Your browser could not create an export canvas. Try a smaller photo.');
+            const fullGraded = document.createElement('canvas');
+            ownedCanvases.push(fullGraded);
+            const prevClipWarn = state.clippingWarning;
+            const renderStarted = performance.now();
+            try {
+              rawCtx.drawImage(activeImg, 0, 0, outW, outH);
+              state.clippingWarning = false;
+              renderFilteredOntoCanvas(fullRaw, fullGraded, eff);
+            } finally {
+              state.clippingWarning = prevClipWarn;
+              fullRaw.width = 1; fullRaw.height = 1;
+            }
+            renderMs = performance.now() - renderStarted;
+            exportCanvas = fullGraded;
+            wasOptimised = scale < 1;
+            if (wasOptimised) showToast(`Rendering ${outW} × ${outH} px JPEG…`);
           }
 
-          const fullGraded = document.createElement('canvas');
-          const prevClipWarn = state.clippingWarning;
-          try {
-            rawCtx.drawImage(activeImg, 0, 0, outW, outH);
-            state.clippingWarning = false;
-            renderFilteredOntoCanvas(fullRaw, fullGraded, eff);
-          } catch (err) {
-            showToast(err?.message || 'Could not process this image at export size. Try a smaller source photo.');
-            return;
-          } finally {
-            state.clippingWarning = prevClipWarn;
-            fullRaw.width = 1; fullRaw.height = 1;
+          if (!exportCanvas || !exportCanvas.width || !exportCanvas.height) throw new Error('There is no rendered image to export.');
+          if (frameSettings.enabled) {
+            const framed = document.createElement('canvas');
+            framed.width = exportCanvas.width; framed.height = exportCanvas.height;
+            ownedCanvases.push(framed);
+            const fctx = framed.getContext('2d');
+            if (!fctx) throw new Error('Could not create the film-frame export canvas.');
+            fctx.drawImage(exportCanvas, 0, 0);
+            paintFilmFrame(fctx, framed.width, framed.height, frameSettings);
+            exportCanvas = framed;
           }
-          exportCanvas = fullGraded;
-          if (scale < 1) showToast(`Large photo export limited to ${outW}×${outH}px for browser stability.`);
-        } else if (srcCanvas) {
-          const out = document.createElement('canvas');
-          out.width = srcCanvas.width;
-          out.height = srcCanvas.height;
-          out.getContext('2d').drawImage(srcCanvas, 0, 0);
-          exportCanvas = out;
-        }
 
-        if (!exportCanvas || !exportCanvas.width || !exportCanvas.height) return;
-        if(frameSettings.enabled){
-          const framed=document.createElement('canvas'); framed.width=exportCanvas.width; framed.height=exportCanvas.height;
-          const fctx=framed.getContext('2d'); fctx.drawImage(exportCanvas,0,0); paintFilmFrame(fctx,framed.width,framed.height,frameSettings); exportCanvas=framed;
+          const w = exportCanvas.width, h = exportCanvas.height;
+          const quality = Math.min(1, Math.max(0.5, Number(document.getElementById('exportQuality')?.value || 0.97)));
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          const encodeStarted = performance.now();
+          const blob = await canvasToBlobSafe(exportCanvas, 'image/jpeg', quality);
+          const encodeMs = performance.now() - encodeStarted;
+          triggerStudioDownload(blob, filename);
+          const totalMs = performance.now() - startedAt;
+          const renderLabel = renderMs ? `render ${(renderMs / 1000).toFixed(1)}s · ` : '';
+          showToast(`JPEG ready: ${filename} · ${w}×${h}px · ${(blob.size / 1048576).toFixed(1)} MB · ${renderLabel}encode ${(encodeMs / 1000).toFixed(1)}s · total ${(totalMs / 1000).toFixed(1)}s${wasOptimised ? ' · resolution optimised for device' : ''}.`);
+        } catch (err) {
+          showToast(err?.message || 'JPEG export failed. Try a smaller image or a lower export size.');
+        } finally {
+          ownedCanvases.forEach(canvas => { try { canvas.width = 1; canvas.height = 1; } catch (_) {} });
+          restoreExportButton();
         }
-        const w = exportCanvas.width;
-        const h = exportCanvas.height;
-
-        canvasToBlobSafe(exportCanvas, 'image/jpeg', Math.min(1, Math.max(0.5, Number(document.getElementById('exportQuality')?.value || 0.97))))
-          .then(blob => {
-            triggerStudioDownload(blob, filename);
-            showToast(`Export started: ${filename} (${w}×${h}px). Check your browser downloads.`);
-          })
-          .catch(err => showToast(err?.message || 'JPG export failed. Try a smaller image.'));
       }
 
       function bindSceneAndUpload() {
@@ -5551,6 +6242,35 @@ ${curveNodes}
         commitFullStateUpdate();
       }
 
+      // V10.7 Reference Calibration: diagnostic-only comparison using matched canvas sampling.
+      window.__aomsamutV107ReferenceImage = null;
+      function v107SetText(id, value) { const el=document.getElementById(id); if(el) el.textContent=value; }
+      function v107CanvasStatsFromImage(img) {
+        const c=document.createElement('canvas'); const max=320; const w=img.naturalWidth||img.width; const h=img.naturalHeight||img.height; const scale=Math.min(1,max/Math.max(w,h));
+        c.width=Math.max(1,Math.round(w*scale)); c.height=Math.max(1,Math.round(h*scale));
+        const ctx=c.getContext('2d',{willReadFrequently:true}); if(!ctx) return null; ctx.drawImage(img,0,0,c.width,c.height);
+        const d=ctx.getImageData(0,0,c.width,c.height).data; let n=0,sumL=0,sumL2=0,sumSat=0,sumWarm=0; const vals=[];
+        for(let i=0;i<d.length;i+=16){ const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255; const l=.2126*r+.7152*g+.0722*b; const mx=Math.max(r,g,b),mn=Math.min(r,g,b); sumL+=l; sumL2+=l*l; sumSat+=(mx? (mx-mn)/mx:0); sumWarm+=r-b; vals.push(l); n++; }
+        vals.sort((a,b)=>a-b); const pct=q=>vals[Math.min(vals.length-1,Math.floor((vals.length-1)*q))]||0; const mean=sumL/Math.max(1,n);
+        return {mean,contrast:Math.sqrt(Math.max(0,sumL2/Math.max(1,n)-mean*mean)),sat:sumSat/Math.max(1,n),warm:sumWarm/Math.max(1,n),p10:pct(.1),p50:pct(.5),p90:pct(.9)};
+      }
+      function runV107Calibration() {
+        const ref=window.__aomsamutV107ReferenceImage; const canvas=document.getElementById('previewCanvas');
+        if(!ref){v107SetText('v107CalibrationStatus','Load a reference first');showToast('Load a calibration reference first.');return;}
+        if(!canvas?.width){v107SetText('v107CalibrationStatus','Load a photo first');showToast('Load and render a photo first.');return;}
+        const a=v107CanvasStatsFromImage(ref), b=v107CanvasStatsFromImage(canvas); if(!a||!b){showToast('Could not analyse these images.');return;}
+        const signed=v=>`${v>0?'+':''}${v.toFixed(3)}`; const mid=a.p50-b.p50, contrast=a.contrast-b.contrast, sat=a.sat-b.sat, wb=a.warm-b.warm;
+        v107SetText('v107MidDelta',signed(mid)); v107SetText('v107ContrastDelta',signed(contrast)); v107SetText('v107SatDelta',signed(sat)); v107SetText('v107WbDelta',signed(wb));
+        const advice=[]; if(Math.abs(mid)>.035) advice.push(mid>0?'Reference midtones are brighter; consider a small midtone lift.':'Current result midtones are brighter; consider reducing midtone exposure.');
+        if(Math.abs(contrast)>.018) advice.push(contrast>0?'Reference has more tonal separation; consider a modest contrast increase.':'Current result has more contrast; soften the curve slightly.');
+        if(Math.abs(sat)>.035) advice.push(sat>0?'Reference is more saturated; increase colour gently.':'Current result is more saturated; reduce saturation slightly.');
+        if(Math.abs(wb)>.025) advice.push(wb>0?'Reference is warmer; consider a small warm balance adjustment.':'Current result is warmer; move balance slightly cooler.');
+        v107SetText('v107CalibrationAdvice',advice.length?advice.join(' '):'The sampled tonal and colour statistics are relatively close. Check visually at 100% before making further changes.');
+        v107SetText('v107CalibrationStatus',`Analysed · ${new Date().toLocaleTimeString()}`);
+        window.__aomsamutV107LastCalibration={reference:a,result:b,deltas:{midtone:mid,contrast,saturation:sat,warmCool:wb},createdAt:new Date().toISOString()};
+      }
+      function clearV107Calibration(){ window.__aomsamutV107ReferenceImage=null; ['v107MidDelta','v107ContrastDelta','v107SatDelta','v107WbDelta'].forEach(id=>v107SetText(id,'—')); v107SetText('v107CalibrationStatus','No calibration loaded'); v107SetText('v107CalibrationAdvice','Load a reference and analyse your current result to see calibration guidance.'); const f=document.getElementById('v107ReferenceInput'); if(f) f.value=''; }
+
       function renderReferenceAnalysis(metrics, count = 1) {
         const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
         const setBar = (id, value) => { const el = document.getElementById(id); if (el) el.style.width = `${Math.max(0, Math.min(100, Number(value) || 0))}%`; };
@@ -5577,6 +6297,37 @@ ${curveNodes}
         setBar('refMetricHalationBar', metrics.halation);
         const note = document.getElementById('referenceAnalysisNote');
         if (note) note.textContent = `Tonal percentiles P05 ${Number(metrics.p05 ?? 0).toFixed(2)} · P50 ${Number(metrics.p50 ?? 0.5).toFixed(2)} · P95 ${Number(metrics.p95 ?? 1).toFixed(2)} · clipped highlights ${Number(metrics.clippedHighlights || 0).toFixed(2)}%. *Skin-tone pixels are a broad colour-range estimate, not face detection. White balance, detail, grain and halation are visual estimates, not recovered capture metadata.`;
+      }
+
+      // V9.8: fixed optical A/B snapshots. Baseline is an independent canvas copy,
+      // so later edits cannot alter it; current result is refreshed on demand.
+      window.__aomsamutV98OpticalBaseline = null;
+      function captureV98OpticalBaseline() {
+        const source = document.getElementById('previewCanvas');
+        const status = document.getElementById('v98OpticalPreviewStatus');
+        if (!source || !source.width || !source.height) { if(status) status.textContent='Load a photo first'; showToast('Load a photo before capturing an optical baseline.'); return; }
+        const snap = document.createElement('canvas'); snap.width=source.width; snap.height=source.height;
+        snap.getContext('2d').drawImage(source,0,0);
+        window.__aomsamutV98OpticalBaseline = snap;
+        drawComparisonImage('v98OpticalBaselineCanvas',snap);
+        drawComparisonImage('v98OpticalCurrentCanvas',source);
+        if(status) status.textContent='Baseline captured';
+        showToast('Optical comparison baseline captured.');
+      }
+      function updateV98OpticalComparison() {
+        const baseline=window.__aomsamutV98OpticalBaseline;
+        const source=document.getElementById('previewCanvas');
+        const status=document.getElementById('v98OpticalPreviewStatus');
+        if(!baseline){ if(status) status.textContent='Capture a baseline first'; showToast('Capture a baseline before updating the comparison.'); return; }
+        if(!source || !source.width){ if(status) status.textContent='Load a photo first'; return; }
+        drawComparisonImage('v98OpticalBaselineCanvas',baseline);
+        drawComparisonImage('v98OpticalCurrentCanvas',source);
+        if(status) status.textContent='Comparison updated';
+      }
+      function clearV98OpticalBaseline() {
+        window.__aomsamutV98OpticalBaseline=null;
+        ['v98OpticalBaselineCanvas','v98OpticalCurrentCanvas'].forEach(id=>{const c=document.getElementById(id);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);});
+        const status=document.getElementById('v98OpticalPreviewStatus'); if(status) status.textContent='No baseline captured';
       }
 
       function drawComparisonImage(canvasId, sourceCanvasOrImage) {
@@ -5629,11 +6380,11 @@ ${curveNodes}
         const original=document.getElementById('originalCanvas');
         const result=document.getElementById('previewCanvas');
         if(!ref || !original?.width || !result?.width) { showToast('Load reference and original photos, then refresh comparison.'); return; }
-        const report={tool:'AOMSAMUT XMP STUDIO',version:'V9.1',createdAt:new Date().toISOString(),profile:'European 35mm Colour Match',reference:{width:ref.naturalWidth||ref.width,height:ref.naturalHeight||ref.height},original:{width:original.width,height:original.height},result:{width:result.width,height:result.height},sampledStats:{reference:comparisonCanvasStats('comparisonReferenceCanvas'),result:comparisonCanvasStats('comparisonResultCanvas')},limitations:'Image-wide RGB/luminance averages are diagnostic only and do not establish perceptual or pixel-identical matching.'};
-        const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='AOMSAMUT_V9_1_Colour_Protection_Report.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+        const report={tool:'AOMSAMUT XMP STUDIO',version:'V10.2',createdAt:new Date().toISOString(),profile:'European 35mm Colour Match',reference:{width:ref.naturalWidth||ref.width,height:ref.naturalHeight||ref.height},original:{width:original.width,height:original.height},result:{width:result.width,height:result.height},sampledStats:{reference:comparisonCanvasStats('comparisonReferenceCanvas'),result:comparisonCanvasStats('comparisonResultCanvas')},limitations:'Image-wide RGB/luminance averages are diagnostic only and do not establish perceptual or pixel-identical matching.'};
+        const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='AOMSAMUT_V9_8_Comparison_Report.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
       }
 
-      // V9.1: perceptual colour diagnostics and colour-range protection for the reference recipe conservatively to the target photo.
+      // V9.4: dual-radius halation and highlight bloom layered on V9.3 multi-scale grain and V9.2 spatial tonal rendering with V9.1 perceptual colour diagnostics and colour-range protection for the reference recipe conservatively to the target photo.
       // This corrects broad exposure/tonal mismatches without forcing different scenes
       // to share identical average RGB values.
       function adaptReferenceLookToTarget(look, targetImage) {
@@ -6046,66 +6797,71 @@ ${curveNodes}
 
       async function exportBatchGradedJpgsZip() {
         const items = (state.batchItems || []).filter((item) => item && item.imgEl && (item.imgEl.naturalWidth || item.imgEl.width));
-        if (!items.length) {
-          showToast('Load two or more photos into the batch strip first.');
-          return;
-        }
-        if (items.length > 20) {
-          showToast('For browser stability, batch export is limited to 20 photos at a time.');
-          return;
-        }
+        if (!items.length) { showToast('Load two or more photos into the batch strip first.'); return; }
+        if (items.length > 20) { showToast('For browser stability, batch export is limited to 20 photos at a time.'); return; }
         const button = document.getElementById('exportBatchJpgBtn');
+        if (button?.disabled) return;
         if (button) { button.disabled = true; button.style.opacity = '0.55'; }
+        const startedAt = performance.now();
         const entries = [];
         const eff = computeEffectiveState(state);
         let totalBytes = 0;
+        const isPhone = !!(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+        const maxPixels = isPhone ? 6000000 : 12000000;
+        const quality = Math.min(1, Math.max(0.5, Number(document.getElementById('exportQuality')?.value || 0.97)));
+        const yieldToBrowser = () => new Promise(resolve => requestAnimationFrame(() => window.setTimeout(resolve, 0)));
         try {
           for (let i = 0; i < items.length; i++) {
-            const item = items[i];
-            const img = item.imgEl;
+            await yieldToBrowser();
+            showToast(`Batch export · processing ${i + 1} of ${items.length}…`);
+            const item = items[i], img = item.imgEl;
             const iw = Math.max(2, img.naturalWidth || img.width);
             const ih = Math.max(2, img.naturalHeight || img.height);
-            const maxPixels = 8000000;
             const scale = Math.min(1, Math.sqrt(maxPixels / (iw * ih)));
             const w = Math.max(2, Math.round(iw * scale));
             const h = Math.max(2, Math.round(ih * scale));
             const src = document.createElement('canvas');
-            src.width = w; src.height = h;
-            const sctx = src.getContext('2d', { willReadFrequently: true });
-            if (!sctx) throw new Error('Could not create a canvas for batch export.');
-            sctx.drawImage(img, 0, 0, w, h);
             const graded = document.createElement('canvas');
-            const previousClippingWarning = state.clippingWarning;
-            try {
-              state.clippingWarning = false;
-              renderFilteredOntoCanvas(src, graded, eff);
-            } finally {
-              state.clippingWarning = previousClippingWarning;
-              src.width = 1; src.height = 1;
-            }
             let output = graded;
-            if (frameSettings.enabled) {
-              const framed = document.createElement('canvas');
-              framed.width = w; framed.height = h;
-              const fctx = framed.getContext('2d');
-              if (fctx) { fctx.drawImage(graded, 0, 0); paintFilmFrame(fctx, w, h, frameSettings); output = framed; }
+            try {
+              src.width = w; src.height = h;
+              const sctx = src.getContext('2d', { willReadFrequently: true });
+              if (!sctx) throw new Error(`Could not create a canvas for batch photo ${i + 1}.`);
+              sctx.drawImage(img, 0, 0, w, h);
+              const previousClippingWarning = state.clippingWarning;
+              try {
+                state.clippingWarning = false;
+                renderFilteredOntoCanvas(src, graded, eff);
+              } finally {
+                state.clippingWarning = previousClippingWarning;
+              }
+              if (frameSettings.enabled) {
+                const framed = document.createElement('canvas');
+                framed.width = w; framed.height = h;
+                const fctx = framed.getContext('2d');
+                if (!fctx) throw new Error(`Could not create the film-frame canvas for photo ${i + 1}.`);
+                fctx.drawImage(graded, 0, 0);
+                paintFilmFrame(fctx, w, h, frameSettings);
+                output = framed;
+              }
+              const blob = await canvasToBlobSafe(output, 'image/jpeg', quality);
+              const bytes = new Uint8Array(await blob.arrayBuffer());
+              totalBytes += bytes.byteLength;
+              if (totalBytes > 200 * 1024 * 1024) throw new Error('Batch ZIP would exceed 200 MB. Export fewer or smaller photos.');
+              const base = slugifyFilename(item.label || `Photo_${i + 1}`) || `Photo_${i + 1}`;
+              const template = (document.getElementById('batchNameTemplate')?.value || 'AOMSAMUT_{index}_{name}').trim().slice(0, 70);
+              const requestedName = template.replace(/\{index\}/gi, String(i + 1).padStart(2, '0')).replace(/\{name\}/gi, base);
+              const safeName = slugifyFilename(requestedName) || `AOMSAMUT_${String(i + 1).padStart(2, '0')}_${base}`;
+              entries.push({ name: `${safeName}.jpg`, content: bytes });
+            } finally {
+              [src, graded, ...(output !== graded ? [output] : [])].forEach(canvas => { try { canvas.width = 1; canvas.height = 1; } catch (_) {} });
             }
-            const blob = await canvasToBlobSafe(output, 'image/jpeg', Number(document.getElementById('exportQuality')?.value || 0.97));
-            const bytes = new Uint8Array(await blob.arrayBuffer());
-            totalBytes += bytes.byteLength;
-            if (totalBytes > 200 * 1024 * 1024) throw new Error('Batch ZIP would exceed 200 MB. Export fewer or smaller photos.');
-            const base = slugifyFilename(item.label || `Photo_${i + 1}`) || `Photo_${i + 1}`;
-            const template = (document.getElementById('batchNameTemplate')?.value || 'AOMSAMUT_{index}_{name}').trim().slice(0, 70);
-            const requestedName = template.replace(/\{index\}/gi, String(i + 1).padStart(2, '0')).replace(/\{name\}/gi, base);
-            const safeName = slugifyFilename(requestedName) || `AOMSAMUT_${String(i + 1).padStart(2, '0')}_${base}`;
-            entries.push({ name: `${safeName}.jpg`, content: bytes });
-            graded.width = 1; graded.height = 1;
-            if (output !== graded) { output.width = 1; output.height = 1; }
-            showToast(`Preparing batch export: ${i + 1} of ${items.length}`);
           }
+          await yieldToBrowser();
+          showToast('Building ZIP archive…');
           const zip = buildStoredZipBlob(entries);
           triggerStudioDownload(zip, `AOMSAMUT_Graded_Photos_${entries.length}.zip`);
-          showToast(`Batch ZIP export started (${entries.length} photos). Check your browser downloads.`);
+          showToast(`Batch ZIP ready · ${entries.length} photos · ${(zip.size / 1048576).toFixed(1)} MB · ${( (performance.now() - startedAt) / 1000).toFixed(1)}s total.`);
         } catch (err) {
           showToast(err?.message || 'Batch export failed. Try fewer or smaller photos.');
         } finally {
@@ -6397,11 +7153,20 @@ ${curveNodes}
         document.getElementById('exportBatchJpgBtn')?.addEventListener('click', exportBatchGradedJpgsZip);
         document.getElementById('exportZipBtn')?.addEventListener('click', exportPresetPackZip);
 
+        const v107Input=document.getElementById('v107ReferenceInput');
+        document.getElementById('v107LoadReferenceBtn')?.addEventListener('click',()=>{ if(v107Input){v107Input.value='';v107Input.click();} });
+        v107Input?.addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;loadImageFromFile(file,img=>{window.__aomsamutV107ReferenceImage=img;v107SetText('v107CalibrationStatus',file.name);v107SetText('v107CalibrationAdvice','Reference loaded. Render your target photo, then choose Analyse current result.');});});
+        document.getElementById('v107AnalyzeBtn')?.addEventListener('click',runV107Calibration);
+        document.getElementById('v107ClearBtn')?.addEventListener('click',clearV107Calibration);
+
         const compareInput=document.getElementById('comparisonReferenceInput');
         document.getElementById('loadCompareReferenceBtn')?.addEventListener('click',()=>{ if(compareInput){compareInput.value='';compareInput.click();} });
         compareInput?.addEventListener('change',e=>{ const file=e.target.files?.[0]; if(!file)return; loadImageFromFile(file,img=>{window.__aomsamutCompareReferenceImage=img; const status=document.getElementById('comparisonStatus'); if(status)status.textContent=file.name; refreshReferenceComparison();}); });
         document.getElementById('refreshComparisonBtn')?.addEventListener('click',refreshReferenceComparison);
         document.getElementById('downloadComparisonReportBtn')?.addEventListener('click',downloadReferenceComparisonReport);
+        document.getElementById('v98CaptureOpticalBaselineBtn')?.addEventListener('click',captureV98OpticalBaseline);
+        document.getElementById('v98UpdateOpticalCompareBtn')?.addEventListener('click',updateV98OpticalComparison);
+        document.getElementById('v98ClearOpticalBaselineBtn')?.addEventListener('click',clearV98OpticalBaseline);
 
         const matchLookInput = document.getElementById('matchLookPhotoInput');
         document.getElementById('matchLookBtn')?.addEventListener('click', () => {
@@ -6551,6 +7316,180 @@ ${curveNodes}
         });
       }
 
+      // V10.4 Custom Film Stock Creator and V10.5 Recipe Library. Recipes store only supported stock
+      // parameters; imports are validated and bounded before being accepted.
+      const V104_CUSTOM_STOCKS_KEY = 'aomsamut_v104_custom_film_stocks';
+      const V104_STOCK_FIELDS = Array.from(new Set(Object.keys(V101_FILM_STOCK_PROFILES.portra)));
+      function v104ReadCustomStocks() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(V104_CUSTOM_STOCKS_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed.filter(item => item && typeof item.id === 'string' && typeof item.name === 'string' && item.params && typeof item.params === 'object') : [];
+        } catch (_) { return []; }
+      }
+      function v104WriteCustomStocks(items) {
+        localStorage.setItem(V104_CUSTOM_STOCKS_KEY, JSON.stringify(items));
+      }
+      function v104SanitizeRecipe(raw) {
+        const params = {};
+        V104_STOCK_FIELDS.forEach(key => {
+          if (Number.isFinite(Number(raw?.[key]))) params[key] = Math.max(-100, Math.min(100, Number(raw[key])));
+        });
+        return params;
+      }
+      function v104SetStatus(message) {
+        const el = document.getElementById('v104CustomStockStatus');
+        if (el) el.textContent = message;
+      }
+      function v104ApplyCustomStock(id) {
+        const recipe = v104ReadCustomStocks().find(item => item.id === id);
+        if (!recipe || !state?.params) return;
+        pushUndoState();
+        v103SelectedStock = null;
+        Object.assign(state.params, v104SanitizeRecipe(recipe.params));
+        mountAllSliders();
+        renderV103CalibrationControls();
+        onParamsMutated({ fast: false });
+        document.querySelectorAll('[data-v101-stock]').forEach(button => {
+          button.classList.remove('border-lab-accent', 'bg-lab-accent/10');
+          button.setAttribute('aria-pressed', 'false');
+        });
+        showToast(`${recipe.name} applied.`);
+        v104SetStatus(`Applied “${recipe.name}” to the current edit.`);
+      }
+      // V10.5 metadata is kept separately so existing V10.4 recipe exports remain compatible.
+      const V105_LIBRARY_KEY = 'aomsamut_v105_film_recipe_library';
+      function v105ReadLibrary() {
+        try {
+          const value = JSON.parse(localStorage.getItem(V105_LIBRARY_KEY) || '{}');
+          return { favorites: Array.isArray(value.favorites) ? value.favorites.filter(x => typeof x === 'string') : [], collections: Array.isArray(value.collections) ? value.collections.filter(x => typeof x === 'string').slice(0,50) : [], assignments: value.assignments && typeof value.assignments === 'object' ? value.assignments : {} };
+        } catch (_) { return { favorites: [], collections: [], assignments: {} }; }
+      }
+      function v105WriteLibrary(data) { localStorage.setItem(V105_LIBRARY_KEY, JSON.stringify(data)); }
+      let v105FavoritesOnly = false;
+      function v105RefreshCollectionFilter() {
+        const select = document.getElementById('v105RecipeCollectionFilter'); if (!select) return;
+        const current = select.value || 'all';
+        select.innerHTML = '<option value="all">All collections</option>';
+        v105ReadLibrary().collections.forEach(name => { const option = document.createElement('option'); option.value = name; option.textContent = name; select.appendChild(option); });
+        select.value = [...select.options].some(option => option.value === current) ? current : 'all';
+      }
+      function v104RenderCustomStocks() {
+        const host = document.getElementById('v104CustomStockList');
+        if (!host) return;
+        const recipes = v104ReadCustomStocks();
+        const library = v105ReadLibrary();
+        const query = (document.getElementById('v105RecipeSearch')?.value || '').trim().toLowerCase();
+        const collection = document.getElementById('v105RecipeCollectionFilter')?.value || 'all';
+        const visible = recipes.filter(recipe => {
+          const assigned = library.assignments[recipe.id] || '';
+          return (!query || recipe.name.toLowerCase().includes(query)) && (collection === 'all' || assigned === collection) && (!v105FavoritesOnly || library.favorites.includes(recipe.id));
+        });
+        host.innerHTML = '';
+        const summary = document.getElementById('v105RecipeLibrarySummary');
+        if (summary) summary.textContent = `${visible.length} of ${recipes.length} recipe(s) shown · ${library.favorites.length} favourite(s) · ${library.collections.length} collection(s)`;
+        if (!recipes.length || !visible.length) {
+          const empty = document.createElement('div');
+          empty.className = 'rounded-lg border border-lab-line bg-lab-panel p-2 text-[9px] text-lab-muted';
+          empty.textContent = recipes.length ? 'No recipes match these filters. Clear the search or choose another collection.' : 'No custom recipes saved yet.';
+          host.appendChild(empty); return;
+        }
+        visible.forEach(recipe => {
+          const row = document.createElement('div');
+          row.className = 'rounded-lg border border-lab-line bg-lab-panel p-2 space-y-2';
+          const top = document.createElement('div'); top.className = 'flex items-center gap-2';
+          const title = document.createElement('div'); title.className = 'min-w-0 flex-1 text-[10px] font-semibold text-lab-ink truncate'; title.textContent = recipe.name;
+          const favorite = document.createElement('button'); favorite.type = 'button';
+          const isFavorite = library.favorites.includes(recipe.id);
+          favorite.className = 'rounded-md border border-lab-line px-2 py-1 text-[12px]'; favorite.textContent = isFavorite ? '★' : '☆';
+          favorite.setAttribute('aria-label', `${isFavorite ? 'Remove' : 'Add'} ${recipe.name} ${isFavorite ? 'from' : 'to'} favourites`); favorite.setAttribute('aria-pressed', String(isFavorite));
+          favorite.addEventListener('click', () => { const data = v105ReadLibrary(); data.favorites = data.favorites.includes(recipe.id) ? data.favorites.filter(id => id !== recipe.id) : [...data.favorites, recipe.id]; v105WriteLibrary(data); v104RenderCustomStocks(); });
+          top.append(title, favorite);
+          const controls = document.createElement('div'); controls.className = 'flex items-center gap-2';
+          const collectionSelect = document.createElement('select'); collectionSelect.className = 'min-w-0 flex-1 rounded-md border border-lab-line bg-lab-bg px-2 py-1.5 text-[9px] text-lab-ink'; collectionSelect.setAttribute('aria-label', `Collection for ${recipe.name}`);
+          const none = document.createElement('option'); none.value = ''; none.textContent = 'Unsorted'; collectionSelect.appendChild(none);
+          library.collections.forEach(name => { const option = document.createElement('option'); option.value = name; option.textContent = name; collectionSelect.appendChild(option); });
+          collectionSelect.value = library.assignments[recipe.id] || '';
+          collectionSelect.addEventListener('change', () => { const data = v105ReadLibrary(); if (collectionSelect.value) data.assignments[recipe.id] = collectionSelect.value; else delete data.assignments[recipe.id]; v105WriteLibrary(data); v104RenderCustomStocks(); });
+          const apply = document.createElement('button'); apply.type = 'button'; apply.className = 'rounded-md border border-lab-accent/50 px-2.5 py-1.5 text-[9px] text-lab-accent'; apply.textContent = 'Apply'; apply.addEventListener('click', () => v104ApplyCustomStock(recipe.id));
+          const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'rounded-md border border-lab-line px-2.5 py-1.5 text-[9px] text-lab-muted'; remove.textContent = 'Delete'; remove.setAttribute('aria-label', `Delete ${recipe.name}`);
+          remove.addEventListener('click', () => { const next = v104ReadCustomStocks().filter(item => item.id !== recipe.id); v104WriteCustomStocks(next); const data = v105ReadLibrary(); data.favorites = data.favorites.filter(id => id !== recipe.id); delete data.assignments[recipe.id]; v105WriteLibrary(data); v104RenderCustomStocks(); v104SetStatus(`Deleted “${recipe.name}”.`); });
+          controls.append(collectionSelect, apply, remove); row.append(top, controls); host.appendChild(row);
+        });
+      }
+      function bindV104CustomFilmStocks() {
+        const nameInput = document.getElementById('v104CustomStockName');
+        document.getElementById('v104SaveCustomStockBtn')?.addEventListener('click', () => {
+          if (!state?.params || !nameInput) return;
+          const name = nameInput.value.trim().replace(/\s+/g, ' ');
+          if (!name) { v104SetStatus('Enter a name for your film recipe first.'); nameInput.focus(); return; }
+          const recipes = v104ReadCustomStocks();
+          const params = v104SanitizeRecipe(state.params);
+          if (!Object.keys(params).length) { v104SetStatus('No supported film settings were found to save.'); return; }
+          const existing = recipes.find(item => item.name.toLowerCase() === name.toLowerCase());
+          const id = existing?.id || `custom-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
+          const next = recipes.filter(item => item.id !== id);
+          next.push({ id, name: name.slice(0,32), params, updatedAt: new Date().toISOString() });
+          try { v104WriteCustomStocks(next); }
+          catch (_) { v104SetStatus('Could not save: browser storage may be full or unavailable. Export or remove an older recipe.'); return; }
+          nameInput.value = ''; v104RenderCustomStocks();
+          v104SetStatus(`${existing ? 'Updated' : 'Saved'} “${name}”. Export a backup to use it on another device.`);
+        });
+        document.getElementById('v104ExportCustomStocksBtn')?.addEventListener('click', () => {
+          const recipes = v104ReadCustomStocks();
+          if (!recipes.length) { v104SetStatus('There are no custom recipes to export yet.'); return; }
+          const blob = new Blob([JSON.stringify({ format: 'AOMSAMUT-FILM-RECIPES', version: 1, recipes }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob); const a = document.createElement('a');
+          a.href = url; a.download = 'AOMSAMUT_Custom_Film_Recipes.json'; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          v104SetStatus(`Exported ${recipes.length} custom recipe(s).`);
+        });
+        const fileInput = document.getElementById('v104ImportCustomStocksFile');
+        document.getElementById('v104ImportCustomStocksBtn')?.addEventListener('click', () => fileInput?.click());
+        fileInput?.addEventListener('change', async () => {
+          const file = fileInput.files?.[0]; if (!file) return;
+          try {
+            const data = JSON.parse(await file.text());
+            const incoming = Array.isArray(data) ? data : data?.recipes;
+            if (!Array.isArray(incoming)) throw new Error('This file does not contain a recipe list.');
+            const current = v104ReadCustomStocks(); let imported = 0;
+            incoming.slice(0,100).forEach(item => {
+              if (!item || typeof item.name !== 'string' || !item.params) return;
+              const name = item.name.trim().replace(/\s+/g, ' ').slice(0,32); if (!name) return;
+              const params = v104SanitizeRecipe(item.params); if (!Object.keys(params).length) return;
+              const match = current.findIndex(old => old.name.toLowerCase() === name.toLowerCase());
+              const safe = { id: match >= 0 ? current[match].id : `custom-${Date.now()}-${imported}-${Math.random().toString(36).slice(2,6)}`, name, params, updatedAt: new Date().toISOString() };
+              if (match >= 0) current[match] = safe; else current.push(safe);
+              imported++;
+            });
+            v104WriteCustomStocks(current); v104RenderCustomStocks();
+            v104SetStatus(`Imported ${imported} recipe(s). Matching names were updated.`);
+          } catch (error) { v104SetStatus(`Import failed: ${error.message || 'Invalid recipe file.'}`); }
+          finally { fileInput.value = ''; }
+        });
+        document.getElementById('v105RecipeSearch')?.addEventListener('input', v104RenderCustomStocks);
+        document.getElementById('v105RecipeCollectionFilter')?.addEventListener('change', v104RenderCustomStocks);
+        document.getElementById('v105FavoritesOnlyBtn')?.addEventListener('click', (event) => {
+          v105FavoritesOnly = !v105FavoritesOnly;
+          event.currentTarget.setAttribute('aria-pressed', String(v105FavoritesOnly));
+          event.currentTarget.textContent = v105FavoritesOnly ? '★ Favourites only · On' : '☆ Favourites only';
+          event.currentTarget.classList.toggle('border-lab-accent', v105FavoritesOnly);
+          event.currentTarget.classList.toggle('text-lab-accent', v105FavoritesOnly);
+          v104RenderCustomStocks();
+        });
+        document.getElementById('v105CreateCollectionBtn')?.addEventListener('click', () => {
+          const input = document.getElementById('v105NewCollectionName');
+          const name = (input?.value || '').trim().replace(/\s+/g, ' ').slice(0,24);
+          if (!name) { if (input) { input.focus(); } const summary = document.getElementById('v105RecipeLibrarySummary'); if (summary) summary.textContent = 'Enter a collection name first.'; return; }
+          const data = v105ReadLibrary();
+          if (data.collections.some(item => item.toLowerCase() === name.toLowerCase())) { const summary = document.getElementById('v105RecipeLibrarySummary'); if (summary) summary.textContent = `“${name}” already exists.`; return; }
+          if (data.collections.length >= 50) { const summary = document.getElementById('v105RecipeLibrarySummary'); if (summary) summary.textContent = 'Collection limit reached (50).'; return; }
+          data.collections.push(name); v105WriteLibrary(data); if (input) input.value = ''; v105RefreshCollectionFilter();
+          const filter = document.getElementById('v105RecipeCollectionFilter'); if (filter) filter.value = name; v104RenderCustomStocks();
+        });
+        v105RefreshCollectionFilter();
+        v104RenderCustomStocks();
+      }
+
       function init() {
         const library = document.getElementById('filmLibrary');
         const libraryToggle = document.getElementById('mobileLibraryToggle');
@@ -6576,6 +7515,11 @@ ${curveNodes}
           });
         }
         mountAllSliders();
+        document.getElementById('v10NaturalFilmBtn')?.addEventListener('click', applyNaturalFilmResponse);
+        bindV101FilmStockProfiles();
+        bindV102FilmStockComparison();
+        bindV103Calibration();
+        bindV104CustomFilmStocks();
         updateColourManagementPanel(null);
         restoreProjectAutosave();
         syncIdentityInputsFromState();
@@ -6599,7 +7543,7 @@ ${curveNodes}
       }
     })();
   </script>
-<!-- AOMSAMUT XMP STUDIO V7.3 Professional Colour Management · V7.1 Studio Health & Performance retained -->
+<!-- AOMSAMUT XMP STUDIO V10.0 Authentic Film Rendering Engine · V9.8 Optical A/B and earlier studio tools retained -->
 <script>
 (function () {
   'use strict';
