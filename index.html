@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- AOMSAMUT XMP STUDIO V11.2 Deep Reference Analysis & Look Intelligence · based on V11.0 -->
+<!-- AOMSAMUT XMP STUDIO V11.5 Full Look Component Matching · based on V11.0 -->
 <head>
   <!-- V10.10 Film Colour Separation Engine · built from V10.8 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOMSAMUT XMP STUDIO V11.2 Deep Reference Analysis & Look Intelligence</title>
+  <title>AOMSAMUT XMP STUDIO V11.5 Full Look Component Matching</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -793,7 +793,7 @@
             <button id="quickSaveMatchedPresetBtn" type="button" class="px-2 py-1 rounded-lg text-[10px] font-mono font-semibold bg-lab-bg hover:bg-lab-card text-lab-accent border border-lab-accent/40 transition shrink-0">Save Match Preset</button>
           </div>
           <div id="v111MatchProfilePanel" class="rounded-lg border border-lab-accent/35 bg-lab-bg/80 p-2.5 space-y-2">
-            <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V11.2 · Deep Reference Look Profile</span><span id="v111MatchProfileState" class="text-[9px] font-mono text-lab-muted">Awaiting reference</span></div>
+            <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V11.5 · Component Match Profile</span><span id="v111MatchProfileState" class="text-[9px] font-mono text-lab-muted">Awaiting reference</span></div>
             <p class="text-[9px] leading-relaxed text-lab-muted">One shared profile connects reference analysis, Studio adjustments and XMP. Each category is labelled by what can be measured, estimated or preserved—not guessed.</p>
             <div id="v111MatchProfileGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
               <div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">Tone & colour</div><div class="text-[10px] text-lab-ink">Analysis enabled</div></div>
@@ -2653,12 +2653,12 @@
         const full = state.lastMatchedFull || null;
         return {
           schema: V111_LOOK_PROFILE_SCHEMA,
-          engine: 'AOMSAMUT XMP STUDIO V11.2',
+          engine: 'AOMSAMUT XMP STUDIO V11.5',
           createdAt: new Date().toISOString(),
           identity: { name: String(source.name || 'AOMSAMUT Look').slice(0,60), group: String(source.group || 'AOMSAMUT Looks').slice(0,60), description: String(source.desc || '').slice(0,500), monochrome: !!source.monochrome },
           look: { params: normalizeParams(source.params || state.params), hsl: normalizeHsl(source.hsl || state.hsl), curves: cloneData(source.curves || state.curves || createDefaultCurves(source.params || state.params)) },
           rawDevelop: { exposure:Number(rawDevelop?.exposure||0), temp:Number(rawDevelop?.temp||0), tint:Number(rawDevelop?.tint||0), highlights:Number(rawDevelop?.highlights||0), shadows:Number(rawDevelop?.shadows||0) },
-          matching: { strength:Number(state.matchStrength ?? 100), mode:state.matchMode || 'relative', recipe:state.matchRecipe || 'complete', referenceCount:Number(full?.referenceCount || 0), referenceMetrics:full?.referenceMetrics || null, deepAnalysis:full?.referenceMetrics?.deepAnalysis || null, targetAdaptation:full?.targetAdaptation || null, analysisLimits:['Grain, halation, bloom, vignette and optical characteristics cannot be reliably recovered from a flattened reference; only explicitly measured or conservatively estimated values are used.','Scene lighting and composition are not treated as proof of an applied effect.'] },
+          matching: { strength:Number(state.matchStrength ?? 100), mode:state.matchMode || 'relative', recipe:state.matchRecipe || 'complete', referenceCount:Number(full?.referenceCount || 0), referenceMetrics:full?.referenceMetrics || null, deepAnalysis:full?.referenceMetrics?.deepAnalysis || null, targetAdaptation:full?.targetAdaptation || null, refinement:full?.refinement || null, analysisLimits:['Grain, halation, bloom, vignette and optical characteristics cannot be reliably recovered from a flattened reference; only explicitly measured or conservatively estimated values are used.','Scene lighting and composition are not treated as proof of an applied effect.'] },
           compatibility: { adobeCameraRaw:'standard-controls-mapped', aomsamutPrivateNamespace:'full-profile-preserved', unsupportedAdobeEffects:'preserved-as-AOMSAMUT-data' }
         };
       }
@@ -2682,7 +2682,7 @@
         grid.innerHTML = items.map(([a,b]) => `<div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">${a}</div><div class="text-[10px] text-lab-ink">${b}</div></div>`).join('');
         const note = document.getElementById('v111MatchProfileNote');
         const deep = p.matching?.deepAnalysis;
-        if (note) note.textContent = `Profile schema ${p.schema}. ${Object.keys(p.look?.params || {}).length} AOMSAMUT controls, HSL, curves and match diagnostics are retained in the private XMP payload. ${deep ? `V11.2 analysis: ${deep.sampling?.pixels || 0} sampled pixels, 16-bin luminance, 12-bin saturation/hue, 3 tonal zones and 3×3 spatial regions. ` : ''}Adobe-compatible settings are mapped separately; visual effects that cannot be inferred are not fabricated.`;
+        if (note) note.textContent = `Profile schema ${p.schema}. ${Object.keys(p.look?.params || {}).length} AOMSAMUT controls, HSL, curves and match diagnostics are retained in the private XMP payload. ${deep ? `V11.2 analysis: ${deep.sampling?.pixels || 0} sampled pixels, 16-bin luminance, 12-bin saturation/hue, 3 tonal zones and 3×3 spatial regions. ` : ''}${p.matching?.targetAdaptation?.algorithm ? `V11.3 perceptual adaptation: ${Object.keys(p.matching.targetAdaptation.appliedCorrections || {}).length} bounded corrections. ` : ''}${p.matching?.refinement?.algorithm ? `V11.4 render feedback: ${p.matching.refinement.passes?.length || 0} measurement passes; best score ${p.matching.refinement.finalScore}. ` : ''}Adobe-compatible settings are mapped separately; visual effects that cannot be inferred are not fabricated.`;
       }
       function v111ImportLookProfileFile(file) {
         const reader = new FileReader();
@@ -2700,7 +2700,7 @@
             state.curves = cloneData(profile.look.curves || createDefaultCurves(state.params));
             if (profile.rawDevelop) Object.assign(rawDevelop, profile.rawDevelop);
             if (profile.matching) { state.matchStrength = Number(profile.matching.strength ?? 100); state.matchMode = profile.matching.mode || 'relative'; state.matchRecipe = profile.matching.recipe || 'complete'; }
-            state.lastMatchedFull = profile.matching ? { name:state.name, referenceCount:profile.matching.referenceCount || 0, referenceMetrics:profile.matching.referenceMetrics || null, targetAdaptation:profile.matching.targetAdaptation || null, params:state.params, hsl:state.hsl, curves:state.curves } : null;
+            state.lastMatchedFull = profile.matching ? { name:state.name, referenceCount:profile.matching.referenceCount || 0, referenceMetrics:profile.matching.referenceMetrics || null, targetAdaptation:profile.matching.targetAdaptation || null, refinement:profile.matching.refinement || null, params:state.params, hsl:state.hsl, curves:state.curves } : null;
             syncIdentityInputsFromState(); syncSliderInputsFromState(); renderPresetButtons(); commitFullStateUpdate(); v111RenderMatchProfile(profile);
             showToast('AOMSAMUT Look Profile imported and synchronised.');
           } catch (err) { showToast(err?.message || 'Could not import Look Profile.'); }
@@ -2801,7 +2801,7 @@
 ${hslAttrs}>
 ${curveNodes}
    <aoms:LookProfileJSON>${escapeXml(JSON.stringify(v111BuildLookProfile(eff)))}</aoms:LookProfileJSON>
-   <xmp:CreatorTool>${escapeXml("AOMSAMUT XMP STUDIO V11.2 · Intelligent Match Look & XMP Sync")}</xmp:CreatorTool>
+   <xmp:CreatorTool>${escapeXml("AOMSAMUT XMP STUDIO V11.5 · Intelligent Match Look & XMP Sync")}</xmp:CreatorTool>
   </rdf:Description>
  </rdf:RDF>
 </x:xmpmeta>`;
@@ -6788,41 +6788,235 @@ ${curveNodes}
       // V9.4: dual-radius halation and highlight bloom layered on V9.3 multi-scale grain and V9.2 spatial tonal rendering with V9.1 perceptual colour diagnostics and colour-range protection for the reference recipe conservatively to the target photo.
       // This corrects broad exposure/tonal mismatches without forcing different scenes
       // to share identical average RGB values.
+      // V11.3 Perceptual Look Matching: compare target and reference distributions,
+      // then apply bounded corrections to the transferred look. This is a measured,
+      // scene-preserving adaptation pass, not pixel-identical matching.
       function adaptReferenceLookToTarget(look, targetImage) {
         if (!look || !targetImage) return look;
         let target;
         try { target = analyzeSingleReferenceImage(targetImage, 'Target photo'); }
         catch (err) { console.warn('Adaptive target analysis unavailable:', err); return look; }
         if (!target?.referenceMetrics) return look;
-        const out = { ...look, params: { ...look.params }, hsl: cloneData(look.hsl), curves: cloneData(look.curves) };
-        const m = target.referenceMetrics;
+
+        const out = {
+          ...look,
+          params: { ...look.params },
+          hsl: cloneData(look.hsl),
+          curves: cloneData(look.curves)
+        };
+        const tm = target.referenceMetrics;
+        const rm = look.referenceMetrics || {};
         const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-        const add = (key, delta, lo=-100, hi=100) => { out.params[key] = clamp(Number(out.params[key] ?? 0) + delta, lo, hi); };
-        // Exposure normalization is deliberately partial and capped; low/high-key scenes remain low/high-key.
-        const midExposureCorrection = (m.p50 < 0.18 || m.p50 > 0.82) ? 0 : clamp((0.46 - (m.p50 || 0.46)) * 1.15, -0.35, 0.35);
-        add('Exposure2012', midExposureCorrection, -5, 5);
-        // Preserve highlight detail when the target already contains clipped whites.
-        const clip = Number(m.clippedHighlights || 0);
-        if (clip > 1.5) {
-          const protect = clamp((clip - 1.5) * 0.65, 0, 12);
-          add('Highlights2012', -protect);
-          add('Whites2012', -protect * 0.45);
+        const finite = (v, fallback=0) => Number.isFinite(Number(v)) ? Number(v) : fallback;
+        const corrections = {};
+        const add = (key, delta, lo=-100, hi=100) => {
+          const before = finite(out.params[key]);
+          const after = clamp(before + delta, lo, hi);
+          out.params[key] = after;
+          corrections[key] = Number((after-before).toFixed(3));
+        };
+
+        // Match central tonal placement with an exposure correction derived from
+        // the ratio of reference/target median luminance. Keep this deliberately partial.
+        const refMedian = clamp(finite(rm.p50, 0.46), 0.025, 0.975);
+        const targetMedian = clamp(finite(tm.p50, 0.46), 0.025, 0.975);
+        const medianRatioEV = Math.log2(refMedian / targetMedian);
+        const exposureEV = clamp(medianRatioEV * 0.42, -0.65, 0.65);
+        add('Exposure2012', exposureEV, -5, 5);
+
+        // Match tonal spread without flattening scenes with intentionally different keys.
+        const refSpread = Math.max(0.04, finite(rm.p95, 0.9) - finite(rm.p05, 0.1));
+        const targetSpread = Math.max(0.04, finite(tm.p95, 0.9) - finite(tm.p05, 0.1));
+        const spreadDelta = refSpread - targetSpread;
+        const contrastDelta = clamp(spreadDelta * 34, -9, 9);
+        add('Contrast2012', contrastDelta, -100, 100);
+
+        // Correct saturation conservatively using mean chroma proxy.
+        const satDelta = finite(rm.colour, 24) - finite(tm.colour, 24);
+        add('Saturation', clamp(satDelta * 0.22, -10, 10), -100, 100);
+        add('Vibrance', clamp(satDelta * 0.12, -7, 7), -100, 100);
+
+        // Preserve detail where target clipping differs materially from the reference.
+        const refClip = finite(rm.clippedHighlights, 0);
+        const targetClip = finite(tm.clippedHighlights, 0);
+        const clipDelta = targetClip - refClip;
+        if (clipDelta > 0.8) {
+          add('Highlights2012', -clamp(clipDelta * 1.15, 0, 9), -100, 100);
+          add('Whites2012', -clamp(clipDelta * 0.65, 0, 6), -100, 100);
+        } else if (clipDelta < -1.2) {
+          add('Whites2012', clamp(Math.abs(clipDelta) * 0.35, 0, 3), -100, 100);
         }
-        // Avoid crushing naturally dark target scenes; only intervene at the extreme lower tail.
-        if (Number(m.p05 || 0) < 0.035) add('Shadows2012', 4, -100, 100);
-        // Modest contrast adaptation based on spread, not scene-wide colour matching.
-        const spread = Number(m.tonalRange || 0) / 100;
-        const contrastCorrection = clamp((0.58 - spread) * 10, -3.5, 3.5);
-        add('Contrast2012', contrastCorrection);
+
+        // Match low-end density only when the target/reference shadow quantiles differ
+        // enough to be meaningful. Avoid lifting naturally dark scenes aggressively.
+        const refLow = finite(rm.p05, 0.08);
+        const targetLow = finite(tm.p05, 0.08);
+        const lowDelta = refLow - targetLow;
+        if (Math.abs(lowDelta) > 0.035) {
+          add('Shadows2012', clamp(lowDelta * 42, -5, 5), -100, 100);
+          add('Blacks2012', clamp(lowDelta * 20, -3, 3), -100, 100);
+        }
+
+        // AOMSAMUT channel-density controls provide a restrained approximation for
+        // global warm/cool differences. No camera white-balance Kelvin is fabricated.
+        const warmthDelta = finite(rm.whiteBalance, 0) - finite(tm.whiteBalance, 0);
+        const channelShift = clamp(warmthDelta * 22, -4, 4);
+        if (Math.abs(channelShift) > 0.15) {
+          add('V1010RedDensity', channelShift, -100, 100);
+          add('V1010BlueDensity', -channelShift, -100, 100);
+        }
+
         out.params = normalizeParams(out.params);
         out.targetAdaptation = {
-          exposureEV: Number(midExposureCorrection.toFixed(2)),
-          highlightProtection: Number(Math.max(0, clip > 1.5 ? clamp((clip - 1.5) * 0.65, 0, 12) : 0).toFixed(1)),
-          contrastAdjustment: Number(contrastCorrection.toFixed(1)),
-          targetMetrics: { medianLuminance: m.p50, p05: m.p05, p95: m.p95, clippedHighlightsPercent: clip, tonalRange: m.tonalRange },
-          note: 'Conservative target-scene adaptation; not pixel matching or recovery of original film/camera settings.'
+          algorithm:'v11.3-perceptual-distribution-adaptation',
+          referenceMetrics:{
+            medianLuminance:Number(refMedian.toFixed(4)),
+            tonalSpread:Number(refSpread.toFixed(4)),
+            meanSaturation:finite(rm.colour,24),
+            clippedHighlightsPercent:refClip,
+            warmthIndex:finite(rm.whiteBalance,0)
+          },
+          targetMetrics:{
+            medianLuminance:Number(targetMedian.toFixed(4)),
+            tonalSpread:Number(targetSpread.toFixed(4)),
+            meanSaturation:finite(tm.colour,24),
+            clippedHighlightsPercent:targetClip,
+            warmthIndex:finite(tm.whiteBalance,0)
+          },
+          measuredDifferences:{
+            medianLuminance:Number((refMedian-targetMedian).toFixed(4)),
+            tonalSpread:Number(spreadDelta.toFixed(4)),
+            saturation:Number(satDelta.toFixed(2)),
+            highlightClipping:Number(clipDelta.toFixed(2)),
+            warmth:Number(warmthDelta.toFixed(4)),
+            shadowQuantile:Number(lowDelta.toFixed(4))
+          },
+          appliedCorrections:corrections,
+          confidence:{
+            tone:'moderate — image-wide luminance distributions',
+            colour:'moderate — rendered RGB/chroma statistics',
+            effects:'not inferred from image statistics',
+            texture:'diagnostic only; not treated as grain identity'
+          },
+          note:'Bounded perceptual adaptation aligns broad tonal and colour distributions while preserving scene character. It does not guarantee pixel-identical or semantic matching.'
         };
         return out;
+      }
+
+
+      // V11.4: render-measure-refine feedback loop.
+      // Two bounded passes evaluate the actual Studio renderer output against the reference
+      // statistics. This is an image-wide perceptual objective, not semantic or pixel matching.
+      function v114RefineMatchedLook(look, sourceCanvas, maxPasses=2) {
+        if (!look || !sourceCanvas || !sourceCanvas.width || !sourceCanvas.height) return look;
+        const reference = look.referenceMetrics || {};
+        const targetCanvas = document.createElement('canvas');
+        const report = {algorithm:'v11.4-render-measure-refine',passes:[],converged:false,
+          objective:'weighted luminance quantiles, RGB channel quantiles, saturation, highlight clipping and colour-cast diagnostics',
+          componentMatching:{rgbCurves:true,shadowHighlightCast:true,
+            hsl:'reference-derived HSL profile retained; unsupported per-channel measurements are not fabricated',
+            regionalGrid:'diagnostic only; local corrections withheld to protect scene lighting',
+            texture:'diagnostic only; grain and optical effects require separate evidence'},
+          limitations:['Global statistics cannot identify subject semantics or local lighting intent.',
+            'Texture and optical effects are not adjusted from edge energy alone.']};
+        const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+        const num=(v,d=0)=>Number.isFinite(Number(v))?Number(v):d;
+        const ref={p05:num(reference.p05,0.08),p50:num(reference.p50,0.46),
+          p95:num(reference.p95,0.9),colour:num(reference.colour,24),
+          clippedHighlights:num(reference.clippedHighlights,0)};
+        const refPerceptual=reference.perceptual || {};
+        const refChannels=refPerceptual.channelQuantiles || {};
+        const score=(m)=>{
+          const terms=[
+            Math.abs(num(m.p05,0.08)-ref.p05)*0.7,
+            Math.abs(num(m.p50,0.46)-ref.p50)*1.2,
+            Math.abs(num(m.p95,0.9)-ref.p95)*0.8,
+            Math.abs(num(m.colour,24)-ref.colour)*0.012,
+            Math.abs(num(m.clippedHighlights,0)-ref.clippedHighlights)*0.025
+          ];
+          const q=m.perceptual?.channelQuantiles || {};
+          ['r','g','b'].forEach(ch=>{
+            const rq=refChannels[ch]||[], mq=q[ch]||[];
+            [0,1,2].forEach(i=>{ if(Number.isFinite(Number(rq[i]))&&Number.isFinite(Number(mq[i]))) terms.push(Math.abs(Number(rq[i])-Number(mq[i]))*0.22); });
+          });
+          const rc=refPerceptual.colourCast||{}, mc=m.perceptual?.colourCast||{};
+          ['shadowRG','shadowGB','highlightRB'].forEach(k=>{
+            if(Number.isFinite(Number(rc[k]))&&Number.isFinite(Number(mc[k]))) terms.push(Math.abs(Number(rc[k])-Number(mc[k]))*0.18);
+          });
+          return Number(terms.reduce((a,b)=>a+b,0).toFixed(5));
+        };
+        let best=look, bestScore=Infinity;
+        for(let pass=0;pass<Math.max(1,Math.min(3,maxPasses));pass++){
+          const isolated={
+            ...state,name:look.name||'Matched Look',amount:100,monochrome:!!look.monochrome,
+            params:normalizeParams(look.params),hsl:normalizeHsl(look.hsl),
+            curves:cloneData(look.curves||createDefaultCurves(look.params))
+          };
+          const effective=computeEffectiveState(isolated);
+          renderFilteredOntoCanvas(sourceCanvas,targetCanvas,effective);
+          let measured;
+          try { measured=analyzeSingleReferenceImage(targetCanvas,'V11.4 matched render')?.referenceMetrics; }
+          catch(err){ console.warn('V11.4 feedback measurement failed:',err); break; }
+          if(!measured) break;
+          const currentScore=score(measured);
+          report.passes.push({pass:pass+1,score:currentScore,measured:{
+            p05:num(measured.p05),p50:num(measured.p50),p95:num(measured.p95),
+            saturation:num(measured.colour),clippedHighlights:num(measured.clippedHighlights),
+            channelQuantiles:measured.perceptual?.channelQuantiles || null,
+            colourCast:measured.perceptual?.colourCast || null
+          }});
+          if(currentScore<bestScore){bestScore=currentScore;best={...look,params:{...look.params}};}
+          if(currentScore<0.012){report.converged=true;break;}
+
+          // Conservative proportional corrections. Each pass is intentionally small to
+          // avoid oscillation and to retain the film/reference recipe character.
+          const medianError=ref.p50-num(measured.p50,ref.p50);
+          const spreadRef=ref.p95-ref.p05, spreadNow=num(measured.p95,0.9)-num(measured.p05,0.08);
+          const spreadError=spreadRef-spreadNow;
+          const saturationError=ref.colour-num(measured.colour,ref.colour);
+          const clipError=ref.clippedHighlights-num(measured.clippedHighlights,ref.clippedHighlights);
+          const p=look.params={...look.params};
+          const exposureKey='Exposure2012', contrastKey='Contrast2012';
+          const exposureNow=num(p[exposureKey],num(DEFAULT_PARAMS[exposureKey],0));
+          const contrastNow=num(p[contrastKey],num(DEFAULT_PARAMS[contrastKey],0));
+          p[exposureKey]=clamp(exposureNow+clamp(medianError*1.8,-0.22,0.22),-5,5);
+          p[contrastKey]=clamp(contrastNow+clamp(spreadError*12,-2.5,2.5),-100,100);
+          p.Saturation=clamp(num(p.Saturation,num(DEFAULT_PARAMS.Saturation,0))+clamp(saturationError*0.16,-2.5,2.5),-100,100);
+          if(clipError< -0.5){
+            p.Highlights2012=clamp(num(p.Highlights2012,num(DEFAULT_PARAMS.Highlights2012,0))+clamp(clipError*0.35,-2,0),-100,100);
+            p.Whites2012=clamp(num(p.Whites2012,num(DEFAULT_PARAMS.Whites2012,0))+clamp(clipError*0.18,-1.2,0),-100,100);
+          }
+
+          // V11.5: component-level RGB response refinement from measured channel quantiles.
+          const measuredQ=measured.perceptual?.channelQuantiles || {};
+          const curves=look.curves || (look.curves=createDefaultCurves(p));
+          ['r','g','b'].forEach((short,idx)=>{
+            const channel=['red','green','blue'][idx], rq=refChannels[short]||[], mq=measuredQ[short]||[];
+            const pts=curves[channel];
+            if(!Array.isArray(pts)||pts.length<3) return;
+            const pointIndices=pts.length>=5?[1,2,3]:[1,Math.min(2,pts.length-2),Math.min(2,pts.length-2)];
+            [0,1,2].forEach(qi=>{
+              const ri=Number(rq[qi]), mi=Number(mq[qi]), pi=pointIndices[qi];
+              if(!Number.isFinite(ri)||!Number.isFinite(mi)||!pts[pi]) return;
+              pts[pi].y=clamp(num(pts[pi].y,pts[pi].x)+clamp((ri-mi)*0.12,-0.012,0.012),0,1);
+            });
+          });
+
+          // Refine tonal colour separation conservatively; preserve hue choices already in the recipe.
+          const refCast=refPerceptual.colourCast||{}, measuredCast=measured.perceptual?.colourCast||{};
+          const shadowCastError=num(refCast.shadowGB)-num(measuredCast.shadowGB);
+          const highlightCastError=num(refCast.highlightRB)-num(measuredCast.highlightRB);
+          p.SplitToningShadowSaturation=clamp(num(p.SplitToningShadowSaturation,num(DEFAULT_PARAMS.SplitToningShadowSaturation,0))+clamp(Math.abs(shadowCastError)*18,0,1.2),0,100);
+          p.SplitToningHighlightSaturation=clamp(num(p.SplitToningHighlightSaturation,num(DEFAULT_PARAMS.SplitToningHighlightSaturation,0))+clamp(Math.abs(highlightCastError)*18,0,1.2),0,100);
+          look.params=normalizeParams(p);
+        }
+        report.finalScore=Number(bestScore.toFixed(5));
+        report.bestMeasuredPass=report.passes.findIndex(x=>x.score===bestScore)+1;
+        report.refinementApplied=report.passes.length>1;
+        report.note='The best measured pass is retained. A low score indicates closer global statistics, not guaranteed perceptual equivalence.';
+        const result={...best,refinement:report};
+        try{targetCanvas.width=targetCanvas.height=1;}catch(_){}
+        return result;
       }
 
       function applyReferenceLookFromFiles(files) {
@@ -6844,8 +7038,9 @@ ${curveNodes}
           const combined = combineReferenceLooks(valid);
           const targetCanvas = document.getElementById('originalCanvas');
           const adaptiveLook = targetCanvas && targetCanvas.width ? adaptReferenceLookToTarget(combined, targetCanvas) : combined;
+          const refinedLook = targetCanvas && targetCanvas.width ? v114RefineMatchedLook(adaptiveLook, targetCanvas, 2) : adaptiveLook;
           renderReferenceAnalysis(combined.referenceMetrics, combined.referenceCount || valid.length);
-          state.lastMatchedFull = adaptiveLook;
+          state.lastMatchedFull = refinedLook;
           v111RenderMatchProfile();
           ['calWarmth','calShadow','calContrast','calColour','calGrain'].forEach(id => { const el=document.getElementById(id); if(el) el.value='0'; });
           state.matchStrength = 100;
@@ -6857,14 +7052,14 @@ ${curveNodes}
           if (statusEl) statusEl.textContent = combined.name;
 
           state.activePresetId = `matched_${Date.now()}`;
-          state.baseSnapshot = normalizeParams(adaptiveLook.params);
-          state.baseHsl = normalizeHsl(adaptiveLook.hsl);
-          state.baseCurves = cloneData(adaptiveLook.curves);
-          state.baseMonochrome = adaptiveLook.monochrome;
+          state.baseSnapshot = normalizeParams(refinedLook.params);
+          state.baseHsl = normalizeHsl(refinedLook.hsl);
+          state.baseCurves = cloneData(refinedLook.curves);
+          state.baseMonochrome = refinedLook.monochrome;
 
-          const scaled = scaleMatchedLookByStrength(adaptiveLook, state.matchStrength, state.matchMode);
+          const scaled = scaleMatchedLookByStrength(refinedLook, state.matchStrength, state.matchMode);
           applyScaledMatchedLookToState(scaled);
-          showToast(`Applied adaptive European 35mm colour match using ${valid.length} reference photo${valid.length === 1 ? '' : 's'}.`);
+          showToast(`Applied perceptual match with render feedback using ${valid.length} reference photo${valid.length === 1 ? '' : 's'}.`);
         });
       }
 
