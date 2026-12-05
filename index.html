@@ -329,7 +329,7 @@
               Lightroom / Camera Raw
             </span>
           </div>
-          <p class="text-[11px] text-lab-muted truncate">35mm Film Stock &amp; Darkroom Preset Designer · V7.4 Export & Metadata · V7.3 Colour Management · V7.2 Performance Engine · Photo Library · XMP Exporter</p>
+          <p class="text-[11px] text-lab-muted truncate">35mm Film Stock &amp; Darkroom Preset Designer · V8.8 Reference Comparison · European 35mm Colour Match · XMP Exporter</p>
         </div>
       </div>
 
@@ -810,7 +810,7 @@
               <div class="flex justify-between text-[9px] text-lab-muted"><span>Highlight energy</span><span id="refMetricHalation">—</span></div><div class="h-1.5 rounded-full bg-lab-panel overflow-hidden"><div id="refMetricHalationBar" class="h-full rounded-full bg-lab-accent" style="width:0%"></div></div>
             </div>
             <div class="rounded-lg border border-lab-accent/30 bg-lab-panel/70 p-2.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Active Reference Profile</span><span class="text-[9px] font-mono text-lab-muted">V8.7 · COLOUR CALIBRATION</span></div>
+              <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Active Reference Profile</span><span class="text-[9px] font-mono text-lab-muted">V9.1 · SUBJECT COLOUR PROTECTION</span></div>
               <div class="text-xs font-semibold text-lab-ink">European 35mm · Warm Street & Lifestyle</div>
               <p class="text-[10px] leading-relaxed text-lab-muted">Creamy golden highlights · green-cyan shadow bias · natural muted greens · soft cyan blues · restrained saturation · organic fine-to-medium grain.</p>
               <div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded bg-lab-bg text-[9px] text-lab-muted">Warm highlights</span><span class="px-1.5 py-0.5 rounded bg-lab-bg text-[9px] text-lab-muted">Deep green shadows</span><span class="px-1.5 py-0.5 rounded bg-lab-bg text-[9px] text-lab-muted">Creamy whites</span><span class="px-1.5 py-0.5 rounded bg-lab-bg text-[9px] text-lab-muted">Analog grain</span></div>
@@ -825,9 +825,30 @@
                 <label class="block text-[10px] text-lab-muted">Colour intensity <span id="calColourValue" class="float-right font-mono">0</span><input id="calColour" type="range" min="-30" max="30" value="0" class="lab-slider w-full" /></label>
                 <label class="block text-[10px] text-lab-muted sm:col-span-2">Film grain <span id="calGrainValue" class="float-right font-mono">0</span><input id="calGrain" type="range" min="-30" max="30" value="0" class="lab-slider w-full" /></label>
               </div>
+              <div class="border-t border-lab-line pt-2 space-y-2">
+                <div class="text-[9px] font-mono uppercase tracking-widest text-lab-accent">Colour-range protection</div>
+                <p class="text-[9px] text-lab-muted">Reduce how strongly the film recipe changes selected colour families. These are hue-range safeguards, not AI object masks or guaranteed semantic detection.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2">
+                  <label class="block text-[10px] text-lab-muted">Skin / warm tones <span id="protectSkinValue" class="float-right font-mono">50%</span><input id="protectSkin" type="range" min="0" max="100" value="50" class="lab-slider w-full" /></label>
+                  <label class="block text-[10px] text-lab-muted">Sky / blue tones <span id="protectSkyValue" class="float-right font-mono">45%</span><input id="protectSky" type="range" min="0" max="100" value="45" class="lab-slider w-full" /></label>
+                  <label class="block text-[10px] text-lab-muted sm:col-span-2">Greens / foliage <span id="protectGreenValue" class="float-right font-mono">35%</span><input id="protectGreen" type="range" min="0" max="100" value="35" class="lab-slider w-full" /></label>
+                </div>
+              </div>
               <div id="referenceCalibrationStatus" class="text-[9px] text-lab-muted">Load reference photos to enable calibration.</div>
             </div>
-            <p id="referenceAnalysisNote" class="text-[9px] leading-relaxed text-lab-muted">Reference matching analyses tonal distribution, colour balance, texture and highlight structure. Grain and halation are visual estimates, not reliable recovery of the original capture settings.</p><p class="text-[10px] leading-relaxed text-amber-300/90">V8.7 adds manual calibration controls to image-derived tonal analysis with the European 35mm colour profile. It adapts exposure from each reference but applies a consistent warm-highlight / green-cyan-shadow character. It is a reproducible style estimate, not recovery of the original film stock or camera settings.</p>
+            <div id="referenceComparisonLab" class="rounded-lg border border-lab-accent/30 bg-lab-bg/80 p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V8.8 · Reference Comparison Lab</span><span id="comparisonStatus" class="text-[9px] text-lab-muted">Waiting for reference</span></div>
+              <p class="text-[9px] leading-relaxed text-lab-muted">Compare your reference, the untouched original and the current edited result side by side. This is a visual comparison, not a claim of pixel-identical matching.</p>
+              <div class="flex flex-wrap gap-2"><button id="loadCompareReferenceBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-lab-panel border border-lab-line text-lab-ink">Load comparison reference</button><button id="refreshComparisonBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-lab-accent text-white">Refresh comparison</button><button id="downloadComparisonReportBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[10px] font-semibold bg-lab-panel border border-lab-line text-lab-ink">Save comparison report</button></div>
+              <input id="comparisonReferenceInput" type="file" accept="image/*" class="hidden" />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="space-y-1"><div class="text-[9px] uppercase text-lab-muted">Reference</div><canvas id="comparisonReferenceCanvas" width="480" height="320" class="w-full rounded-lg border border-lab-line bg-lab-panel"></canvas></div>
+                <div class="space-y-1"><div class="text-[9px] uppercase text-lab-muted">Original</div><canvas id="comparisonOriginalCanvas" width="480" height="320" class="w-full rounded-lg border border-lab-line bg-lab-panel"></canvas></div>
+                <div class="space-y-1"><div class="text-[9px] uppercase text-lab-muted">Edited result</div><canvas id="comparisonResultCanvas" width="480" height="320" class="w-full rounded-lg border border-lab-line bg-lab-panel"></canvas></div>
+              </div>
+              <div id="comparisonMetrics" class="text-[9px] leading-relaxed text-lab-muted">Load a reference and an original photo, then refresh to capture the comparison.</div>
+            </div>
+            <p id="referenceAnalysisNote" class="text-[9px] leading-relaxed text-lab-muted">Reference matching analyses tonal distribution, colour balance, texture and highlight structure. Channel percentiles and shadow/midtone/highlight chroma are analysed separately. Grain and halation remain visual estimates, not reliable recovery of original capture settings.</p><p class="text-[10px] leading-relaxed text-amber-300/90">V9.1 adds colour-range protection controls on top of V9.0 channel-percentile, regional-chroma and shadow/highlight diagnostics; V8.9 target-scene adaptation and comparison tools remain and retains manual calibration controls to image-derived tonal analysis with the European 35mm colour profile. It adapts exposure from each reference but applies a consistent warm-highlight / green-cyan-shadow character. It is a reproducible style estimate, not recovery of the original film stock or camera settings.</p>
           </div>
         </div>
 
@@ -5241,6 +5262,25 @@ ${curveNodes}
         const p50 = percentile(lumSamples, 0.5);
         const p80 = percentile(lumSamples, 0.8);
         const p95 = percentile(lumSamples, 0.95);
+        // V9.0 perceptual diagnostics: channel quantiles and chroma distribution.
+        // These describe the rendered reference pixels; they are not camera/film metadata.
+        const rp10 = percentile(rSamples, 0.10), rp50 = percentile(rSamples, 0.50), rp90 = percentile(rSamples, 0.90);
+        const gp10 = percentile(gSamples, 0.10), gp50 = percentile(gSamples, 0.50), gp90 = percentile(gSamples, 0.90);
+        const bp10 = percentile(bSamples, 0.10), bp50 = percentile(bSamples, 0.50), bp90 = percentile(bSamples, 0.90);
+        const chromaLow = [], chromaMid = [], chromaHigh = [];
+        for (let i = 0; i < pixelCount; i++) {
+          const lum = lumSamples[i], rr = rSamples[i], gg = gSamples[i], bb = bSamples[i];
+          const chroma = Math.max(rr,gg,bb) - Math.min(rr,gg,bb);
+          if (lum < 0.30) chromaLow.push(chroma); else if (lum > 0.70) chromaHigh.push(chroma); else chromaMid.push(chroma);
+        }
+        const avg = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : 0;
+        const perceptualMetrics = {
+          channelQuantiles: { r:[rp10,rp50,rp90], g:[gp10,gp50,gp90], b:[bp10,bp50,bp90] },
+          regionalChroma: { shadows:avg(chromaLow), midtones:avg(chromaMid), highlights:avg(chromaHigh) },
+          colourCast: { shadowRG:Number((shColorCount ? (shR-shG)/(shColorCount*255) : 0).toFixed(4)),
+            shadowGB:Number((shColorCount ? (shG-shB)/(shColorCount*255) : 0).toFixed(4)),
+            highlightRB:Number((hiColorCount ? (hiR-hiB)/(hiColorCount*255) : 0).toFixed(4)) }
+        };
 
         const clampPt = (v, minV = 0.03, maxV = 0.97) => Number(Math.min(maxV, Math.max(minV, v)).toFixed(3));
         const rgbCurve = [
@@ -5288,6 +5328,7 @@ ${curveNodes}
           skinLike: Number((skinLikeRatio * 100).toFixed(1)),
           edgeDetail: Number(Math.min(100, Math.max(0, avgDiff * 1100)).toFixed(1)),
           meanRGB: { r: Number(meanR.toFixed(1)), g: Number(meanG.toFixed(1)), b: Number(meanB.toFixed(1)) },
+          perceptual: perceptualMetrics,
           shadowDepth: Number(Math.max(0, Math.min(100, (1 - avgShadowL) * 100)).toFixed(1)),
           suggestedV3
         };
@@ -5416,6 +5457,15 @@ ${curveNodes}
           const values = analyses.map((a) => Number(a.referenceMetrics?.[key])).filter(Number.isFinite);
           if (values.length) referenceMetrics[key] = values.reduce((a,b) => a+b, 0) / values.length;
         });
+        const perceptualSources = analyses.map(a => a.referenceMetrics?.perceptual).filter(Boolean);
+        if (perceptualSources.length) {
+          const meanPath = path => perceptualSources.reduce((sum, item) => sum + path(item), 0) / perceptualSources.length;
+          referenceMetrics.perceptual = {
+            regionalChroma: { shadows:meanPath(x=>x.regionalChroma?.shadows||0), midtones:meanPath(x=>x.regionalChroma?.midtones||0), highlights:meanPath(x=>x.regionalChroma?.highlights||0) },
+            colourCast: { shadowRG:meanPath(x=>x.colourCast?.shadowRG||0), shadowGB:meanPath(x=>x.colourCast?.shadowGB||0), highlightRB:meanPath(x=>x.colourCast?.highlightRB||0) },
+            channelQuantiles: { r:[0,1,2].map(i=>meanPath(x=>x.channelQuantiles?.r?.[i]||0)), g:[0,1,2].map(i=>meanPath(x=>x.channelQuantiles?.g?.[i]||0)), b:[0,1,2].map(i=>meanPath(x=>x.channelQuantiles?.b?.[i]||0)) }
+          };
+        }
         referenceMetrics.suggestedV3 = Object.fromEntries(V3_FILM_SLIDERS.map((spec) => [spec.key, avgParams[spec.key]]));
         const combinedLook = {
           name: `Match · ${combinedLabel}`.slice(0, 60),
@@ -5529,6 +5579,100 @@ ${curveNodes}
         if (note) note.textContent = `Tonal percentiles P05 ${Number(metrics.p05 ?? 0).toFixed(2)} · P50 ${Number(metrics.p50 ?? 0.5).toFixed(2)} · P95 ${Number(metrics.p95 ?? 1).toFixed(2)} · clipped highlights ${Number(metrics.clippedHighlights || 0).toFixed(2)}%. *Skin-tone pixels are a broad colour-range estimate, not face detection. White balance, detail, grain and halation are visual estimates, not recovered capture metadata.`;
       }
 
+      function drawComparisonImage(canvasId, sourceCanvasOrImage) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas || !sourceCanvasOrImage) return false;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const sw = sourceCanvasOrImage.width || sourceCanvasOrImage.naturalWidth;
+        const sh = sourceCanvasOrImage.height || sourceCanvasOrImage.naturalHeight;
+        if (!sw || !sh) return false;
+        const scale = Math.min(w / sw, h / sh);
+        const dw = sw * scale, dh = sh * scale;
+        ctx.fillStyle = '#171717'; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(sourceCanvasOrImage, (w-dw)/2, (h-dh)/2, dw, dh);
+        return true;
+      }
+
+      function comparisonCanvasStats(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return null;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let r=0,g=0,b=0,l=0,n=0;
+        for (let i=0;i<data.length;i+=16) { r+=data[i]; g+=data[i+1]; b+=data[i+2]; l+=0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2]; n++; }
+        return n ? {r:r/n,g:g/n,b:b/n,l:l/n} : null;
+      }
+
+      function refreshReferenceComparison() {
+        const ref = window.__aomsamutCompareReferenceImage;
+        const original = document.getElementById('originalCanvas');
+        const result = document.getElementById('previewCanvas');
+        const status = document.getElementById('comparisonStatus');
+        if (!ref) { if(status) status.textContent='Load a comparison reference first'; showToast('Load a comparison reference first.'); return; }
+        if (!original || !original.width || !result || !result.width) { if(status) status.textContent='Load an original photo first'; showToast('Load an original photo before comparing.'); return; }
+        drawComparisonImage('comparisonReferenceCanvas', ref);
+        drawComparisonImage('comparisonOriginalCanvas', original);
+        drawComparisonImage('comparisonResultCanvas', result);
+        const a=comparisonCanvasStats('comparisonReferenceCanvas'), b=comparisonCanvasStats('comparisonResultCanvas');
+        const metrics=document.getElementById('comparisonMetrics');
+        if (a && b && metrics) {
+          const fmt=v=>Math.round(v);
+          metrics.textContent=`Sampled average RGB · Reference ${fmt(a.r)}, ${fmt(a.g)}, ${fmt(a.b)} · Result ${fmt(b.r)}, ${fmt(b.g)}, ${fmt(b.b)}. Average luminance · Reference ${fmt(a.l)} · Result ${fmt(b.l)}. These coarse image-wide statistics are diagnostic only; different scenes and lighting prevent them from proving a perceptual match.`;
+        }
+        if(status) status.textContent='Comparison refreshed';
+      }
+
+      function downloadReferenceComparisonReport() {
+        const ref=window.__aomsamutCompareReferenceImage;
+        const original=document.getElementById('originalCanvas');
+        const result=document.getElementById('previewCanvas');
+        if(!ref || !original?.width || !result?.width) { showToast('Load reference and original photos, then refresh comparison.'); return; }
+        const report={tool:'AOMSAMUT XMP STUDIO',version:'V9.1',createdAt:new Date().toISOString(),profile:'European 35mm Colour Match',reference:{width:ref.naturalWidth||ref.width,height:ref.naturalHeight||ref.height},original:{width:original.width,height:original.height},result:{width:result.width,height:result.height},sampledStats:{reference:comparisonCanvasStats('comparisonReferenceCanvas'),result:comparisonCanvasStats('comparisonResultCanvas')},limitations:'Image-wide RGB/luminance averages are diagnostic only and do not establish perceptual or pixel-identical matching.'};
+        const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='AOMSAMUT_V9_1_Colour_Protection_Report.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+      }
+
+      // V9.1: perceptual colour diagnostics and colour-range protection for the reference recipe conservatively to the target photo.
+      // This corrects broad exposure/tonal mismatches without forcing different scenes
+      // to share identical average RGB values.
+      function adaptReferenceLookToTarget(look, targetImage) {
+        if (!look || !targetImage) return look;
+        let target;
+        try { target = analyzeSingleReferenceImage(targetImage, 'Target photo'); }
+        catch (err) { console.warn('Adaptive target analysis unavailable:', err); return look; }
+        if (!target?.referenceMetrics) return look;
+        const out = { ...look, params: { ...look.params }, hsl: cloneData(look.hsl), curves: cloneData(look.curves) };
+        const m = target.referenceMetrics;
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        const add = (key, delta, lo=-100, hi=100) => { out.params[key] = clamp(Number(out.params[key] ?? 0) + delta, lo, hi); };
+        // Exposure normalization is deliberately partial and capped; low/high-key scenes remain low/high-key.
+        const midExposureCorrection = (m.p50 < 0.18 || m.p50 > 0.82) ? 0 : clamp((0.46 - (m.p50 || 0.46)) * 1.15, -0.35, 0.35);
+        add('Exposure2012', midExposureCorrection, -5, 5);
+        // Preserve highlight detail when the target already contains clipped whites.
+        const clip = Number(m.clippedHighlights || 0);
+        if (clip > 1.5) {
+          const protect = clamp((clip - 1.5) * 0.65, 0, 12);
+          add('Highlights2012', -protect);
+          add('Whites2012', -protect * 0.45);
+        }
+        // Avoid crushing naturally dark target scenes; only intervene at the extreme lower tail.
+        if (Number(m.p05 || 0) < 0.035) add('Shadows2012', 4, -100, 100);
+        // Modest contrast adaptation based on spread, not scene-wide colour matching.
+        const spread = Number(m.tonalRange || 0) / 100;
+        const contrastCorrection = clamp((0.58 - spread) * 10, -3.5, 3.5);
+        add('Contrast2012', contrastCorrection);
+        out.params = normalizeParams(out.params);
+        out.targetAdaptation = {
+          exposureEV: Number(midExposureCorrection.toFixed(2)),
+          highlightProtection: Number(Math.max(0, clip > 1.5 ? clamp((clip - 1.5) * 0.65, 0, 12) : 0).toFixed(1)),
+          contrastAdjustment: Number(contrastCorrection.toFixed(1)),
+          targetMetrics: { medianLuminance: m.p50, p05: m.p05, p95: m.p95, clippedHighlightsPercent: clip, tonalRange: m.tonalRange },
+          note: 'Conservative target-scene adaptation; not pixel matching or recovery of original film/camera settings.'
+        };
+        return out;
+      }
+
       function applyReferenceLookFromFiles(files) {
         const list = Array.from(files || []).slice(0, 5);
         if (!list.length) return;
@@ -5537,6 +5681,7 @@ ${curveNodes}
         Promise.all(
           list.map((file) => new Promise((resolve) => {
             loadImageFromFile(file, (img) => {
+              if (!window.__aomsamutCompareReferenceImage) window.__aomsamutCompareReferenceImage = img;
               const cleanLabel = file.name.replace(/\.[^/.]+$/, '').trim() || 'Reference';
               resolve(analyzeSingleReferenceImage(img, cleanLabel));
             });
@@ -5545,8 +5690,10 @@ ${curveNodes}
           const valid = analyses.filter(Boolean);
           if (!valid.length) return;
           const combined = combineReferenceLooks(valid);
+          const targetCanvas = document.getElementById('originalCanvas');
+          const adaptiveLook = targetCanvas && targetCanvas.width ? adaptReferenceLookToTarget(combined, targetCanvas) : combined;
           renderReferenceAnalysis(combined.referenceMetrics, combined.referenceCount || valid.length);
-          state.lastMatchedFull = combined;
+          state.lastMatchedFull = adaptiveLook;
           ['calWarmth','calShadow','calContrast','calColour','calGrain'].forEach(id => { const el=document.getElementById(id); if(el) el.value='0'; });
           state.matchStrength = 100;
           const strengthSlider = document.getElementById('matchStrengthSlider');
@@ -5557,20 +5704,20 @@ ${curveNodes}
           if (statusEl) statusEl.textContent = combined.name;
 
           state.activePresetId = `matched_${Date.now()}`;
-          state.baseSnapshot = normalizeParams(combined.params);
-          state.baseHsl = normalizeHsl(combined.hsl);
-          state.baseCurves = cloneData(combined.curves);
-          state.baseMonochrome = combined.monochrome;
+          state.baseSnapshot = normalizeParams(adaptiveLook.params);
+          state.baseHsl = normalizeHsl(adaptiveLook.hsl);
+          state.baseCurves = cloneData(adaptiveLook.curves);
+          state.baseMonochrome = adaptiveLook.monochrome;
 
-          const scaled = scaleMatchedLookByStrength(combined, state.matchStrength, state.matchMode);
+          const scaled = scaleMatchedLookByStrength(adaptiveLook, state.matchStrength, state.matchMode);
           applyScaledMatchedLookToState(scaled);
-          showToast(`Applied European 35mm colour profile using ${valid.length} reference photo${valid.length === 1 ? '' : 's'}.`);
+          showToast(`Applied adaptive European 35mm colour match using ${valid.length} reference photo${valid.length === 1 ? '' : 's'}.`);
         });
       }
 
       function getReferenceCalibrationValues() {
         const read = (id) => Number(document.getElementById(id)?.value || 0);
-        return { warmth: read('calWarmth'), shadow: read('calShadow'), contrast: read('calContrast'), colour: read('calColour'), grain: read('calGrain') };
+        return { warmth: read('calWarmth'), shadow: read('calShadow'), contrast: read('calContrast'), colour: read('calColour'), grain: read('calGrain'), protectSkin: Number(document.getElementById('protectSkin')?.value ?? 50), protectSky: Number(document.getElementById('protectSky')?.value ?? 45), protectGreen: Number(document.getElementById('protectGreen')?.value ?? 35) };
       }
 
       function buildCalibratedReferenceLook() {
@@ -5589,6 +5736,18 @@ ${curveNodes}
         add('Vibrance', c.colour * 0.65);
         add('GrainAmount', c.grain);
         add('V3GrainFine', c.grain * 0.55, 0, 100);
+        // V9.1: reduce recipe influence on selected hue families. This is a colour-range
+        // safeguard (HSL recipe attenuation), not semantic skin/sky/foliage segmentation.
+        const attenuate = (obj, channel, protection, fields=['hue','sat','lum']) => {
+          if (!obj || !obj[channel]) return;
+          const factor = 1 - Math.max(0, Math.min(100, protection)) / 100;
+          fields.forEach(field => { if (Number.isFinite(Number(obj[channel][field]))) obj[channel][field] = Number(obj[channel][field]) * factor; });
+        };
+        attenuate(out.hsl, 'orange', c.protectSkin);
+        attenuate(out.hsl, 'yellow', c.protectSkin * 0.75);
+        attenuate(out.hsl, 'aqua', c.protectSky);
+        attenuate(out.hsl, 'blue', c.protectSky);
+        attenuate(out.hsl, 'green', c.protectGreen);
         out.params = normalizeParams(out.params);
         out.calibration = c;
         return out;
@@ -5602,8 +5761,8 @@ ${curveNodes}
         }
         if (pushUndo) pushUndoState();
         const c = getReferenceCalibrationValues();
-        Object.entries({ warmth:'calWarmthValue', shadow:'calShadowValue', contrast:'calContrastValue', colour:'calColourValue', grain:'calGrainValue' }).forEach(([key,id]) => {
-          const el = document.getElementById(id); if (el) el.textContent = `${c[key] > 0 ? '+' : ''}${c[key]}`;
+        Object.entries({ warmth:'calWarmthValue', shadow:'calShadowValue', contrast:'calContrastValue', colour:'calColourValue', grain:'calGrainValue', protectSkin:'protectSkinValue', protectSky:'protectSkyValue', protectGreen:'protectGreenValue' }).forEach(([key,id]) => {
+          const el = document.getElementById(id); if (el) el.textContent = key.startsWith('protect') ? `${Math.round(c[key])}%` : `${c[key] > 0 ? '+' : ''}${c[key]}`;
         });
         const calibrated = buildCalibratedReferenceLook();
         const scaled = scaleMatchedLookByStrength(calibrated, state.matchStrength, state.matchMode);
@@ -6238,6 +6397,12 @@ ${curveNodes}
         document.getElementById('exportBatchJpgBtn')?.addEventListener('click', exportBatchGradedJpgsZip);
         document.getElementById('exportZipBtn')?.addEventListener('click', exportPresetPackZip);
 
+        const compareInput=document.getElementById('comparisonReferenceInput');
+        document.getElementById('loadCompareReferenceBtn')?.addEventListener('click',()=>{ if(compareInput){compareInput.value='';compareInput.click();} });
+        compareInput?.addEventListener('change',e=>{ const file=e.target.files?.[0]; if(!file)return; loadImageFromFile(file,img=>{window.__aomsamutCompareReferenceImage=img; const status=document.getElementById('comparisonStatus'); if(status)status.textContent=file.name; refreshReferenceComparison();}); });
+        document.getElementById('refreshComparisonBtn')?.addEventListener('click',refreshReferenceComparison);
+        document.getElementById('downloadComparisonReportBtn')?.addEventListener('click',downloadReferenceComparisonReport);
+
         const matchLookInput = document.getElementById('matchLookPhotoInput');
         document.getElementById('matchLookBtn')?.addEventListener('click', () => {
           if (matchLookInput) {
@@ -6278,13 +6443,14 @@ ${curveNodes}
           });
         }
 
-        ['calWarmth','calShadow','calContrast','calColour','calGrain'].forEach((id) => {
+        ['calWarmth','calShadow','calContrast','calColour','calGrain','protectSkin','protectSky','protectGreen'].forEach((id) => {
           const slider = document.getElementById(id);
           slider?.addEventListener('pointerdown', () => { if (state.lastMatchedFull) pushUndoState(); });
           slider?.addEventListener('input', () => applyReferenceCalibration(false));
         });
         document.getElementById('resetReferenceCalibrationBtn')?.addEventListener('click', () => {
           ['calWarmth','calShadow','calContrast','calColour','calGrain'].forEach(id => { const el=document.getElementById(id); if(el) el.value='0'; });
+          [['protectSkin',50],['protectSky',45],['protectGreen',35]].forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=String(v);});
           applyReferenceCalibration(true);
         });
 
