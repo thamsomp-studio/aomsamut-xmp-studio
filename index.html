@@ -323,7 +323,174 @@
     @media (min-width: 768px) {
       #filmLibrary #mobileLibraryToggle { display: none !important; }
     }
-  </style>
+  
+    /* V12.3 MOBILE REPAIR — final phone rules override legacy layout patches. */
+    @media (max-width: 767px) {
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: hidden !important;
+        -webkit-text-size-adjust: 100%;
+      }
+      body { font-size: 14px; }
+      header { padding: 12px !important; }
+      header > div {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+      }
+      header > div > div:first-child {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+      }
+      header h1, header .text-xl, header .text-2xl {
+        font-size: 17px !important;
+        line-height: 1.2 !important;
+      }
+      header > div > div:last-child {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        gap: 7px !important;
+        padding: 2px 1px 7px !important;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+      }
+      header > div > div:last-child > button {
+        flex: 0 0 auto !important;
+        min-height: 40px !important;
+        padding: 9px 12px !important;
+        white-space: nowrap !important;
+      }
+
+      main {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 10px !important;
+        margin: 0 !important;
+        overflow-x: clip !important;
+      }
+      main > aside, main > section {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+      }
+      main > aside > *, main > section > *,
+      main .rounded-xl, main .rounded-2xl,
+      main .panel, main .card {
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
+      main .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      main .grid.grid-cols-1,
+      main .grid:has(> .col-span-full:only-child) {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      main .flex:not(header > div):not(header > div > div:last-child) {
+        min-width: 0 !important;
+        flex-wrap: wrap !important;
+      }
+      main input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+      main select, main textarea {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 42px !important;
+        font-size: 16px !important;
+      }
+      main button, main [role="button"] {
+        min-height: 40px;
+        max-width: 100%;
+        touch-action: manipulation;
+      }
+      main input[type="range"] {
+        min-height: 34px !important;
+        width: 100% !important;
+        touch-action: pan-y;
+      }
+      main label { line-height: 1.35 !important; }
+      main .text-\[9px\], main .text-\[10px\] { font-size: 11px !important; }
+
+      /* Preview uses the content width plus its 10px side gutters; no 100vw
+         min-width that can create a hidden horizontal scroll area on iOS. */
+      #dropStage {
+        display: block !important;
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        width: calc(100% + 20px) !important;
+        min-width: 0 !important;
+        max-width: calc(100% + 20px) !important;
+        margin: 0 -10px !important;
+        padding: 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-radius: 0 !important;
+        aspect-ratio: 4 / 3 !important;
+        overflow: hidden !important;
+      }
+      #dropStage canvas {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+      }
+      #dropStage #beforeClipLayer { width: 100% !important; max-width: none !important; }
+      #dropStage #sceneMetaLabel { max-width: 62% !important; }
+
+      #batchStripContainer, #presetTagFilterBar {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      #batchStripContainer > *, #presetTagFilterBar > * { flex: 0 0 auto !important; }
+      #filmLibrary { width: 100% !important; min-width: 0 !important; }
+      #filmFrameLab, #filmFrameLab * { min-width: 0 !important; max-width: 100% !important; }
+      #filmFrameLab .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      #hslChannelTabs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      #hslChannelTabs button { min-width: 0 !important; padding: 8px 4px !important; }
+      #toneCurveCanvas, #histogramCanvas { display: block; width: 100% !important; max-width: 100% !important; height: auto; }
+      #xmpCodeOutput { display: block; width: 100% !important; max-width: 100% !important; overflow-x: auto !important; white-space: pre !important; }
+      #v118WipeStage { width: 100% !important; max-width: 100% !important; touch-action: pan-y; }
+      #v118WipeRange, #v118ZoomRange { min-height: 40px !important; }
+      #activePresetTitle, #activePresetDesc, #activePresetFolderPill {
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-wrap: anywhere !important;
+      }
+    }
+
+    @media (max-width: 380px) {
+      main { padding: 8px !important; }
+      main .grid { grid-template-columns: minmax(0, 1fr) !important; }
+      #dropStage { width: calc(100% + 16px) !important; max-width: calc(100% + 16px) !important; margin-left: -8px !important; margin-right: -8px !important; }
+      header > div > div:last-child > button { padding-left: 10px !important; padding-right: 10px !important; }
+    }
+
+</style>
 </head>
 <body class="bg-lab-bg text-lab-ink font-sans antialiased selection:bg-lab-accent selection:text-white min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
   <!-- Top Darkroom Header -->
@@ -7054,7 +7221,7 @@ ${curveNodes}
         const original=document.getElementById('originalCanvas');
         const result=document.getElementById('previewCanvas');
         if(!ref || !original?.width || !result?.width) { showToast('Load reference and original photos, then refresh comparison.'); return; }
-        const report={tool:'AOMSAMUT XMP STUDIO',version:'V12.2',createdAt:new Date().toISOString(),profile:'European 35mm Colour Match',reference:{width:ref.naturalWidth||ref.width,height:ref.naturalHeight||ref.height},original:{width:original.width,height:original.height},result:{width:result.width,height:result.height},sampledStats:{reference:comparisonCanvasStats('comparisonReferenceCanvas'),result:comparisonCanvasStats('comparisonResultCanvas')},limitations:'Image-wide RGB/luminance averages are diagnostic only and do not establish perceptual or pixel-identical matching.'};
+        const report={tool:'AOMSAMUT XMP STUDIO',version:'V12.3',createdAt:new Date().toISOString(),profile:'European 35mm Colour Match',reference:{width:ref.naturalWidth||ref.width,height:ref.naturalHeight||ref.height},original:{width:original.width,height:original.height},result:{width:result.width,height:result.height},sampledStats:{reference:comparisonCanvasStats('comparisonReferenceCanvas'),result:comparisonCanvasStats('comparisonResultCanvas')},limitations:'Image-wide RGB/luminance averages are diagnostic only and do not establish perceptual or pixel-identical matching.'};
         const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='AOMSAMUT_V9_8_Comparison_Report.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
       }
 
