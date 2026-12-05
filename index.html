@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- AOMSAMUT XMP STUDIO V7.9 Match Look & Adobe XMP Professional · based on V7.7.1 -->
+<!-- AOMSAMUT XMP STUDIO V8.7 Adobe Interoperability & Validation · based on V7.7.1 -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOMSAMUT XMP STUDIO V7.9 Match Look & Adobe XMP Professional</title>
+  <title>AOMSAMUT XMP STUDIO V8.7 Adobe Interoperability & Validation</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -456,7 +456,29 @@
           <span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Saved Custom Presets</span>
           <span id="customCountBadge" class="text-[10px] font-mono text-lab-muted">0</span>
         </div>
+        <div id="customCollectionBar" class="flex flex-wrap gap-1" aria-label="Custom preset smart collections">
+          <button type="button" data-custom-collection="all" class="custom-collection-btn rounded-lg border border-lab-accent/40 bg-lab-card px-2 py-1 text-[10px] text-lab-accent">All custom</button>
+          <button type="button" data-custom-collection="mono" class="custom-collection-btn rounded-lg border border-lab-line px-2 py-1 text-[10px] text-lab-muted">B&amp;W</button>
+          <button type="button" data-custom-collection="warm" class="custom-collection-btn rounded-lg border border-lab-line px-2 py-1 text-[10px] text-lab-muted">Warm</button>
+          <button type="button" data-custom-collection="cool" class="custom-collection-btn rounded-lg border border-lab-line px-2 py-1 text-[10px] text-lab-muted">Cool</button>
+          <button type="button" data-custom-collection="tagged" class="custom-collection-btn rounded-lg border border-lab-line px-2 py-1 text-[10px] text-lab-muted">Tagged</button>
+        </div>
+        <div id="customGroupCollections" class="flex flex-wrap gap-1"></div>
         <div id="customPresetList" class="grid grid-cols-1 gap-1.5"></div>
+        <details id="presetManagerPanel" class="rounded-xl border border-lab-line bg-lab-bg p-2 space-y-2">
+          <summary class="cursor-pointer text-[10px] font-mono uppercase tracking-wider text-lab-muted">Preset Library Manager · Smart Collections</summary>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="presetSelectAllBtn" class="rounded-lg border border-lab-line px-2 py-1 text-[10px]">Select all</button>
+            <button type="button" id="presetDeleteSelectedBtn" class="rounded-lg border border-red-400/40 px-2 py-1 text-[10px] text-red-300">Delete selected</button>
+            <button type="button" id="presetEditSelectedBtn" class="rounded-lg border border-lab-accent/40 px-2 py-1 text-[10px]">Edit selected</button>
+            <button type="button" id="presetFindDuplicatesBtn" class="rounded-lg border border-lab-line px-2 py-1 text-[10px]">Find duplicates</button>
+            <button type="button" id="presetBackupJsonBtn" class="rounded-lg border border-lab-line px-2 py-1 text-[10px]">Backup library</button>
+            <button type="button" id="presetImportJsonBtn" class="rounded-lg border border-lab-line px-2 py-1 text-[10px]">Import backup</button>
+            <input id="presetImportJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+          <div id="presetManagerList" class="max-h-52 overflow-y-auto space-y-1"></div>
+          <p id="presetManagerStatus" class="text-[10px] text-lab-muted">Edit custom preset names, groups, descriptions and tags. Image adjustments remain unchanged; built-in film stocks are protected.</p>
+        </details>
       </div>
 
       <!-- Starters Section -->
@@ -658,6 +680,12 @@
         <div id="xmpCompatibilityReport" class="rounded-xl border border-lab-line bg-lab-bg/70 p-3 space-y-2" aria-live="polite">
           <div class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">XMP compatibility check</div>
           <p class="text-[11px] text-lab-muted">Checking exported settings…</p>
+          <div class="mt-2 flex flex-wrap items-center gap-2">
+            <button id="xmpRoundTripTestBtn" type="button" class="px-3 py-2 rounded-lg text-[10px] font-semibold bg-lab-accent text-white hover:bg-lab-accentHover">Run XMP round-trip test</button>
+            <button id="xmpAuditDownloadBtn" type="button" class="px-3 py-2 rounded-lg text-[10px] font-semibold bg-lab-panel text-lab-ink border border-lab-line">Download audit</button>
+            <span class="text-[9px] text-lab-muted">Studio round-trip and field-mapping audit. Adobe app validation is separate.</span>
+          </div>
+          <div id="xmpRoundTripTestResult" class="hidden rounded-lg border border-lab-line bg-lab-panel p-2 text-[10px]" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -781,7 +809,25 @@
               <div class="flex justify-between text-[9px] text-lab-muted"><span>Texture / grain estimate</span><span id="refMetricTexture">—</span></div><div class="h-1.5 rounded-full bg-lab-panel overflow-hidden"><div id="refMetricTextureBar" class="h-full rounded-full bg-lab-accent" style="width:0%"></div></div>
               <div class="flex justify-between text-[9px] text-lab-muted"><span>Highlight energy</span><span id="refMetricHalation">—</span></div><div class="h-1.5 rounded-full bg-lab-panel overflow-hidden"><div id="refMetricHalationBar" class="h-full rounded-full bg-lab-accent" style="width:0%"></div></div>
             </div>
-            <p id="referenceAnalysisNote" class="text-[9px] leading-relaxed text-lab-muted">Reference matching analyses tonal distribution, colour balance, texture and highlight structure. Grain and halation are visual estimates, not reliable recovery of the original capture settings.</p><p class="text-[10px] leading-relaxed text-amber-300/90">Match Look creates an estimated style recipe from reference images; it does not perform pixel-by-pixel target matching. Use one reference with similar lighting for the most consistent result. Grain, halation and vignette are not guessed from scene texture or lighting.</p>
+            <div class="rounded-lg border border-lab-accent/30 bg-lab-panel/70 p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Active Reference Profile</span><span class="text-[9px] font-mono text-lab-muted">V8.7 · COLOUR CALIBRATION</span></div>
+              <div class="text-xs font-semibold text-lab-ink">European 35mm · Warm Street & Lifestyle</div>
+              <p class="text-[10px] leading-relaxed text-lab-muted">Creamy golden highlights · green-cyan shadow bias · natural muted greens · soft cyan blues · restrained saturation · organic fine-to-medium grain.</p>
+              <div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded bg-lab-bg text-[9px] text-lab-muted">Warm highlights</span><span class="px-1.5 py-0.5 rounded bg-lab-bg text-[9px] text-lab-muted">Deep green shadows</span><span class="px-1.5 py-0.5 rounded bg-lab-bg text-[9px] text-lab-muted">Creamy whites</span><span class="px-1.5 py-0.5 rounded bg-lab-bg text-[9px] text-lab-muted">Analog grain</span></div>
+            </div>
+            <div id="referenceCalibrationLab" class="rounded-lg border border-lab-line bg-lab-bg/80 p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Reference Calibration</span><button id="resetReferenceCalibrationBtn" type="button" class="text-[9px] font-mono text-lab-muted underline">Reset</button></div>
+              <p class="text-[9px] text-lab-muted">Fine-tune the reference character after analysis. These controls adjust the generated recipe, not the source photo.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2">
+                <label class="block text-[10px] text-lab-muted">Warmth <span id="calWarmthValue" class="float-right font-mono">0</span><input id="calWarmth" type="range" min="-50" max="50" value="0" class="lab-slider w-full" /></label>
+                <label class="block text-[10px] text-lab-muted">Green / cyan shadows <span id="calShadowValue" class="float-right font-mono">0</span><input id="calShadow" type="range" min="-50" max="50" value="0" class="lab-slider w-full" /></label>
+                <label class="block text-[10px] text-lab-muted">Contrast <span id="calContrastValue" class="float-right font-mono">0</span><input id="calContrast" type="range" min="-30" max="30" value="0" class="lab-slider w-full" /></label>
+                <label class="block text-[10px] text-lab-muted">Colour intensity <span id="calColourValue" class="float-right font-mono">0</span><input id="calColour" type="range" min="-30" max="30" value="0" class="lab-slider w-full" /></label>
+                <label class="block text-[10px] text-lab-muted sm:col-span-2">Film grain <span id="calGrainValue" class="float-right font-mono">0</span><input id="calGrain" type="range" min="-30" max="30" value="0" class="lab-slider w-full" /></label>
+              </div>
+              <div id="referenceCalibrationStatus" class="text-[9px] text-lab-muted">Load reference photos to enable calibration.</div>
+            </div>
+            <p id="referenceAnalysisNote" class="text-[9px] leading-relaxed text-lab-muted">Reference matching analyses tonal distribution, colour balance, texture and highlight structure. Grain and halation are visual estimates, not reliable recovery of the original capture settings.</p><p class="text-[10px] leading-relaxed text-amber-300/90">V8.7 adds manual calibration controls to image-derived tonal analysis with the European 35mm colour profile. It adapts exposure from each reference but applies a consistent warm-highlight / green-cyan-shadow character. It is a reproducible style estimate, not recovery of the original film stock or camera settings.</p>
           </div>
         </div>
 
@@ -1701,6 +1747,7 @@
         activeTag: 'all',
         favoritePresetIds: loadFavoritePresetIds(),
         searchQuery: '',
+        customCollectionFilter: 'all',
         clippingWarning: false,
         activePresetId: initialBase.id,
         baseSnapshot: normalizeParams(initialBase.params),
@@ -2107,7 +2154,7 @@
 
 
         return `<?xml version="1.0" encoding="UTF-8"?>
-<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="AOMSAMUT XMP STUDIO V7.9">
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="AOMSAMUT XMP STUDIO V8.7">
  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
   <rdf:Description rdf:about=""
     xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
@@ -2161,7 +2208,7 @@
     crs:SupportsAmount="True"
 ${hslAttrs}>
 ${curveNodes}
-   <xmp:CreatorTool>AOMSAMUT XMP STUDIO V7.9 · Match Look & Adobe XMP Professional</xmp:CreatorTool>
+   <xmp:CreatorTool>AOMSAMUT XMP STUDIO V8.7 · Match Look & Adobe XMP Professional</xmp:CreatorTool>
   </rdf:Description>
  </rdf:RDF>
 </x:xmpmeta>`;
@@ -2180,6 +2227,14 @@ ${curveNodes}
           if (desc.hasAttribute(local)) return desc.getAttribute(local);
           for (const attr of Array.from(desc.attributes || [])) {
             if (attr.localName === local) return attr.value;
+          }
+          // Adobe Develop presets store Name/Group/Description as rdf:Alt localized values.
+          const child = Array.from(desc.children || []).find(node => node.localName === local);
+          if (child) {
+            const items = Array.from(child.getElementsByTagNameNS('http://www.w3.org/1999/02/22-rdf-syntax-ns#', 'li'));
+            const preferred = items.find(item => item.getAttributeNS('http://www.w3.org/XML/1998/namespace', 'lang') === 'x-default') || items[0];
+            if (preferred) return preferred.textContent || '';
+            return child.textContent || '';
           }
           return null;
         };
@@ -2280,15 +2335,58 @@ ${curveNodes}
         };
       }
 
+      function runXmpRoundTripIntegrityTest() {
+        const resultEl = document.getElementById('xmpRoundTripTestResult');
+        if (!resultEl) return;
+        const checks = [];
+        const add = (name, ok, detail = '') => checks.push({ name, ok: Boolean(ok), detail });
+        try {
+          const original = computeEffectiveState(state);
+          const xml = buildXmpDocument(original);
+          validateXmpXml(xml);
+          const parsed = parseXmpString(xml, 'RoundTrip_Test');
+          let sliderDiffs = [];
+          ALL_SLIDERS.forEach(slider => {
+            const a = Number(original.params?.[slider.key] ?? DEFAULT_PARAMS[slider.key] ?? 0);
+            const b = Number(parsed.params?.[slider.key] ?? DEFAULT_PARAMS[slider.key] ?? 0);
+            if (Math.abs(a - b) > 0.011) sliderDiffs.push(`${slider.key}: ${a} → ${b}`);
+          });
+          add('Native slider values', sliderDiffs.length === 0, sliderDiffs.slice(0, 4).join('; '));
+          let hslDiffs = [];
+          HSL_CHANNELS.forEach(ch => ['hue','sat','lum'].forEach(k => {
+            const a = Number(original.hsl?.[ch]?.[k] ?? 0), b = Number(parsed.hsl?.[ch]?.[k] ?? 0);
+            if (Math.abs(a-b) > 0.01) hslDiffs.push(`${ch}.${k}`);
+          }));
+          add('HSL channels', hslDiffs.length === 0, hslDiffs.slice(0, 4).join(', '));
+          let curveDiffs = [];
+          ['rgb','red','green','blue'].forEach(ch => {
+            const a = original.curves?.[ch] || [], b = parsed.curves?.[ch] || [];
+            if (a.length !== b.length || a.some((pt,i) => !b[i] || Math.abs(pt.x-b[i].x) > 0.002 || Math.abs(pt.y-b[i].y) > 0.002)) curveDiffs.push(ch);
+          });
+          add('RGB tone curves', curveDiffs.length === 0, curveDiffs.join(', '));
+          const rdA = rawDevelop || {}, rdB = parsed.rawDevelop || {};
+          const rawKeys = ['exposure','temp','tint','highlights','shadows'];
+          const rawDiffs = rawKeys.filter(k => Math.abs(Number(rdA[k] || 0)-Number(rdB[k] || 0)) > 0.011);
+          add('RAW-stage private values', rawDiffs.length === 0, rawDiffs.join(', '));
+          const nsOk = xml.includes('https://aomsamut.com/ns/xmp/1.0/') && xml.includes('AOMSAMUT-FULL-RECIPE');
+          add('AOMSAMUT namespace present', nsOk);
+          const pass = checks.filter(c => c.ok).length;
+          resultEl.classList.remove('hidden');
+          resultEl.innerHTML = `<div class="font-semibold ${pass === checks.length ? 'text-emerald-400' : 'text-amber-300'}">Studio round-trip: ${pass}/${checks.length} checks passed</div><ul class="mt-1 space-y-1">${checks.map(c => `<li class="flex gap-2"><span>${c.ok ? '✓' : '✕'}</span><span><b>${escapeXml(c.name)}</b>${c.detail ? ` — ${escapeXml(c.detail)}` : ''}</span></li>`).join('')}</ul><p class="mt-2 text-lab-muted">This verifies AOMSAMUT's own XML export/import path. It does not prove that Lightroom or Camera Raw renders every setting identically; that still requires importing this preset in Adobe software.</p>`;
+        } catch (err) {
+          resultEl.classList.remove('hidden');
+          resultEl.textContent = `Test could not complete: ${err?.message || err}`;
+        }
+      }
+
+      document.addEventListener('click', (event) => {
+        if (event.target?.closest?.('#xmpRoundTripTestBtn')) runXmpRoundTripIntegrityTest();
+      });
+
       function getXmpCompatibility(eff) {
         const p = eff.params || {};
-        const mapped = [
-          'Exposure2012','Contrast2012','Highlights2012','Shadows2012','Whites2012','Blacks2012',
-          'Clarity2012','Vibrance','Saturation','GrainAmount','GrainSize','GrainFrequency',
-          'VignetteAmount','VignetteMidpoint','V5ShadowHue','V5ShadowSat','V5MidHue','V5MidSat',
-          'V5HighlightHue','V5HighlightSat'
-        ];
-        const appOnly = [
+        const active = key => Math.abs(Number(p[key] || 0)) > 0.0001;
+        const appOnlyMap = [
           ['V3Halation', 'Halation strength'], ['V3HalationThreshold', 'Halation threshold'],
           ['V3HighlightRollOff', 'Custom highlight roll-off'], ['V3HighlightWarmth', 'Highlight warmth'],
           ['V3GrainChroma', 'Chromatic grain'], ['V3GrainFine', 'Fine-grain character'],
@@ -2296,31 +2394,70 @@ ${curveNodes}
           ['V56BloomSoftness', 'Custom bloom softness'], ['V56GrainSoftness', 'Custom grain softness'],
           ['V64ToeLift', 'Film toe lift'], ['V64HighlightChroma', 'Highlight chroma compression'],
           ['V64ChannelBlend', 'Film channel interaction'], ['V64PrintDensity', 'Print density response'],
-          ['V55SkinProtect', 'Skin-tone protection'],
-          ['LumaShadows', 'Shadow luminance balance'], ['LumaMidtones', 'Midtone luminance balance'], ['LumaHighlights', 'Highlight luminance balance']
-        ].filter(([key]) => Math.abs(Number(p[key] || 0)) > 0);
-        const hasCustomHsl = Boolean(eff.hsl && HSL_CHANNELS.some(ch => ['hue','sat','lum'].some(k => Math.abs(Number(eff.hsl[ch]?.[k] || 0)) > 0)));
-        const hasCustomCurves = Boolean(eff.curves && ['rgb','red','green','blue'].some(ch => {
+          ['V55SkinProtect', 'Skin-tone protection'], ['LumaShadows', 'Shadow luminance balance'],
+          ['LumaMidtones', 'Midtone luminance balance'], ['LumaHighlights', 'Highlight luminance balance']
+        ];
+        const appOnly = appOnlyMap.filter(([key]) => active(key)).map(([,label]) => label);
+        const hslActive = Boolean(eff.hsl && HSL_CHANNELS.some(ch => ['hue','sat','lum'].some(k => Math.abs(Number(eff.hsl[ch]?.[k] || 0)) > 0.0001)));
+        const curvesActive = Boolean(eff.curves && ['rgb','red','green','blue'].some(ch => {
           const pts = eff.curves[ch] || [];
           return pts.length > 2 || pts.some(pt => Math.abs(Number(pt.x) - Number(pt.y)) > 0.002);
         }));
-        const mappedDetails = [
-          'Basic Camera Raw tone and colour settings',
-          'HSL colour adjustments and RGB tone curves',
-          'V5.5 skin-tone protection is a local rendering control and is not represented as a standard Lightroom XMP setting',
-          'Three-zone colour grading',
-          'Standard grain and post-crop vignette fields',
-          'RAW-stage exposure / highlight / shadow controls mapped to closest Adobe tonal controls (combined with existing values)'
-        ];
-        const appDetails = appOnly.map(([,label]) => label);
         const rd = rawDevelop || {};
-        if (Number(rd.temp || 0) || Number(rd.tint || 0)) appDetails.push('Relative RAW temperature/tint offsets (saved in AOMSAMUT XMP namespace; not interpreted by Adobe as Kelvin/Tint)');
-        if (Number(rd.highlights || 0) || Number(rd.shadows || 0)) appDetails.push('RAW highlight/shadow source-stage values also retained in AOMSAMUT namespace; Adobe receives a closest tonal approximation');
-        if (hasCustomHsl) mappedDetails.push('Custom HSL channel adjustments');
-        if (hasCustomCurves) mappedDetails.push('Custom RGB tone curves');
-        if (frameSettings?.enabled) appDetails.push('Film Frame Lab border (not part of Lightroom XMP)');
-        return { mappedDetails, appDetails, mappedCount: mapped.length };
+        const adobeFields = [
+          'Exposure2012','Contrast2012','Highlights2012','Shadows2012','Whites2012','Blacks2012',
+          'Clarity2012','Vibrance','Saturation','HueAdjustment*','SaturationAdjustment*',
+          'LuminanceAdjustment*','ToneCurvePV2012*'
+        ];
+        const standardCandidates = [
+          'crs:Exposure2012 / Contrast2012 / Highlights2012 / Shadows2012 / Whites2012 / Blacks2012',
+          'crs:Vibrance / Saturation / Clarity2012',
+          'crs:HueAdjustment* / SaturationAdjustment* / LuminanceAdjustment*',
+          'crs:ToneCurvePV2012 and RGB channel curve properties',
+          'crs:ColorGrade* / SplitToning* / Grain* / PostCropVignette*'
+        ];
+        const approximations = [];
+        if (Number(rd.exposure || 0) || Number(rd.shadows || 0) || Number(rd.highlights || 0) || active('LumaShadows') || active('LumaMidtones') || active('LumaHighlights')) {
+          approximations.push('RAW-stage exposure/highlights/shadows and luminance-balance controls are folded into nearby Adobe tonal values. Adobe receives the combined values, not the original independent processing stages.');
+        }
+        if (Number(rd.temp || 0) || Number(rd.tint || 0)) {
+          appOnly.push('Relative RAW temperature/tint offsets (private AOMSAMUT values; not Adobe Kelvin/Tint settings)');
+        }
+        if (Number(rd.highlights || 0) || Number(rd.shadows || 0)) {
+          appOnly.push('Original RAW-stage highlight/shadow values (retained privately; Adobe uses only the combined tonal approximation)');
+        }
+        if (frameSettings?.enabled) appOnly.push('Film Frame Lab border and edge markings (not part of the Lightroom/Camera Raw edit recipe)');
+        appOnly.push('Any active local-only pixel effects are retained only in AOMSAMUT private metadata and require the original image plus AOMSAMUT to reproduce.');
+        return {
+          standardCandidates, adobeFields, approximations, appOnly,
+          hslActive, curvesActive,
+          note: 'This is a field-presence and mapping audit based on Adobe published namespace documentation. It is not an Adobe application import/render test.'
+        };
       }
+
+      function downloadXmpCompatibilityAudit() {
+        try {
+          const eff = computeEffectiveState(state);
+          const audit = getXmpCompatibility(eff);
+          const payload = {
+            product: 'AOMSAMUT XMP STUDIO', version: '8.1', generatedAt: new Date().toISOString(),
+            preset: eff.name, audit,
+            validation: {
+              xmlWellFormed: 'Checked by the studio XML parser before export',
+              studioRoundTrip: 'Run separately using the Run XMP round-trip test button',
+              adobeImportRender: 'NOT TESTED — requires Lightroom Classic / Lightroom / Camera Raw'
+            }
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = url;
+          a.download = `${slugifyFilename(eff.name)}_XMP_Compatibility_Audit_V8_1.json`;
+          document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        } catch (err) { alert(`Could not create audit report: ${err?.message || err}`); }
+      }
+      document.addEventListener('click', event => {
+        if (event.target?.closest?.('#xmpAuditDownloadBtn')) downloadXmpCompatibilityAudit();
+      });
 
       function validateXmpXml(xml) {
         const doc = new DOMParser().parseFromString(xml, 'application/xml');
@@ -2342,11 +2479,10 @@ ${curveNodes}
         if (tag) tag.textContent = `${slugifyFilename(eff.name)}.xmp`;
         if (report) {
           const check = getXmpCompatibility(eff);
-          const mapped = check.mappedDetails.map(v => `<li class="text-[10px] text-lab-muted">✓ ${escapeXml(v)}</li>`).join('');
-          const appOnly = check.appDetails.length
-            ? check.appDetails.map(v => `<li class="text-[10px] text-lab-muted">• ${escapeXml(v)}</li>`).join('')
-            : '<li class="text-[10px] text-lab-muted">No active app-only effects detected.</li>';
-          report.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-lab-ink">Adobe XMP mapping</span><span class="text-[9px] rounded-md px-2 py-1 border border-lab-line text-lab-muted">XML preview</span></div><p class="text-[10px] text-lab-muted">These settings are written to Camera Raw XMP fields. Actual rendering can vary by Lightroom / Camera Raw version.</p><ul class="space-y-1">${mapped}</ul><div class="border-t border-lab-line pt-2"><div class="text-[10px] font-semibold text-lab-ink">Not fully transferable through standard XMP</div><ul class="space-y-1 mt-1">${appOnly}</ul></div><p class="text-[9px] text-lab-muted">V7.9 embeds all native slider values and RAW-stage offsets in a private namespace for AOMSAMUT-to-AOMSAMUT round trips. Adobe ignores these private fields; keep JSON as an additional backup. Film frame overlays and custom pixel effects are not reproduced by Lightroom from this XMP.</p>`;
+          const standard = check.standardCandidates.map(v => `<li class="text-[10px] text-lab-muted">• ${escapeXml(v)}</li>`).join('');
+          const approximate = check.approximations.length ? check.approximations.map(v => `<li class="text-[10px] text-amber-300">! ${escapeXml(v)}</li>`).join('') : '<li class="text-[10px] text-lab-muted">No active stage-combination approximations detected.</li>';
+          const privateOnly = check.appOnly.map(v => `<li class="text-[10px] text-lab-muted">• ${escapeXml(v)}</li>`).join('');
+          report.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="text-[10px] font-semibold text-lab-ink">XMP compatibility audit · V8.1</span><span class="text-[9px] rounded-md px-2 py-1 border border-lab-line text-lab-muted">Mapping review</span></div><p class="text-[10px] text-lab-muted">Adobe Camera Raw uses its documented CRS namespace. The fields below are emitted as candidate Adobe edit properties; actual recognition and rendering depend on Adobe version and profile support.</p><div><div class="text-[10px] font-semibold text-lab-ink">Adobe CRS fields emitted</div><ul class="space-y-1 mt-1">${standard}</ul></div><div class="border-t border-lab-line pt-2"><div class="text-[10px] font-semibold text-amber-300">Approximate mappings</div><ul class="space-y-1 mt-1">${approximate}</ul></div><div class="border-t border-lab-line pt-2"><div class="text-[10px] font-semibold text-lab-ink">AOMSAMUT-only / not reproduced by Adobe</div><ul class="space-y-1 mt-1">${privateOnly}</ul></div><p class="text-[9px] text-lab-muted">Private AOMSAMUT values support Studio-to-Studio recovery. Adobe applications generally ignore unknown private namespace properties. ${escapeXml(check.note)}</p>`;
         }
       }
 
@@ -4151,6 +4287,15 @@ ${curveNodes}
 
       function presetMatchesFilter(preset) {
         if (state.activeTab === 'favorites' && !state.favoritePresetIds.includes(preset.id)) return false;
+        if (preset.category === 'custom') {
+          const collection = state.customCollectionFilter || 'all';
+          const tagsForCollection = Array.isArray(preset.tags) ? preset.tags : [];
+          if (collection === 'mono' && !preset.monochrome && !tagsForCollection.includes('bw')) return false;
+          if (collection === 'warm' && !tagsForCollection.includes('warm')) return false;
+          if (collection === 'cool' && !tagsForCollection.includes('cool')) return false;
+          if (collection === 'tagged' && !tagsForCollection.length) return false;
+          if (collection.startsWith('group:') && (preset.group || 'Ungrouped') !== collection.slice(6)) return false;
+        }
         if (state.activeTag !== 'all') {
           const tags = Array.isArray(preset.tags) ? preset.tags : [];
           if (state.activeTag === 'bw' && !preset.monochrome && !tags.includes('bw')) return false;
@@ -4161,7 +4306,8 @@ ${curveNodes}
         return (
           preset.name.toLowerCase().includes(q) ||
           preset.desc.toLowerCase().includes(q) ||
-          preset.group.toLowerCase().includes(q)
+          preset.group.toLowerCase().includes(q) ||
+          (Array.isArray(preset.tags) && preset.tags.some(tag => String(tag).toLowerCase().includes(q)))
         );
       }
 
@@ -4210,6 +4356,8 @@ ${curveNodes}
         if (countLabel) {
           countLabel.textContent = `${shownCount} Shown · ${25 + state.customPresets.length} Total${state.activeTab === 'favorites' ? ' · Saved Looks' : ''}`;
         }
+        renderPresetManager();
+        renderCustomGroupCollections();
       }
 
       function setSplitPosition(pct) {
@@ -4573,13 +4721,55 @@ ${curveNodes}
         }).catch(err => showToast(err?.message || 'Contact sheet export failed.'));
       }
 
+      function buildAdobeDevelopPresetXmp(eff) {
+        const source = buildXmpDocument(eff);
+        validateXmpXml(source);
+        const doc = new DOMParser().parseFromString(source, 'application/xml');
+        const desc = doc.getElementsByTagNameNS('http://www.w3.org/1999/02/22-rdf-syntax-ns#', 'Description')[0];
+        if (!desc) throw new Error('Could not create the Adobe preset RDF description.');
+        const crsNs = 'http://ns.adobe.com/camera-raw-settings/1.0/';
+        const rdfNs = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
+        const localized = [
+          ['Name', eff.name || 'AOMSAMUT Preset'],
+          ['ShortName', eff.name || 'AOMSAMUT Preset'],
+          ['SortName', eff.name || 'AOMSAMUT Preset'],
+          ['Group', eff.group || 'AOMSAMUT'],
+          ['Description', eff.desc || 'Created with AOMSAMUT XMP STUDIO']
+        ];
+        localized.forEach(([key, value]) => {
+          desc.removeAttributeNS(crsNs, key);
+          const node = doc.createElementNS(crsNs, `crs:${key}`);
+          const alt = doc.createElementNS(rdfNs, 'rdf:Alt');
+          const li = doc.createElementNS(rdfNs, 'rdf:li');
+          li.setAttributeNS('http://www.w3.org/XML/1998/namespace', 'xml:lang', 'x-default');
+          li.textContent = String(value);
+          alt.appendChild(li);
+          node.appendChild(alt);
+          desc.appendChild(node);
+        });
+        const uuid = (typeof crypto !== 'undefined' && crypto.randomUUID)
+          ? crypto.randomUUID().toUpperCase()
+          : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }).toUpperCase();
+        desc.setAttributeNS(crsNs, 'crs:UUID', uuid);
+        desc.setAttributeNS(crsNs, 'crs:PresetType', 'Normal');
+        desc.setAttributeNS(crsNs, 'crs:SupportsAmount', 'True');
+        desc.setAttributeNS(crsNs, 'crs:SupportsColor', 'True');
+        desc.setAttributeNS(crsNs, 'crs:SupportsMonochrome', 'True');
+        desc.setAttributeNS(crsNs, 'crs:SupportsHighDynamicRange', 'True');
+        desc.setAttributeNS(crsNs, 'crs:SupportsSceneReferred', 'True');
+        const serialized = new XMLSerializer().serializeToString(doc);
+        validateXmpXml(serialized);
+        return serialized;
+      }
+
       function exportCurrentXmp() {
         const eff = computeEffectiveState(state);
-        const xml = buildXmpDocument(eff);
-        try { validateXmpXml(xml); } catch (err) { showToast(err.message || 'XMP validation failed.'); return; }
+        let xml;
+        try { xml = buildAdobeDevelopPresetXmp(eff); validateXmpXml(xml); }
+        catch (err) { showToast(err.message || 'XMP preset validation failed.'); return; }
         const filename = `${slugifyFilename(eff.name)}.xmp`;
         const blob = new Blob([xml], { type: 'application/rdf+xml;charset=utf-8' });
-        try { triggerStudioDownload(blob, filename); showToast(`Export started: ${filename}. Check your browser downloads.`); }
+        try { triggerStudioDownload(blob, filename); showToast(`Adobe Develop preset export started: ${filename}. Check your browser downloads.`); }
         catch (err) { showToast(err?.message || 'Could not download the XMP file.'); }
       }
 
@@ -5146,6 +5336,45 @@ ${curveNodes}
         };
       }
 
+      // V8.6 colour reference profile: a restrained style layer derived from the user's
+      // uploaded European street/lifestyle 35mm references. Scene exposure remains image-led.
+      function applyEuropean35mmReferenceProfile(look) {
+        const out = { ...look, params: { ...look.params }, hsl: cloneData(look.hsl), curves: cloneData(look.curves) };
+        const add = (key, delta, min, max) => { out.params[key] = Math.max(min, Math.min(max, Number(out.params[key] ?? DEFAULT_PARAMS[key] ?? 0) + delta)); };
+        // Character layer: preserve reference-derived exposure while shaping the film response.
+        add('Contrast2012', 7, -100, 100);
+        add('Highlights2012', -15, -100, 100);
+        add('Shadows2012', 7, -100, 100);
+        add('Whites2012', -3, -100, 100);
+        add('Blacks2012', -7, -100, 100);
+        add('Clarity2012', -5, -100, 100);
+        add('Vibrance', -5, -100, 100);
+        add('Saturation', -2, -100, 100);
+        add('SplitToningShadowHue', 166 - Number(out.params.SplitToningShadowHue ?? 200), 0, 360);
+        out.params.SplitToningShadowHue = 166;
+        out.params.SplitToningShadowSaturation = Math.max(Number(out.params.SplitToningShadowSaturation ?? 0), 8);
+        out.params.SplitToningHighlightHue = 43;
+        out.params.SplitToningHighlightSaturation = Math.max(Number(out.params.SplitToningHighlightSaturation ?? 0), 13);
+        out.params.SplitToningBalance = 8;
+        add('V3ToeLift', 5, 0, 100);
+        out.params.V3HighlightRollOff = Math.max(Number(out.params.V3HighlightRollOff ?? 42), 58);
+        out.params.V3HighlightWarmth = Math.max(Number(out.params.V3HighlightWarmth ?? 38), 48);
+        out.params.V3GrainFine = Math.max(68, Number(out.params.V3GrainFine ?? 72));
+        out.params.V3GrainChroma = Math.min(24, Math.max(10, Number(out.params.V3GrainChroma ?? 12)));
+        out.params.GrainAmount = Math.max(Number(out.params.GrainAmount ?? 0), 16);
+        out.params.GrainSize = Math.max(22, Number(out.params.GrainSize ?? 25));
+        // HSL restraint: protect warm skin while gently calming greens and cool primaries.
+        const hslDelta = { red:{hue:0,sat:0,lum:0}, orange:{hue:0,sat:3,lum:2}, yellow:{hue:-3,sat:-7,lum:1}, green:{hue:-5,sat:-12,lum:-2}, aqua:{hue:-4,sat:-5,lum:1}, blue:{hue:-3,sat:-8,lum:2} };
+        HSL_CHANNELS.forEach(ch => { const d=hslDelta[ch] || {hue:0,sat:0,lum:0}; out.hsl[ch].hue=Math.max(-100,Math.min(100,(out.hsl[ch].hue||0)+d.hue)); out.hsl[ch].sat=Math.max(-100,Math.min(100,(out.hsl[ch].sat||0)+d.sat)); out.hsl[ch].lum=Math.max(-100,Math.min(100,(out.hsl[ch].lum||0)+d.lum)); });
+        // Gentle channel curve bias, avoiding a heavy orange/teal split.
+        const curve = (ch, idx, delta) => { if (out.curves[ch]?.[idx]) out.curves[ch][idx].y = Math.max(0, Math.min(1, Number((out.curves[ch][idx].y + delta).toFixed(3)))); };
+        curve('red',2,0.008); curve('red',3,0.012); curve('blue',2,-0.006); curve('blue',3,-0.014); curve('green',1,0.004);
+        out.params = normalizeParams(out.params);
+        out.profileId = 'aomsamut-european-35mm-colour-v1';
+        out.profileName = 'European 35mm · Warm Street & Lifestyle';
+        return out;
+      }
+
       // Average 1 or more reference photo looks into a single cohesive look
       function combineReferenceLooks(analyses) {
         const count = analyses.length;
@@ -5188,19 +5417,20 @@ ${curveNodes}
           if (values.length) referenceMetrics[key] = values.reduce((a,b) => a+b, 0) / values.length;
         });
         referenceMetrics.suggestedV3 = Object.fromEntries(V3_FILM_SLIDERS.map((spec) => [spec.key, avgParams[spec.key]]));
-        return {
+        const combinedLook = {
           name: `Match · ${combinedLabel}`.slice(0, 60),
           referenceMetrics,
           referenceCount: count,
           group: 'AOMSAMUT Custom 35mm',
           desc: count === 1
-            ? `Estimated tonal and colour recipe from "${analyses[0].label}". Grain, halation and vignette are left neutral because they cannot be reliably inferred from a flattened image.`
-            : `Averaged tonal and colour estimates from ${count} reference photos; scene-dependent effects are left neutral.`,
+            ? `Estimated tonal and colour recipe from "${analyses[0].label}" with the European 35mm colour character layer. Grain and halation remain conservative because compressed references cannot reveal their original capture settings.`
+            : `Averaged tonal and colour estimates from ${count} reference photos, then applied the European 35mm colour character layer.`,
           monochrome,
           params: normalizeParams(avgParams),
           hsl: avgHsl,
           curves: avgCurves
         };
+        return applyEuropean35mmReferenceProfile(combinedLook);
       }
 
       // Blend a full matched look by state.matchStrength (0-100%) and state.matchMode
@@ -5317,6 +5547,7 @@ ${curveNodes}
           const combined = combineReferenceLooks(valid);
           renderReferenceAnalysis(combined.referenceMetrics, combined.referenceCount || valid.length);
           state.lastMatchedFull = combined;
+          ['calWarmth','calShadow','calContrast','calColour','calGrain'].forEach(id => { const el=document.getElementById(id); if(el) el.value='0'; });
           state.matchStrength = 100;
           const strengthSlider = document.getElementById('matchStrengthSlider');
           const strengthVal = document.getElementById('matchStrengthValue');
@@ -5333,12 +5564,215 @@ ${curveNodes}
 
           const scaled = scaleMatchedLookByStrength(combined, state.matchStrength, state.matchMode);
           applyScaledMatchedLookToState(scaled);
-          showToast(
-            valid.length === 1
-              ? `Matched look from "${valid[0].label}".`
-              : `Averaged look from ${valid.length} reference photos.`
-          );
+          showToast(`Applied European 35mm colour profile using ${valid.length} reference photo${valid.length === 1 ? '' : 's'}.`);
         });
+      }
+
+      function getReferenceCalibrationValues() {
+        const read = (id) => Number(document.getElementById(id)?.value || 0);
+        return { warmth: read('calWarmth'), shadow: read('calShadow'), contrast: read('calContrast'), colour: read('calColour'), grain: read('calGrain') };
+      }
+
+      function buildCalibratedReferenceLook() {
+        if (!state.lastMatchedFull) return null;
+        const base = state.lastMatchedFull;
+        const out = { ...base, params: { ...base.params }, hsl: cloneData(base.hsl), curves: cloneData(base.curves) };
+        const c = getReferenceCalibrationValues();
+        const add = (key, delta, lo=-100, hi=100) => { out.params[key] = Math.max(lo, Math.min(hi, Number(out.params[key] ?? 0) + delta)); };
+        add('V3HighlightWarmth', c.warmth * 0.55, 0, 100);
+        add('SplitToningHighlightSaturation', c.warmth * 0.12, 0, 100);
+        add('SplitToningShadowSaturation', Math.abs(c.shadow) * 0.10, 0, 100);
+        out.params.SplitToningShadowHue = ((Number(out.params.SplitToningShadowHue ?? 166) + c.shadow * 0.42) % 360 + 360) % 360;
+        out.hsl.green.sat = Math.max(-100, Math.min(100, Number(out.hsl.green.sat || 0) - c.shadow * 0.22));
+        add('Contrast2012', c.contrast);
+        add('Saturation', c.colour);
+        add('Vibrance', c.colour * 0.65);
+        add('GrainAmount', c.grain);
+        add('V3GrainFine', c.grain * 0.55, 0, 100);
+        out.params = normalizeParams(out.params);
+        out.calibration = c;
+        return out;
+      }
+
+      function applyReferenceCalibration(pushUndo = false) {
+        if (!state.lastMatchedFull) {
+          const status = document.getElementById('referenceCalibrationStatus');
+          if (status) status.textContent = 'Load reference photos first.';
+          return;
+        }
+        if (pushUndo) pushUndoState();
+        const c = getReferenceCalibrationValues();
+        Object.entries({ warmth:'calWarmthValue', shadow:'calShadowValue', contrast:'calContrastValue', colour:'calColourValue', grain:'calGrainValue' }).forEach(([key,id]) => {
+          const el = document.getElementById(id); if (el) el.textContent = `${c[key] > 0 ? '+' : ''}${c[key]}`;
+        });
+        const calibrated = buildCalibratedReferenceLook();
+        const scaled = scaleMatchedLookByStrength(calibrated, state.matchStrength, state.matchMode);
+        applyScaledMatchedLookToState(scaled);
+        const status = document.getElementById('referenceCalibrationStatus');
+        if (status) status.textContent = 'Calibration applied to the active match. Reset returns all adjustments to zero.';
+      }
+
+      function presetFingerprint(p) {
+        const stable = (v) => JSON.stringify(v, (k, value) => {
+          if (value && typeof value === 'object' && !Array.isArray(value)) return Object.keys(value).sort().reduce((o, key) => (o[key] = value[key], o), {});
+          return value;
+        });
+        return stable({ params: normalizeParams(p.params), hsl: normalizeHsl(p.hsl), curves: p.curves || createDefaultCurves(p.params), monochrome: !!p.monochrome });
+      }
+
+      function renderCustomGroupCollections() {
+        const host = document.getElementById('customGroupCollections');
+        if (!host) return;
+        host.innerHTML = '';
+        const groups = [...new Set(state.customPresets.map(p => (p.group || 'Ungrouped').trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+        groups.forEach(group => {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'custom-collection-btn rounded-lg border border-lab-line px-2 py-1 text-[10px] text-lab-muted';
+          btn.dataset.customCollection = `group:${group}`; btn.textContent = group;
+          host.appendChild(btn);
+        });
+        document.querySelectorAll('.custom-collection-btn').forEach(btn => {
+          const active = btn.dataset.customCollection === (state.customCollectionFilter || 'all');
+          btn.className = active
+            ? 'custom-collection-btn rounded-lg border border-lab-accent/40 bg-lab-card px-2 py-1 text-[10px] text-lab-accent'
+            : 'custom-collection-btn rounded-lg border border-lab-line px-2 py-1 text-[10px] text-lab-muted';
+        });
+      }
+
+      function renderPresetManager() {
+        const host = document.getElementById('presetManagerList');
+        if (!host) return;
+        host.innerHTML = '';
+        if (!state.customPresets.length) {
+          host.innerHTML = '<p class="text-[10px] text-lab-muted">No saved custom presets yet.</p>';
+          return;
+        }
+        state.customPresets.forEach((p) => {
+          const row = document.createElement('label');
+          row.className = 'flex items-center gap-2 rounded-lg border border-lab-line px-2 py-1 text-[11px]';
+          const cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'preset-manager-check'; cb.value = p.id;
+          const name = document.createElement('span'); name.className = 'min-w-0 flex-1 truncate'; name.textContent = p.name;
+          const group = document.createElement('span'); group.className = 'text-[9px] text-lab-muted truncate max-w-[30%]'; group.textContent = p.group || 'Ungrouped';
+          const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'rounded-md border border-lab-line px-2 py-1 text-[9px] hover:border-lab-accent'; edit.textContent = 'Edit'; edit.dataset.editPreset = p.id; edit.setAttribute('aria-label', `Edit metadata for ${p.name}`);
+          row.append(cb, name, group, edit); host.appendChild(row);
+        });
+      }
+
+      function getSelectedManagedPresetIds() {
+        return Array.from(document.querySelectorAll('.preset-manager-check:checked')).map((el) => el.value);
+      }
+
+      function editCustomPresetMetadata(presetId) {
+        const preset = state.customPresets.find(p => p.id === presetId);
+        if (!preset) return;
+        const name = prompt('Preset name:', preset.name);
+        if (name === null) return;
+        if (!name.trim()) { showToast('Preset name cannot be empty.'); return; }
+        const group = prompt('Preset group:', preset.group || '');
+        if (group === null) return;
+        const desc = prompt('Description:', preset.desc || '');
+        if (desc === null) return;
+        const tagsText = prompt('Tags (comma-separated):', (preset.tags || []).join(', '));
+        if (tagsText === null) return;
+        const updated = state.customPresets.map(p => p.id === presetId ? {
+          ...p,
+          name: name.trim().slice(0, 60),
+          group: (group.trim() || 'Ungrouped').slice(0, 60),
+          desc: desc.trim().slice(0, 500),
+          tags: [...new Set(tagsText.split(',').map(t => t.trim().toLowerCase()).filter(Boolean))].slice(0, 12)
+        } : p);
+        if (!saveCustomPresetsToStorage(updated)) return;
+        state.customPresets = updated;
+        renderPresetButtons(); renderPresetManager();
+        const status = document.getElementById('presetManagerStatus');
+        if (status) status.textContent = `Updated metadata for “${name.trim()}”. The preset's image adjustments were not changed.`;
+        showToast('Preset details updated.');
+      }
+
+      function editSelectedCustomPreset() {
+        const ids = getSelectedManagedPresetIds();
+        if (ids.length !== 1) { showToast('Select exactly one custom preset to edit.'); return; }
+        editCustomPresetMetadata(ids[0]);
+      }
+
+      function exportPresetLibraryBackup() {
+        const payload = { format: 'AOMSAMUT_PRESET_LIBRARY', version: 1, exportedAt: new Date().toISOString(), presets: state.customPresets };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        triggerStudioDownload(blob, `AOMSAMUT_Preset_Library_Backup_${new Date().toISOString().slice(0,10)}.json`);
+        showToast(`Backup prepared (${state.customPresets.length} custom presets).`);
+      }
+
+      function importPresetLibraryBackup(file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const raw = JSON.parse(String(reader.result || '{}'));
+            const incoming = Array.isArray(raw) ? raw : raw.presets;
+            if (!Array.isArray(incoming)) throw new Error('This JSON does not contain a preset library.');
+            if (incoming.length > 500) throw new Error('Import is limited to 500 presets at a time.');
+            const existing = new Set(state.customPresets.map((p) => presetFingerprint(p)));
+            const names = new Set(state.customPresets.map((p) => `${p.group||''}::${p.name||''}`.toLowerCase()));
+            let added = 0, skipped = 0;
+            const cleaned = incoming.map((p, i) => {
+              if (!p || typeof p !== 'object' || !p.params) { skipped++; return null; }
+              const item = { id: `custom_import_${Date.now()}_${i}_${Math.random().toString(36).slice(2,6)}`, category: 'custom', tags: Array.isArray(p.tags) ? p.tags.slice(0,12) : ['warm'], name: String(p.name || `Imported Preset ${i+1}`).slice(0,60), group: String(p.group || 'Imported Presets').slice(0,60), desc: String(p.desc || 'Imported AOMSAMUT preset.').slice(0,500), monochrome: !!p.monochrome, params: normalizeParams(p.params), hsl: normalizeHsl(p.hsl), curves: p.curves || createDefaultCurves(p.params), filmFrame: p.filmFrame || null };
+              const fp = presetFingerprint(item), nk = `${item.group}::${item.name}`.toLowerCase();
+              if (existing.has(fp) || names.has(nk)) { skipped++; return null; }
+              existing.add(fp); names.add(nk); added++; return item;
+            }).filter(Boolean);
+            if (!added) { document.getElementById('presetManagerStatus').textContent = `No new presets imported; ${skipped} duplicate or invalid entries skipped.`; return; }
+            const next = [...cleaned, ...state.customPresets].slice(0,500);
+            if (!saveCustomPresetsToStorage(next)) return;
+            state.customPresets = next; renderPresetButtons(); renderPresetManager();
+            document.getElementById('presetManagerStatus').textContent = `Imported ${added}; skipped ${skipped} duplicates/invalid entries.`;
+            showToast(`Imported ${added} presets; skipped ${skipped}.`);
+          } catch (err) { showToast(err.message || 'Preset backup import failed.'); }
+        };
+        reader.readAsText(file);
+      }
+
+      function reportPresetDuplicates() {
+        const byFingerprint = new Map(), groups = [];
+        state.customPresets.forEach((p) => { const fp = presetFingerprint(p); if (!byFingerprint.has(fp)) byFingerprint.set(fp, []); byFingerprint.get(fp).push(p.name); });
+        byFingerprint.forEach((names) => { if (names.length > 1) groups.push(names); });
+        const status = document.getElementById('presetManagerStatus');
+        if (status) status.textContent = groups.length ? `Found ${groups.length} duplicate look group(s): ${groups.map(g => g.join(' = ')).join(' · ')}` : 'No identical look settings found in your saved custom presets.';
+      }
+
+      function setupPresetManager() {
+        document.getElementById('customCollectionBar')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-custom-collection]');
+          if (!btn) return;
+          state.customCollectionFilter = btn.dataset.customCollection || 'all';
+          renderPresetButtons();
+        });
+        document.getElementById('customGroupCollections')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-custom-collection]');
+          if (!btn) return;
+          state.customCollectionFilter = btn.dataset.customCollection || 'all';
+          renderPresetButtons();
+        });
+        document.getElementById('presetSelectAllBtn')?.addEventListener('click', () => document.querySelectorAll('.preset-manager-check').forEach(cb => cb.checked = true));
+        document.getElementById('presetDeleteSelectedBtn')?.addEventListener('click', () => {
+          const ids = new Set(getSelectedManagedPresetIds()); if (!ids.size) { showToast('Select at least one custom preset first.'); return; }
+          if (!confirm(`Delete ${ids.size} selected custom preset(s)? This cannot be undone.`)) return;
+          const next = state.customPresets.filter(p => !ids.has(p.id));
+          if (!saveCustomPresetsToStorage(next)) return;
+          state.customPresets = next; if (ids.has(state.activePresetId)) state.activePresetId = BUILTIN_PRESETS[0].id;
+          renderPresetButtons(); renderPresetManager();
+          const status = document.getElementById('presetManagerStatus'); if (status) status.textContent = `Deleted ${ids.size} custom preset(s).`;
+        });
+        document.getElementById('presetEditSelectedBtn')?.addEventListener('click', editSelectedCustomPreset);
+        document.getElementById('presetManagerList')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-edit-preset]');
+          if (btn) editCustomPresetMetadata(btn.dataset.editPreset);
+        });
+        document.getElementById('presetFindDuplicatesBtn')?.addEventListener('click', reportPresetDuplicates);
+        document.getElementById('presetBackupJsonBtn')?.addEventListener('click', exportPresetLibraryBackup);
+        const input = document.getElementById('presetImportJsonInput');
+        document.getElementById('presetImportJsonBtn')?.addEventListener('click', () => { if (input) { input.value = ''; input.click(); } });
+        input?.addEventListener('change', e => { const f = e.target.files?.[0]; if (f) importPresetLibraryBackup(f); });
+        renderPresetManager();
       }
 
       function saveCurrentLookAsCustomPreset() {
@@ -5536,7 +5970,7 @@ ${curveNodes}
           });
           const folder = slugifyFilename(preset.group);
           const file = `${slugifyFilename(preset.name)}.xmp`;
-          const content = buildXmpDocument(eff);
+          const content = buildAdobeDevelopPresetXmp(eff);
           validateXmpXml(content);
           return {
             name: `${folder}/${file}`,
@@ -5823,7 +6257,7 @@ ${curveNodes}
             pushUndoState();
             state.matchRecipe = matchRecipeSelect.value;
             if (state.lastMatchedFull) {
-              const scaled = scaleMatchedLookByStrength(state.lastMatchedFull, state.matchStrength, state.matchMode);
+              const scaled = scaleMatchedLookByStrength(buildCalibratedReferenceLook() || state.lastMatchedFull, state.matchStrength, state.matchMode);
               applyScaledMatchedLookToState(scaled);
               const status = document.getElementById('matchLookStatusLabel');
               if (status) status.textContent = `${state.lastMatchedFull.name} · ${matchRecipeSelect.options[matchRecipeSelect.selectedIndex].text.split(' · ')[0]}`;
@@ -5838,11 +6272,21 @@ ${curveNodes}
             state.matchStrength = Number(matchStrengthSlider.value);
             if (matchStrengthValue) matchStrengthValue.textContent = `${Math.round(state.matchStrength)}%`;
             if (state.lastMatchedFull) {
-              const scaled = scaleMatchedLookByStrength(state.lastMatchedFull, state.matchStrength, state.matchMode);
+              const scaled = scaleMatchedLookByStrength(buildCalibratedReferenceLook() || state.lastMatchedFull, state.matchStrength, state.matchMode);
               applyScaledMatchedLookToState(scaled);
             }
           });
         }
+
+        ['calWarmth','calShadow','calContrast','calColour','calGrain'].forEach((id) => {
+          const slider = document.getElementById(id);
+          slider?.addEventListener('pointerdown', () => { if (state.lastMatchedFull) pushUndoState(); });
+          slider?.addEventListener('input', () => applyReferenceCalibration(false));
+        });
+        document.getElementById('resetReferenceCalibrationBtn')?.addEventListener('click', () => {
+          ['calWarmth','calShadow','calContrast','calColour','calGrain'].forEach(id => { const el=document.getElementById(id); if(el) el.value='0'; });
+          applyReferenceCalibration(true);
+        });
 
         document.querySelectorAll('.match-mode-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -5855,7 +6299,7 @@ ${curveNodes}
                 : 'match-mode-btn px-2 py-0.5 rounded text-lab-muted hover:text-lab-ink transition';
             });
             if (state.lastMatchedFull) {
-              const scaled = scaleMatchedLookByStrength(state.lastMatchedFull, state.matchStrength, state.matchMode);
+              const scaled = scaleMatchedLookByStrength(buildCalibratedReferenceLook() || state.lastMatchedFull, state.matchStrength, state.matchMode);
               applyScaledMatchedLookToState(scaled);
             }
             showToast(`Match Mode: ${state.matchMode === 'relative' ? 'Relative Mood' : 'Absolute'}`);
@@ -5863,6 +6307,7 @@ ${curveNodes}
         });
 
         document.getElementById('quickSaveMatchedPresetBtn')?.addEventListener('click', saveCurrentLookAsCustomPreset);
+        setupPresetManager();
 
         const xmpInput = document.getElementById('importXmpInput');
         document.getElementById('importXmpBtn')?.addEventListener('click', () => {
