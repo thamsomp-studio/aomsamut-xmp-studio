@@ -324,7 +324,7 @@
       #filmLibrary #mobileLibraryToggle { display: none !important; }
     }
   
-    /* V12.3 MOBILE REPAIR — final phone rules override legacy layout patches. */
+    /* V12.5 MOBILE REPAIR — final phone rules override legacy layout patches. */
     @media (max-width: 767px) {
       html, body {
         width: 100% !important;
@@ -491,6 +491,39 @@
     }
 
 </style>
+
+<style id="v124-mobile-header-toolbar-fix">
+@media (max-width: 767px) {
+  header > div {
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  header > div > div:first-child {
+    width: 100%;
+    flex: 0 0 100%;
+  }
+  header > div > div:last-child {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding: 2px 0 6px;
+  }
+  header > div > div:last-child > button {
+    flex: 0 0 auto;
+    min-height: 42px;
+  }
+  header > div > div:last-child > input {
+    flex: 0 0 auto;
+  }
+}
+</style>
+
 </head>
 <body class="bg-lab-bg text-lab-ink font-sans antialiased selection:bg-lab-accent selection:text-white min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
   <!-- Top Darkroom Header -->
@@ -532,7 +565,6 @@
         <button id="matchLookBtn" type="button" title="Match look from 1 or more reference photos (HSL, tone curve, grain/vignette, strength)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-accent border border-lab-accent/40 transition flex items-center gap-1.5 whitespace-nowrap">
           <span>Match Look</span>
         </button>
-          <p class="mt-2 text-[10px] leading-relaxed text-lab-muted">V12.0 matching workflow: load your original photo first, then select 1–5 reference photos. The Studio analyses them, adapts the look to your target, refines the rendered result, and refreshes comparison. Match Look compares measurable image-wide tone and colour. It cannot recover the original edit history, camera settings, film stock, local masks, or optical effects from a flattened reference. Export Adobe XMP for supported global develop settings; export the AOMSAMUT Look Profile for additional Studio-only settings when you need the complete Studio recipe.</p>
         <input id="matchLookPhotoInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif" multiple class="hidden" />
         <button id="exportJsonBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition flex items-center gap-1.5 whitespace-nowrap">
           <span>Export .JSON</span>
@@ -563,7 +595,7 @@
     </div>
   </header>
 
-  <!-- V7.1 Studio Health panel -->
+<!-- V7.1 Studio Health panel -->
   <section id="studioHealthPanel" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="studioHealthTitle">
     <div class="max-w-2xl mx-auto mt-4 sm:mt-10 rounded-2xl border border-lab-line bg-lab-surface shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-lab-line">
