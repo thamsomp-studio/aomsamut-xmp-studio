@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- AOMSAMUT XMP STUDIO V10.5.2.1 XMP Export Repair · based on V10.4 -->
+<!-- AOMSAMUT XMP STUDIO V11.2 Deep Reference Analysis & Look Intelligence · based on V11.0 -->
 <head>
-  <!-- V10.9 Advanced Film Density Curves · built from V10.8 -->
+  <!-- V10.10 Film Colour Separation Engine · built from V10.8 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOMSAMUT XMP STUDIO V10.9 Advanced Film Density Curves</title>
+  <title>AOMSAMUT XMP STUDIO V11.2 Deep Reference Analysis & Look Intelligence</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -792,6 +792,20 @@
             <span id="matchLookStatusLabel" class="text-[10px] font-mono text-lab-muted truncate">Ready · Pick 1+ reference photos</span>
             <button id="quickSaveMatchedPresetBtn" type="button" class="px-2 py-1 rounded-lg text-[10px] font-mono font-semibold bg-lab-bg hover:bg-lab-card text-lab-accent border border-lab-accent/40 transition shrink-0">Save Match Preset</button>
           </div>
+          <div id="v111MatchProfilePanel" class="rounded-lg border border-lab-accent/35 bg-lab-bg/80 p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V11.2 · Deep Reference Look Profile</span><span id="v111MatchProfileState" class="text-[9px] font-mono text-lab-muted">Awaiting reference</span></div>
+            <p class="text-[9px] leading-relaxed text-lab-muted">One shared profile connects reference analysis, Studio adjustments and XMP. Each category is labelled by what can be measured, estimated or preserved—not guessed.</p>
+            <div id="v111MatchProfileGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+              <div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">Tone & colour</div><div class="text-[10px] text-lab-ink">Analysis enabled</div></div>
+              <div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">HSL & curves</div><div class="text-[10px] text-lab-ink">Profile mapped</div></div>
+              <div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">Film & texture</div><div class="text-[10px] text-lab-ink">Conservative estimate</div></div>
+              <div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">Optical effects</div><div class="text-[10px] text-lab-ink">Not inferred from scene</div></div>
+              <div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">Adobe XMP</div><div class="text-[10px] text-lab-ink">Mapped + audited</div></div>
+              <div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">AOMSAMUT data</div><div class="text-[10px] text-lab-ink">Full profile preserved</div></div>
+            </div>
+            <div class="flex flex-wrap gap-2"><button type="button" id="v111ExportLookProfileBtn" class="rounded-lg border border-lab-accent/40 px-2.5 py-1.5 text-[10px] font-semibold text-lab-accent">Export full Look Profile</button><button type="button" id="v111ImportLookProfileBtn" class="rounded-lg border border-lab-line px-2.5 py-1.5 text-[10px] text-lab-ink">Import Look Profile</button><input id="v111ImportLookProfileInput" type="file" accept=".json,application/json" class="hidden" /></div>
+            <p id="v111MatchProfileNote" class="text-[9px] leading-relaxed text-lab-muted">Adobe XMP carries standard Camera Raw controls plus AOMSAMUT's private namespace. AOMSAMUT-only effects are preserved for Studio round trips; Adobe may ignore them.</p>
+          </div>
           <div class="rounded-lg border border-lab-accent/30 bg-lab-panel/60 px-3 py-2 text-[10px] leading-relaxed text-lab-muted"><strong class="text-lab-accent">V9.3 FILM TEXTURE ENGINE</strong> · Adds a low-frequency luminance map and restrained local micro-contrast. The effect is scene-wide and luminance-aware; it is not semantic object segmentation or face/sky recognition.</div>
         <div id="referenceAnalysisPanel" class="rounded-xl bg-lab-bg/80 border border-lab-line p-2.5 space-y-2" aria-live="polite">
             <div class="flex items-center justify-between"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Reference Analysis</span><span id="referenceAnalysisCount" class="text-[9px] font-mono text-lab-muted">No reference loaded</span></div>
@@ -933,7 +947,8 @@
 
       <!-- Film Grain & Vignette Controls -->
       <div class="space-y-2.5 bg-lab-panel/70 border border-lab-line rounded-xl p-3">
-        <div class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">35mm Film Grain &amp; Vignette</div>
+        <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">35mm Film Grain &amp; Vignette</span><span class="text-[9px] font-mono text-lab-muted">V10.11 · texture response</span></div>
+        <p class="text-[10px] leading-relaxed text-lab-muted">Shape grain by tonal range and texture density. Defaults preserve the previous grain response.</p>
         <div id="grainSlidersContainer" class="space-y-2.5"></div>
       </div>
 
@@ -1066,11 +1081,25 @@
         </div>
         <div id="v10FilmSlidersContainer" class="space-y-2.5"></div>
         <div class="mt-3 rounded-xl border border-lab-accent/40 bg-lab-bg/70 p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V10.9 · Advanced Film Density Curves</span><span class="text-[9px] text-lab-muted">Independent tonal regions</span></div>
+          <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V10.10 · Film Colour Separation Engine</span><span class="text-[9px] text-lab-muted">Independent tonal regions</span></div>
           <p class="text-[9px] leading-relaxed text-lab-muted">Shape the shadow toe, midtone density and highlight shoulder independently. Defaults are neutral; use small adjustments to retain natural contrast and detail.</p>
           <div id="v109DensitySlidersContainer" class="space-y-2.5"></div>
           <button id="v109ResetDensityBtn" type="button" class="w-full rounded-lg border border-lab-line bg-lab-panel px-2.5 py-1.5 text-[10px] text-lab-ink">Reset density curves</button>
           <div id="v109DensityStatus" class="text-[9px] text-lab-muted" aria-live="polite">Neutral curve response.</div>
+        </div>
+        <div class="mt-3 rounded-xl border border-lab-accent/40 bg-lab-bg/70 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V10.12 · Film Print &amp; Scan Character</span><span class="text-[9px] text-lab-muted">Paper / scanner response</span></div>
+          <p class="text-[9px] leading-relaxed text-lab-muted">Shape the final print-like tonal response: contrast, black density, highlight roll-off and subtle scan softness. All controls are neutral by default.</p>
+          <div id="v1012PrintSlidersContainer" class="space-y-2.5"></div>
+          <button id="v1012ResetPrintBtn" type="button" class="w-full rounded-lg border border-lab-line bg-lab-panel px-2.5 py-1.5 text-[10px] text-lab-ink">Reset print &amp; scan</button>
+          <div id="v1012PrintStatus" class="text-[9px] text-lab-muted" aria-live="polite">Neutral print and scan response.</div>
+        </div>
+        <div class="mt-3 rounded-xl border border-lab-accent/40 bg-lab-bg/70 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">V10.10 · Film Colour Separation</span><span class="text-[9px] text-lab-muted">Channel-specific response</span></div>
+          <p class="text-[9px] leading-relaxed text-lab-muted">Shape red, green and blue film-channel density independently. A restrained chroma gate protects neutral greys; start with small values to keep skin and natural colours believable.</p>
+          <div id="v1010ColourSlidersContainer" class="space-y-2.5"></div>
+          <button id="v1010ResetColourBtn" type="button" class="w-full rounded-lg border border-lab-line bg-lab-panel px-2.5 py-1.5 text-[10px] text-lab-ink">Reset colour separation</button>
+          <div id="v1010ColourStatus" class="text-[9px] text-lab-muted" aria-live="polite">Neutral channel response.</div>
         </div>
         <p class="text-[9px] leading-relaxed text-lab-muted">These are aesthetic film-response approximations, not a chemical simulation or recovered film-stock data. Rendering remains in the browser's 8-bit sRGB canvas pipeline.</p>
       </div>
@@ -1676,6 +1705,9 @@
         { key: 'GrainAmount', label: 'Grain Amount', min: 0, max: 100, step: 1, decimals: 0 },
         { key: 'GrainSize', label: 'Grain Size', min: 5, max: 100, step: 1, decimals: 0 },
         { key: 'GrainFrequency', label: 'Grain Roughness', min: 0, max: 100, step: 1, decimals: 0 },
+        { key: 'V1011ShadowGrain', label: 'Shadow Grain Bias', min: -100, max: 100, step: 1, decimals: 0, signed: true },
+        { key: 'V1011HighlightProtect', label: 'Highlight Grain Protection', min: 0, max: 100, step: 1, decimals: 0 },
+        { key: 'V1011GrainClump', label: 'Grain Clumping', min: 0, max: 100, step: 1, decimals: 0 },
         { key: 'VignetteAmount', label: 'Vignette Amount', min: -100, max: 100, step: 1, decimals: 0, signed: true },
         { key: 'VignetteMidpoint', label: 'Vignette Midpoint', min: 0, max: 100, step: 1, decimals: 0 }
       ];
@@ -1750,6 +1782,20 @@
         { key: 'V109HighlightShoulder', label: 'Highlight Shoulder', min: -40, max: 40, step: 1, decimals: 0 }
       ];
 
+      const V1010_COLOUR_SLIDERS = [
+        { key: 'V1010RedDensity', label: 'Red Channel Density', min: -30, max: 30, step: 1, decimals: 0 },
+        { key: 'V1010GreenDensity', label: 'Green Channel Density', min: -30, max: 30, step: 1, decimals: 0 },
+        { key: 'V1010BlueDensity', label: 'Blue Channel Density', min: -30, max: 30, step: 1, decimals: 0 },
+        { key: 'V1010ChromaGate', label: 'Colour Separation', min: 0, max: 100, step: 1, decimals: 0 }
+      ];
+
+      const V1012_PRINT_SLIDERS = [
+        { key: 'V1012PrintContrast', label: 'Print Contrast', min: -40, max: 40, step: 1, decimals: 0, signed: true },
+        { key: 'V1012BlackDensity', label: 'Black Density', min: -40, max: 40, step: 1, decimals: 0, signed: true },
+        { key: 'V1012HighlightRoll', label: 'Highlight Roll-off', min: 0, max: 100, step: 1, decimals: 0 },
+        { key: 'V1012ScanSoftness', label: 'Scan Softness', min: 0, max: 100, step: 1, decimals: 0 }
+      ];
+
       const V5_COLOUR_SLIDERS = [
         { key: 'V5ShadowHue', label: 'Shadow Colour Hue', min: 0, max: 360, step: 1, decimals: 0, suffix: '°' },
         { key: 'V5ShadowSat', label: 'Shadow Colour Strength', min: 0, max: 100, step: 1, decimals: 0 },
@@ -1776,6 +1822,8 @@
         ...V64_FILM_RESPONSE_SLIDERS,
         ...V10_FILM_SLIDERS,
         ...V109_DENSITY_SLIDERS,
+        ...V1010_COLOUR_SLIDERS,
+        ...V1012_PRINT_SLIDERS,
         ...V5_COLOUR_SLIDERS,
         ...V55_SKIN_SLIDERS
       ];
@@ -1793,6 +1841,9 @@
         V64ToeLift: 0, V64HighlightChroma: 0, V64ChannelBlend: 0, V64PrintDensity: 0,
         V10Density: 0, V10Shoulder: 0, V10ExposureSat: 0, V10ColourCrossover: 0,
         V109ShadowToe: 0, V109MidDensity: 0, V109HighlightShoulder: 0,
+        V1010RedDensity: 0, V1010GreenDensity: 0, V1010BlueDensity: 0, V1010ChromaGate: 0,
+        V1011ShadowGrain: 0, V1011HighlightProtect: 0, V1011GrainClump: 0,
+        V1012PrintContrast: 0, V1012BlackDensity: 0, V1012HighlightRoll: 0, V1012ScanSoftness: 0,
         V103CalDensity: 0, V103CalShoulder: 0, V103CalExposureSat: 0, V103CalCrossover: 0, V103CalGrain: 0,
         V5ShadowHue: 220, V5ShadowSat: 0, V5MidHue: 35, V5MidSat: 0, V5HighlightHue: 45, V5HighlightSat: 0,
         V55SkinProtect: 0,
@@ -2440,6 +2491,27 @@
         mountSliderGroup('v64FilmResponseSlidersContainer', V64_FILM_RESPONSE_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
         mountSliderGroup('v10FilmSlidersContainer', V10_FILM_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
         mountSliderGroup('v109DensitySlidersContainer', V109_DENSITY_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
+        mountSliderGroup('v1010ColourSlidersContainer', V1010_COLOUR_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
+        mountSliderGroup('v1012PrintSlidersContainer', V1012_PRINT_SLIDERS, (k) => state.params[k], (k, v) => { state.params[k] = v; });
+        const v1012Reset = document.getElementById('v1012ResetPrintBtn');
+        if (v1012Reset && v1012Reset.dataset.bound !== 'true') {
+          v1012Reset.dataset.bound = 'true';
+          v1012Reset.addEventListener('click', () => {
+            V1012_PRINT_SLIDERS.forEach((item) => { state.params[item.key] = 0; });
+            mountAllSliders(); onParamsMutated({ fast: false });
+            const note = document.getElementById('v1012PrintStatus');
+            if (note) note.textContent = 'Print and scan response reset to neutral.';
+          });
+        }
+        const v1010Reset = document.getElementById('v1010ResetColourBtn');
+        if (v1010Reset && v1010Reset.dataset.bound !== 'true') {
+          v1010Reset.dataset.bound = 'true';
+          v1010Reset.addEventListener('click', () => {
+            V1010_COLOUR_SLIDERS.forEach((item) => { state.params[item.key] = 0; });
+            mountAllSliders(); onParamsMutated({ fast: false });
+            const note = document.getElementById('v1010ColourStatus'); if (note) note.textContent = 'Colour separation reset to neutral.';
+          });
+        }
         document.getElementById('v109ResetDensityBtn')?.addEventListener('click', () => {
           V109_DENSITY_SLIDERS.forEach((item) => { state.params[item.key] = 0; });
           mountAllSliders();
@@ -2574,6 +2646,68 @@
         return cleaned || 'AOMSAMUT_Preset';
       }
 
+      // V11.1: one canonical AOMSAMUT Look Profile shared by matching, Studio state and XMP.
+      const V111_LOOK_PROFILE_SCHEMA = 'aomsamut.look-profile/1.0';
+      function v111BuildLookProfile(eff = null) {
+        const source = eff || { name: state.name, group: state.group, desc: state.desc, monochrome: state.monochrome, params: state.params, hsl: state.hsl, curves: state.curves };
+        const full = state.lastMatchedFull || null;
+        return {
+          schema: V111_LOOK_PROFILE_SCHEMA,
+          engine: 'AOMSAMUT XMP STUDIO V11.2',
+          createdAt: new Date().toISOString(),
+          identity: { name: String(source.name || 'AOMSAMUT Look').slice(0,60), group: String(source.group || 'AOMSAMUT Looks').slice(0,60), description: String(source.desc || '').slice(0,500), monochrome: !!source.monochrome },
+          look: { params: normalizeParams(source.params || state.params), hsl: normalizeHsl(source.hsl || state.hsl), curves: cloneData(source.curves || state.curves || createDefaultCurves(source.params || state.params)) },
+          rawDevelop: { exposure:Number(rawDevelop?.exposure||0), temp:Number(rawDevelop?.temp||0), tint:Number(rawDevelop?.tint||0), highlights:Number(rawDevelop?.highlights||0), shadows:Number(rawDevelop?.shadows||0) },
+          matching: { strength:Number(state.matchStrength ?? 100), mode:state.matchMode || 'relative', recipe:state.matchRecipe || 'complete', referenceCount:Number(full?.referenceCount || 0), referenceMetrics:full?.referenceMetrics || null, deepAnalysis:full?.referenceMetrics?.deepAnalysis || null, targetAdaptation:full?.targetAdaptation || null, analysisLimits:['Grain, halation, bloom, vignette and optical characteristics cannot be reliably recovered from a flattened reference; only explicitly measured or conservatively estimated values are used.','Scene lighting and composition are not treated as proof of an applied effect.'] },
+          compatibility: { adobeCameraRaw:'standard-controls-mapped', aomsamutPrivateNamespace:'full-profile-preserved', unsupportedAdobeEffects:'preserved-as-AOMSAMUT-data' }
+        };
+      }
+      function v111DownloadLookProfile() {
+        const profile = v111BuildLookProfile();
+        const blob = new Blob([JSON.stringify(profile, null, 2)], { type:'application/json' });
+        triggerStudioDownload(blob, `${slugifyFilename(profile.identity.name)}.aomsamut-look.json`);
+        showToast('Full AOMSAMUT Look Profile exported.');
+      }
+      function v111RenderMatchProfile(profile = null) {
+        const p = profile || (state.lastMatchedFull ? v111BuildLookProfile() : null);
+        const stateEl = document.getElementById('v111MatchProfileState');
+        const grid = document.getElementById('v111MatchProfileGrid');
+        if (stateEl) stateEl.textContent = p ? `Profile ready · ${p.matching?.referenceCount || 0} reference(s)` : 'Awaiting reference';
+        if (!grid || !p) return;
+        const items = [
+          ['Tone & colour','Measured · target-adapted'], ['HSL & curves','Included in profile'],
+          ['Film & texture','Measured or estimated'], ['Optical effects','No unsupported inference'],
+          ['Adobe XMP','Standard mappings + audit'], ['AOMSAMUT data','Full round-trip payload']
+        ];
+        grid.innerHTML = items.map(([a,b]) => `<div class="rounded-md bg-lab-panel p-2"><div class="text-[9px] text-lab-muted">${a}</div><div class="text-[10px] text-lab-ink">${b}</div></div>`).join('');
+        const note = document.getElementById('v111MatchProfileNote');
+        const deep = p.matching?.deepAnalysis;
+        if (note) note.textContent = `Profile schema ${p.schema}. ${Object.keys(p.look?.params || {}).length} AOMSAMUT controls, HSL, curves and match diagnostics are retained in the private XMP payload. ${deep ? `V11.2 analysis: ${deep.sampling?.pixels || 0} sampled pixels, 16-bin luminance, 12-bin saturation/hue, 3 tonal zones and 3×3 spatial regions. ` : ''}Adobe-compatible settings are mapped separately; visual effects that cannot be inferred are not fabricated.`;
+      }
+      function v111ImportLookProfileFile(file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const profile = JSON.parse(String(reader.result || ''));
+            if (profile.schema !== V111_LOOK_PROFILE_SCHEMA || !profile.look?.params) throw new Error('This is not a supported AOMSAMUT Look Profile.');
+            pushUndoState();
+            state.name = String(profile.identity?.name || 'Imported Look').slice(0,60);
+            state.group = String(profile.identity?.group || 'AOMSAMUT Imported').slice(0,60);
+            state.desc = String(profile.identity?.description || 'Imported AOMSAMUT Look Profile').slice(0,180);
+            state.monochrome = !!profile.identity?.monochrome;
+            state.params = normalizeParams(profile.look.params);
+            state.hsl = normalizeHsl(profile.look.hsl || createDefaultHsl());
+            state.curves = cloneData(profile.look.curves || createDefaultCurves(state.params));
+            if (profile.rawDevelop) Object.assign(rawDevelop, profile.rawDevelop);
+            if (profile.matching) { state.matchStrength = Number(profile.matching.strength ?? 100); state.matchMode = profile.matching.mode || 'relative'; state.matchRecipe = profile.matching.recipe || 'complete'; }
+            state.lastMatchedFull = profile.matching ? { name:state.name, referenceCount:profile.matching.referenceCount || 0, referenceMetrics:profile.matching.referenceMetrics || null, targetAdaptation:profile.matching.targetAdaptation || null, params:state.params, hsl:state.hsl, curves:state.curves } : null;
+            syncIdentityInputsFromState(); syncSliderInputsFromState(); renderPresetButtons(); commitFullStateUpdate(); v111RenderMatchProfile(profile);
+            showToast('AOMSAMUT Look Profile imported and synchronised.');
+          } catch (err) { showToast(err?.message || 'Could not import Look Profile.'); }
+        };
+        reader.readAsText(file);
+      }
+
       function buildXmpDocument(eff) {
         const p = eff.params;
         const fmt = (key, decimals = 2) => {
@@ -2666,7 +2800,8 @@
     crs:SupportsAmount="True"
 ${hslAttrs}>
 ${curveNodes}
-   <xmp:CreatorTool>${escapeXml("AOMSAMUT XMP STUDIO V8.7 · Match Look & Adobe XMP Professional")}</xmp:CreatorTool>
+   <aoms:LookProfileJSON>${escapeXml(JSON.stringify(v111BuildLookProfile(eff)))}</aoms:LookProfileJSON>
+   <xmp:CreatorTool>${escapeXml("AOMSAMUT XMP STUDIO V11.2 · Intelligent Match Look & XMP Sync")}</xmp:CreatorTool>
   </rdf:Description>
  </rdf:RDF>
 </x:xmpmeta>`;
@@ -2781,15 +2916,33 @@ ${curveNodes}
           if (Number.isFinite(lum)) hsl[ch].lum = Math.min(100, Math.max(-100, lum));
         });
 
+        // Prefer the canonical private payload for exact AOMSAMUT Studio round trips.
+        // Standard Adobe fields above remain independently readable by Camera Raw / Lightroom.
+        let aomsamutLookProfile = null;
+        const profileNode = Array.from(doc.getElementsByTagName('*')).find((el) => el.localName === 'LookProfileJSON' && el.namespaceURI === 'https://aomsamut.com/ns/xmp/1.0/');
+        if (profileNode?.textContent) {
+          try {
+            const candidate = JSON.parse(profileNode.textContent);
+            if (candidate?.schema === V111_LOOK_PROFILE_SCHEMA && candidate.look?.params) {
+              aomsamutLookProfile = candidate;
+              Object.assign(params, normalizeParams(candidate.look.params));
+              if (candidate.rawDevelop) Object.assign(rawDevelop, candidate.rawDevelop);
+              if (candidate.look.hsl) Object.assign(hsl, normalizeHsl(candidate.look.hsl));
+              if (candidate.look.curves) Object.assign(curves, cloneData(candidate.look.curves));
+            }
+          } catch (err) { console.warn('AOMSAMUT private Look Profile payload could not be parsed; using standard XMP fields.', err); }
+        }
+
         return {
-          name: (getAttr('Name') || fallbackName).slice(0, 60),
-          group: (getAttr('Group') || 'AOMSAMUT Imported 35mm').slice(0, 60),
-          desc: (getAttr('Description') || 'Imported Lightroom / Camera Raw .XMP preset.').slice(0, 180),
-          monochrome,
+          name: (aomsamutLookProfile?.identity?.name || getAttr('Name') || fallbackName).slice(0, 60),
+          group: (aomsamutLookProfile?.identity?.group || getAttr('Group') || 'AOMSAMUT Imported 35mm').slice(0, 60),
+          desc: (aomsamutLookProfile?.identity?.description || getAttr('Description') || 'Imported Lightroom / Camera Raw .XMP preset.').slice(0, 180),
+          monochrome: aomsamutLookProfile?.identity?.monochrome ?? monochrome,
           params: normalizeParams(params),
           hsl,
           curves,
-          rawDevelop
+          rawDevelop,
+          aomsamutLookProfile
         };
       }
 
@@ -3418,7 +3571,78 @@ ${curveNodes}
         } catch (err) { const status = document.getElementById('cameraInputStatus'); if (status) status.textContent = 'Could not analyse the source image. Adjust exposure manually instead.'; }
       });
 
-      function renderFilteredOntoCanvas(srcCanvas, dstCanvas, eff) {
+      // V11.0 Unified Film Rendering Architecture.
+      // One public render entry point is shared by preview, single export and batch export.
+      // The V10.12 pixel processor remains the compatibility core while the new
+      // orchestration layer validates inputs, snapshots parameters and records stages.
+      const V11_RENDER_PIPELINE = Object.freeze([
+        Object.freeze({ id: 'input', label: 'Image input & decode', domain: 'source' }),
+        Object.freeze({ id: 'camera', label: 'Camera / exposure normalisation', domain: 'working' }),
+        Object.freeze({ id: 'tone', label: 'Exposure & tonal shaping', domain: 'working' }),
+        Object.freeze({ id: 'colour', label: 'Colour, HSL & channel response', domain: 'working' }),
+        Object.freeze({ id: 'film', label: 'Film density & stock character', domain: 'working' }),
+        Object.freeze({ id: 'optics', label: 'Optical effects & halation', domain: 'working' }),
+        Object.freeze({ id: 'texture', label: 'Grain, texture & print response', domain: 'working' }),
+        Object.freeze({ id: 'output', label: 'Output encoding & canvas commit', domain: 'output' })
+      ]);
+
+      let v11LastRenderReport = null;
+
+      function createV11RenderContext(srcCanvas, dstCanvas, effective) {
+        if (!srcCanvas || !dstCanvas || !effective || !effective.params) {
+          throw new TypeError('V11 renderer requires source canvas, destination canvas and effective parameters.');
+        }
+        const width = Math.max(0, Math.floor(Number(srcCanvas.width) || 0));
+        const height = Math.max(0, Math.floor(Number(srcCanvas.height) || 0));
+        if (!width || !height) throw new RangeError('V11 renderer received an empty image.');
+        const sourcePixels = width * height;
+        if (!Number.isSafeInteger(sourcePixels) || sourcePixels > 120000000) {
+          throw new RangeError('Image dimensions exceed the safe processing limit.');
+        }
+
+        // Snapshot parameters for this render. UI edits during an asynchronous
+        // scheduling cycle cannot partially mutate a frame already being processed.
+        const params = {};
+        for (const [key, value] of Object.entries(effective.params)) {
+          const numeric = Number(value);
+          params[key] = value === null || value === '' || !Number.isFinite(numeric)
+            ? value
+            : numeric;
+        }
+        const context = {
+          ...effective,
+          params,
+          source: Object.freeze({ width, height, pixels: sourcePixels }),
+          pipeline: V11_RENDER_PIPELINE,
+          startedAt: (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()
+        };
+        return context;
+      }
+
+      function renderFilteredOntoCanvas(srcCanvas, dstCanvas, effective) {
+        const context = createV11RenderContext(srcCanvas, dstCanvas, effective);
+        // Compatibility-first V11.0: the established pixel operators are retained,
+        // but every render now passes through the same validated orchestration boundary.
+        renderFilteredOntoCanvasV10Core(srcCanvas, dstCanvas, context);
+        const endedAt = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+        v11LastRenderReport = Object.freeze({
+          version: '11.0',
+          width: context.source.width,
+          height: context.source.height,
+          pixels: context.source.pixels,
+          elapsedMs: Math.max(0, endedAt - context.startedAt),
+          stages: V11_RENDER_PIPELINE.map((stage) => stage.id),
+          colourSpace: 'srgb-canvas',
+          precision: 'browser-canvas-working-buffer'
+        });
+        return v11LastRenderReport;
+      }
+
+      function getV11RenderReport() {
+        return v11LastRenderReport;
+      }
+
+      function renderFilteredOntoCanvasV10Core(srcCanvas, dstCanvas, eff) {
         if (!srcCanvas || !dstCanvas) return;
         const w = srcCanvas.width;
         const h = srcCanvas.height;
@@ -3780,6 +4004,30 @@ ${curveNodes}
               r *= scale109; g *= scale109; b *= scale109;
             }
 
+            // V10.10: independent film-channel density response. Channel offsets are
+            // centred around luminance so neutral greys remain stable; chroma gating
+            // progressively applies the stock character to coloured pixels only.
+            const v1010R = Number(p.V1010RedDensity || 0) / 30;
+            const v1010G = Number(p.V1010GreenDensity || 0) / 30;
+            const v1010B = Number(p.V1010BlueDensity || 0) / 30;
+            const v1010Gate = Number(p.V1010ChromaGate || 0) / 100;
+            if (v1010R || v1010G || v1010B) {
+              const ySep = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+              const maxSep = Math.max(r, g, b), minSep = Math.min(r, g, b);
+              const chromaSep = Math.max(0, Math.min(1, (maxSep - minSep) / 96));
+              const chromaWeight = (1 - v1010Gate) + v1010Gate * chromaSep;
+              const shadowWeight = 0.62 + 0.38 * (1 - ySep / 255);
+              const highlightWeight = 0.72 + 0.28 * (ySep / 255);
+              const channelScale = (v, weight) => 1 - (v * 0.045 * weight * chromaWeight);
+              const rrSep = r * channelScale(v1010R, shadowWeight);
+              const ggSep = g * channelScale(v1010G, 1.0);
+              const bbSep = b * channelScale(v1010B, highlightWeight);
+              // Keep overall luminance anchored to avoid unintended exposure shifts.
+              const yAfterSep = 0.2126 * rrSep + 0.7152 * ggSep + 0.0722 * bbSep;
+              const neutralCorrection = ySep / Math.max(1, yAfterSep);
+              r = rrSep * neutralCorrection; g = ggSep * neutralCorrection; b = bbSep * neutralCorrection;
+            }
+
             // Local red/orange halation around bright sources, using the pre-blurred energy map.
             if (haloData && haloWideData) {
               const hl = (0.2126 * haloData[idx] + 0.7152 * haloData[idx + 1] + 0.0722 * haloData[idx + 2]) / 255;
@@ -3951,6 +4199,36 @@ ${curveNodes}
               b *= vigGain;
             }
 
+            // V10.12: restrained print-paper and scan-character response.
+            // Luminance-based shaping preserves colour relationships.
+            const v1012Contrast = Number(p.V1012PrintContrast || 0) / 40;
+            const v1012Black = Number(p.V1012BlackDensity || 0) / 40;
+            const v1012Roll = Number(p.V1012HighlightRoll || 0) / 100;
+            const v1012Soft = Number(p.V1012ScanSoftness || 0) / 100;
+            if (v1012Contrast || v1012Black || v1012Roll) {
+              const yPrint = Math.max(0, Math.min(255, 0.2126 * r + 0.7152 * g + 0.0722 * b));
+              const ynPrint = yPrint / 255;
+              let yTarget = yPrint + v1012Contrast * 34 * (ynPrint - 0.46);
+              const toeMaskPrint = Math.pow(Math.max(0, 1 - ynPrint / 0.34), 2.2);
+              yTarget += v1012Black * 15 * toeMaskPrint;
+              if (v1012Roll > 0 && ynPrint > 0.62) {
+                const h = (ynPrint - 0.62) / 0.38;
+                yTarget -= v1012Roll * 18 * h * h;
+              }
+              yTarget = Math.max(0, Math.min(255, yTarget));
+              const printScale = yTarget / Math.max(1, yPrint);
+              r *= printScale; g *= printScale; b *= printScale;
+            }
+            // Local detail attenuation gives a subtle scan-softness impression.
+            // It is deliberately restrained and uses the existing base buffer.
+            if (v1012Soft > 0 && v92LocalBase) {
+              const baseY = 0.2126 * v92LocalBase[idx] + 0.7152 * v92LocalBase[idx + 1] + 0.0722 * v92LocalBase[idx + 2];
+              const currentY = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+              const localDetail = Math.max(-18, Math.min(18, currentY - baseY));
+              const correction = localDetail * v1012Soft * 0.16;
+              r -= correction; g -= correction; b -= correction;
+            }
+
             if (grainAmt > 0.001) {
               // V9.3: multi-scale silver-halide-inspired grain. All noise is seeded
               // from image coordinates, so preview and export render identically.
@@ -3958,11 +4236,16 @@ ${curveNodes}
               const medium = smoothNoise(x, y, Math.max(1.5, grainSize * 1.8), 0x51ed270b);
               const coarse = smoothNoise(x, y, Math.max(3, grainSize * 4.2), 0x68bc21eb);
               const fineWeight = grainFineMix * 0.38 * (1 - grainSoftness * 0.68);
-              const coarseWeight = 0.20 + grainSoftness * 0.18;
+              const clumpControl = Math.max(0, Math.min(1, Number(p.V1011GrainClump || 0) / 100));
+              const coarseWeight = 0.20 + grainSoftness * 0.18 + clumpControl * 0.22;
               const mediumWeight = Math.max(0.12, 1 - fineWeight - coarseWeight);
               const weightTotal = fineWeight + mediumWeight + coarseWeight;
               const luminanceGrain = (fine * fineWeight + medium * mediumWeight + coarse * coarseWeight) / weightTotal;
-              const grainTone = 0.72 + 0.28 * Math.sin(Math.PI * Math.min(1, Math.max(0, lum01)));
+              const shadowBias = Math.max(-1, Math.min(1, Number(p.V1011ShadowGrain || 0) / 100));
+              const highlightProtect = Math.max(0, Math.min(1, Number(p.V1011HighlightProtect || 0) / 100));
+              const shadowResponse = 1 + shadowBias * (1 - lum01) * 0.65;
+              const highlightResponse = 1 - highlightProtect * Math.pow(lum01, 1.7) * 0.82;
+              const grainTone = (0.72 + 0.28 * Math.sin(Math.PI * Math.min(1, Math.max(0, lum01)))) * shadowResponse * highlightResponse;
               const grainStrength = grainBaseStrength * grainTone;
               // A very light edge restraint keeps grain from looking like digital
               // sharpening noise around strong local transitions.
@@ -5754,6 +6037,87 @@ ${curveNodes}
       }
 
       // Analyze a single reference image across tone, split tone, 6-band HSL, tone curve, grain & vignette
+
+      // V11.2 Deep Reference Analysis: image statistics, not inferred camera metadata.
+      // The analysis is deliberately scene-aware and reports measurements separately
+      // from aesthetic estimates. Sampling is performed on the existing small analysis canvas.
+      function v112BuildDeepReferenceAnalysis(data, w, h) {
+        const lumHist = new Array(16).fill(0);
+        const satHist = new Array(12).fill(0);
+        const hueHist = new Array(12).fill(0);
+        const regions = Array.from({length:9}, () => ({count:0, lum:0, sat:0, r:0, g:0, b:0, edge:0, edgeN:0}));
+        const zones = {
+          shadows:{count:0,r:0,g:0,b:0,lum:0,sat:0},
+          midtones:{count:0,r:0,g:0,b:0,lum:0,sat:0},
+          highlights:{count:0,r:0,g:0,b:0,lum:0,sat:0}
+        };
+        let edgeSum=0, edgeSq=0, edgeN=0, clippedBlack=0, clippedWhite=0, pixelN=0;
+        const lumAt = (x,y) => {
+          const i=(y*w+x)*4;
+          return (0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2])/255;
+        };
+        for(let y=0;y<h;y++){
+          for(let x=0;x<w;x++){
+            const i=(y*w+x)*4, r=data[i]/255, g=data[i+1]/255, b=data[i+2]/255;
+            const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+            const lum=0.2126*r+0.7152*g+0.0722*b, sat=mx>0?d/mx:0;
+            const ri=Math.min(2,Math.floor(y/h*3)), ci=Math.min(2,Math.floor(x/w*3));
+            const reg=regions[ri*3+ci];
+            reg.count++; reg.lum+=lum; reg.sat+=sat; reg.r+=r; reg.g+=g; reg.b+=b;
+            lumHist[Math.min(15,Math.floor(lum*16))]++;
+            satHist[Math.min(11,Math.floor(sat*12))]++;
+            if(lum<0.28) zones.shadows.count++, zones.shadows.r+=r,zones.shadows.g+=g,zones.shadows.b+=b,zones.shadows.lum+=lum,zones.shadows.sat+=sat;
+            else if(lum>0.72) zones.highlights.count++, zones.highlights.r+=r,zones.highlights.g+=g,zones.highlights.b+=b,zones.highlights.lum+=lum,zones.highlights.sat+=sat;
+            else zones.midtones.count++, zones.midtones.r+=r,zones.midtones.g+=g,zones.midtones.b+=b,zones.midtones.lum+=lum,zones.midtones.sat+=sat;
+            if(mx>0.08 && d>0.035){
+              let hue=0;
+              if(mx===r) hue=((g-b)/d+(g<b?6:0))*60;
+              else if(mx===g) hue=((b-r)/d+2)*60;
+              else hue=((r-g)/d+4)*60;
+              hueHist[Math.min(11,Math.floor((((hue%360)+360)%360)/30))]++;
+            }
+            if(r<0.012 && g<0.012 && b<0.012) clippedBlack++;
+            if(r>0.985 && g>0.985 && b>0.985) clippedWhite++;
+            if(x+1<w && y+1<h){
+              const dx=Math.abs(lum-lumAt(x+1,y)), dy=Math.abs(lum-lumAt(x,y+1));
+              const e=(dx+dy)*0.5;
+              edgeSum+=e; edgeSq+=e*e; edgeN++;
+              reg.edge+=e; reg.edgeN++;
+            }
+            pixelN++;
+          }
+        }
+        const normHist = (arr) => arr.map(v=>Number((v/Math.max(1,pixelN)).toFixed(5)));
+        const avgZone = z => {
+          const n=Math.max(1,z.count);
+          return {coverage:Number((z.count/Math.max(1,pixelN)*100).toFixed(2)),
+            meanLuminance:Number((z.lum/n).toFixed(4)), meanSaturation:Number((z.sat/n).toFixed(4)),
+            meanRGB:[z.r/n,z.g/n,z.b/n].map(v=>Number(v.toFixed(4))),
+            castRG:Number(((z.r-z.g)/n).toFixed(4)), castGB:Number(((z.g-z.b)/n).toFixed(4))};
+        };
+        const meanEdge=edgeSum/Math.max(1,edgeN);
+        const edgeVar=Math.max(0,edgeSq/Math.max(1,edgeN)-meanEdge*meanEdge);
+        return {
+          schema:'aomsamut.reference-analysis/1.0',
+          sampling:{width:w,height:h,pixels:pixelN,method:'uniform-downsampled-sRGB-pixel-statistics'},
+          histograms:{luminance16:normHist(lumHist), saturation12:normHist(satHist), hue12:normHist(hueHist)},
+          tonalZones:{shadows:avgZone(zones.shadows),midtones:avgZone(zones.midtones),highlights:avgZone(zones.highlights)},
+          spatialGrid:regions.map((r,i)=>({region:['top-left','top-center','top-right','middle-left','center','middle-right','bottom-left','bottom-center','bottom-right'][i],
+            coverage:Number((r.count/Math.max(1,pixelN)*100).toFixed(2)),
+            meanLuminance:Number((r.lum/Math.max(1,r.count)).toFixed(4)),
+            meanSaturation:Number((r.sat/Math.max(1,r.count)).toFixed(4)),
+            meanRGB:[r.r,r.g,r.b].map(v=>Number((v/Math.max(1,r.count)).toFixed(4))),
+            edgeEnergy:Number((r.edge/Math.max(1,r.edgeN)).toFixed(5))})),
+          textureDiagnostics:{meanNeighbourEdge:Number(meanEdge.toFixed(5)),edgeVariation:Number(Math.sqrt(edgeVar).toFixed(5)),
+            note:'Edge energy combines scene detail, sharpening, compression and texture; it is not a direct film-grain measurement.'},
+          clipping:{nearBlackPercent:Number((clippedBlack/Math.max(1,pixelN)*100).toFixed(2)),
+            nearWhitePercent:Number((clippedWhite/Math.max(1,pixelN)*100).toFixed(2))},
+          interpretationLimits:['Measurements describe rendered reference pixels, not original camera settings.',
+            'Regional differences may be caused by subject placement or lighting, not an applied vignette or local adjustment.',
+            'Grain, halation, bloom, lens profile and sharpening cannot be uniquely recovered from a flattened image.']
+        };
+      }
+
       function analyzeSingleReferenceImage(img, sourceLabel = 'Reference') {
         const sampleCanvas = document.createElement('canvas');
         sampleCanvas.width = 160;
@@ -6021,7 +6385,8 @@ ${curveNodes}
           meanRGB: { r: Number(meanR.toFixed(1)), g: Number(meanG.toFixed(1)), b: Number(meanB.toFixed(1)) },
           perceptual: perceptualMetrics,
           shadowDepth: Number(Math.max(0, Math.min(100, (1 - avgShadowL) * 100)).toFixed(1)),
-          suggestedV3
+          suggestedV3,
+          deepAnalysis: v112BuildDeepReferenceAnalysis(data, w, h)
         };
 
         const params = normalizeParams({
@@ -6158,6 +6523,42 @@ ${curveNodes}
           };
         }
         referenceMetrics.suggestedV3 = Object.fromEntries(V3_FILM_SLIDERS.map((spec) => [spec.key, avgParams[spec.key]]));
+        const deepSources = analyses.map(a => a.referenceMetrics?.deepAnalysis).filter(Boolean);
+        if (deepSources.length) {
+          const meanArray = key => (deepSources[0][key] || []).map((_,i) => Number((deepSources.reduce((s,d)=>s+Number(d[key]?.[i]||0),0)/deepSources.length).toFixed(5)));
+          const meanMetric = getter => Number((deepSources.reduce((s,d)=>s+Number(getter(d)||0),0)/deepSources.length).toFixed(5));
+          referenceMetrics.deepAnalysis = {
+            ...deepSources[0],
+            sourceCount:deepSources.length,
+            histograms:{
+              luminance16:meanArray('histograms.luminance16'),
+              saturation12:meanArray('histograms.saturation12'),
+              hue12:meanArray('histograms.hue12')
+            },
+            tonalZones: Object.fromEntries(['shadows','midtones','highlights'].map(zone=>[zone,{
+              coverage:meanMetric(d=>d.tonalZones?.[zone]?.coverage),
+              meanLuminance:meanMetric(d=>d.tonalZones?.[zone]?.meanLuminance),
+              meanSaturation:meanMetric(d=>d.tonalZones?.[zone]?.meanSaturation),
+              meanRGB:[0,1,2].map(i=>meanMetric(d=>d.tonalZones?.[zone]?.meanRGB?.[i])),
+              castRG:meanMetric(d=>d.tonalZones?.[zone]?.castRG),
+              castGB:meanMetric(d=>d.tonalZones?.[zone]?.castGB)
+            }])),
+            spatialGrid:deepSources[0].spatialGrid.map((cell,i)=>({...cell,
+              meanLuminance:meanMetric(d=>d.spatialGrid?.[i]?.meanLuminance),
+              meanSaturation:meanMetric(d=>d.spatialGrid?.[i]?.meanSaturation),
+              meanRGB:[0,1,2].map(k=>meanMetric(d=>d.spatialGrid?.[i]?.meanRGB?.[k])),
+              edgeEnergy:meanMetric(d=>d.spatialGrid?.[i]?.edgeEnergy)})),
+            textureDiagnostics:{
+              meanNeighbourEdge:meanMetric(d=>d.textureDiagnostics?.meanNeighbourEdge),
+              edgeVariation:meanMetric(d=>d.textureDiagnostics?.edgeVariation),
+              note:'Averaged edge diagnostics; not a direct grain measurement.'
+            },
+            clipping:{
+              nearBlackPercent:meanMetric(d=>d.clipping?.nearBlackPercent),
+              nearWhitePercent:meanMetric(d=>d.clipping?.nearWhitePercent)
+            }
+          };
+        }
         const combinedLook = {
           name: `Match · ${combinedLabel}`.slice(0, 60),
           referenceMetrics,
@@ -6445,6 +6846,7 @@ ${curveNodes}
           const adaptiveLook = targetCanvas && targetCanvas.width ? adaptReferenceLookToTarget(combined, targetCanvas) : combined;
           renderReferenceAnalysis(combined.referenceMetrics, combined.referenceCount || valid.length);
           state.lastMatchedFull = adaptiveLook;
+          v111RenderMatchProfile();
           ['calWarmth','calShadow','calContrast','calColour','calGrain'].forEach(id => { const el=document.getElementById(id); if(el) el.value='0'; });
           state.matchStrength = 100;
           const strengthSlider = document.getElementById('matchStrengthSlider');
@@ -6915,6 +7317,13 @@ ${curveNodes}
             state.params = parsed.params;
             state.hsl = parsed.hsl;
             state.curves = parsed.curves;
+            if (parsed.aomsamutLookProfile?.matching) {
+              const matchMeta = parsed.aomsamutLookProfile.matching;
+              state.matchStrength = Number(matchMeta.strength ?? 100);
+              state.matchMode = matchMeta.mode || 'relative';
+              state.matchRecipe = matchMeta.recipe || 'complete';
+              state.lastMatchedFull = { name:state.name, referenceCount:Number(matchMeta.referenceCount || 0), referenceMetrics:matchMeta.referenceMetrics || null, targetAdaptation:matchMeta.targetAdaptation || null, params:state.params, hsl:state.hsl, curves:state.curves };
+            }
             if (parsed.rawDevelop) {
               Object.assign(rawDevelop, parsed.rawDevelop);
               const rawIds = { exposure: 'rawDevExposure', temp: 'rawDevTemp', tint: 'rawDevTint', highlights: 'rawDevHighlights', shadows: 'rawDevShadows' };
@@ -6924,6 +7333,7 @@ ${curveNodes}
             syncSliderInputsFromState();
             renderPresetButtons();
             commitFullStateUpdate();
+            if (parsed.aomsamutLookProfile) v111RenderMatchProfile(parsed.aomsamutLookProfile);
             showToast(`Imported "${parsed.name}" from .XMP`);
           } catch (err) {
             showToast(err.message || 'Failed to parse .XMP file.');
@@ -7179,6 +7589,10 @@ ${curveNodes}
           const files = e.target.files;
           if (files && files.length) applyReferenceLookFromFiles(files);
         });
+        document.getElementById('v111ExportLookProfileBtn')?.addEventListener('click', v111DownloadLookProfile);
+        const v111ImportInput = document.getElementById('v111ImportLookProfileInput');
+        document.getElementById('v111ImportLookProfileBtn')?.addEventListener('click', () => { if (v111ImportInput) { v111ImportInput.value=''; v111ImportInput.click(); } });
+        v111ImportInput?.addEventListener('change', (e) => { const file=e.target.files?.[0]; if(file) v111ImportLookProfileFile(file); });
 
         const matchRecipeSelect = document.getElementById('matchRecipeSelect');
         if (matchRecipeSelect) {
