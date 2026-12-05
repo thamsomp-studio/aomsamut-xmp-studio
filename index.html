@@ -324,7 +324,7 @@
       #filmLibrary #mobileLibraryToggle { display: none !important; }
     }
   
-    /* V12.5 MOBILE REPAIR — final phone rules override legacy layout patches. */
+    /* V12.6 MOBILE REPAIR — final phone rules override legacy layout patches. */
     @media (max-width: 767px) {
       html, body {
         width: 100% !important;
@@ -520,6 +520,69 @@
   }
   header > div > div:last-child > input {
     flex: 0 0 auto;
+  }
+}
+</style>
+
+
+<style id="v126-mobile-header-height-fix">
+@media (max-width: 767px) {
+  /* On phones, let the document flow naturally. Do not let the header or
+     workspace flex items absorb spare viewport height. */
+  html, body {
+    height: auto !important;
+    min-height: 100% !important;
+  }
+  body {
+    display: block !important;
+    min-height: 100svh !important;
+    overflow-x: hidden !important;
+  }
+  body > header {
+    display: block !important;
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: none !important;
+    margin: 0 !important;
+    padding: 12px !important;
+  }
+  body > header > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    align-content: flex-start !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: none !important;
+    gap: 10px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  body > header > div > div:first-child,
+  body > header > div > div:last-child {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+  body > header > div > div:last-child {
+    justify-content: flex-start !important;
+    align-content: flex-start !important;
+  }
+  body > main#studioWorkspace {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin-top: 0 !important;
   }
 }
 </style>
