@@ -365,7 +365,7 @@
         <button id="matchLookBtn" type="button" title="Match look from 1 or more reference photos (HSL, tone curve, grain/vignette, strength)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-accent border border-lab-accent/40 transition flex items-center gap-1.5 whitespace-nowrap">
           <span>Match Look</span>
         </button>
-          <p class="mt-2 text-[10px] leading-relaxed text-lab-muted">V12.0 matching workflow: load your original photo first, then select 1–5 reference photos. The Studio analyses them, adapts the look to your target, refines the rendered result, and refreshes comparison. Match Look compares measurable image-wide tone and colour. It cannot recover the original edit history, camera settings, film stock, local masks, or optical effects from a flattened reference. Export both the Adobe XMP preset and the AOMSAMUT Look Profile when you need the complete Studio recipe.</p>
+          <p class="mt-2 text-[10px] leading-relaxed text-lab-muted">V12.0 matching workflow: load your original photo first, then select 1–5 reference photos. The Studio analyses them, adapts the look to your target, refines the rendered result, and refreshes comparison. Match Look compares measurable image-wide tone and colour. It cannot recover the original edit history, camera settings, film stock, local masks, or optical effects from a flattened reference. Export Adobe XMP for supported global develop settings; export the AOMSAMUT Look Profile for additional Studio-only settings when you need the complete Studio recipe.</p>
         <input id="matchLookPhotoInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif" multiple class="hidden" />
         <button id="exportJsonBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition flex items-center gap-1.5 whitespace-nowrap">
           <span>Export .JSON</span>
@@ -898,6 +898,10 @@
                 </div>
               </div>
               <div id="comparisonMetrics" class="text-[9px] leading-relaxed text-lab-muted">Load a reference and an original photo, then refresh to capture the comparison.</div>
+              <div class="mt-2 rounded-lg border border-lab-line bg-lab-bg p-2">
+                <div class="text-[9px] uppercase tracking-wide text-lab-muted mb-1">Regional match diagnostics</div>
+                <div id="v122RegionalMatchStatus" class="text-[9px] leading-relaxed text-lab-muted">Load a reference and original photo, then refresh comparison to inspect normalized 3×3 regional differences.</div>
+              </div>
             </div>
             <p id="referenceAnalysisNote" class="text-[9px] leading-relaxed text-lab-muted">Reference matching analyses tonal distribution, colour balance, texture and highlight structure. Channel percentiles and shadow/midtone/highlight chroma are analysed separately. Grain and halation remain visual estimates, not reliable recovery of original capture settings.</p><p class="text-[10px] leading-relaxed text-amber-300/90">V10.3 adds bounded per-stock calibration offsets for density, highlight shoulder, exposure saturation, colour crossover and grain; V10.2 adds four-stock comparison; V10.1 adds selectable Portra 400, Gold 200, Fujifilm 400 and CineStill 800T character recipes using the V10 rendering controls; V10.0 adds a restrained film-density, highlight-shoulder, exposure-aware saturation and luminance-conditioned colour-crossover layer; V9.8 adds fixed-baseline optical A/B preview snapshots; V9.7 adds selectable optical character starting points and editable lens/focus profiles; V9.6 adds a radial focus plane and gradual edge defocus over V9.5 edge-weighted lens softness, colour fringing and optical falloff; V9.4 dual-radius halation and bloom, V9.3 multi-scale grain and V9.2 spatial rendering; V9.1 colour-range protection controls remain on top of V9.0 channel-percentile, regional-chroma and shadow/highlight diagnostics; V8.9 target-scene adaptation and comparison tools remain and retains manual calibration controls to image-derived tonal analysis with the European 35mm colour profile. It adapts exposure from each reference but applies a consistent warm-highlight / green-cyan-shadow character. It is a reproducible style estimate, not recovery of the original film stock or camera settings.</p>
           </div>
@@ -6924,6 +6928,70 @@ ${curveNodes}
         const zoomValue = document.getElementById('v118ZoomValue');
         if(zoomValue) zoomValue.textContent = `${v118Zoom.toFixed(1)}×`;
       }
+      // V12.2: normalized regional diagnostics for reference/target look comparison.
+      // This is diagnostic only; scene content and composition differences are not "corrected".
+      function v122SampleImageRegions(source, cols=3, rows=3) {
+        const sw = source?.naturalWidth || source?.width || 0;
+        const sh = source?.naturalHeight || source?.height || 0;
+        if (!sw || !sh) return null;
+        const c = document.createElement('canvas');
+        c.width = cols * 16; c.height = rows * 16;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return null;
+        ctx.drawImage(source, 0, 0, c.width, c.height);
+        const out = [];
+        for (let ry=0; ry<rows; ry++) for (let cx=0; cx<cols; cx++) {
+          const d = ctx.getImageData(cx*16, ry*16, 16, 16).data;
+          let r=0,g=0,b=0,l=0,sat=0,n=0;
+          for (let i=0;i<d.length;i+=4) {
+            const R=d[i]/255,G=d[i+1]/255,B=d[i+2]/255;
+            r+=R;g+=G;b+=B;
+            const mx=Math.max(R,G,B), mn=Math.min(R,G,B);
+            l+=0.2126*R+0.7152*G+0.0722*B;
+            sat+=mx>0 ? (mx-mn)/mx : 0; n++;
+          }
+          out.push({x:cx,y:ry,r:r/n,g:g/n,b:b/n,l:l/n,sat:sat/n});
+        }
+        return out;
+      }
+
+      function v122BuildRegionalDiagnostics(reference, target) {
+        const a=v122SampleImageRegions(reference), b=v122SampleImageRegions(target);
+        if(!a || !b || a.length!==b.length) return null;
+        const regions=a.map((ref,i)=>{
+          const tar=b[i];
+          return {
+            x:ref.x,y:ref.y,
+            luminanceDelta:Number((ref.l-tar.l).toFixed(4)),
+            redGreenDelta:Number(((ref.r-ref.g)-(tar.r-tar.g)).toFixed(4)),
+            blueYellowDelta:Number(((ref.b-(ref.r+ref.g)/2)-(tar.b-(tar.r+tar.g)/2)).toFixed(4)),
+            saturationDelta:Number((ref.sat-tar.sat).toFixed(4))
+          };
+        });
+        const avg=key=>regions.reduce((sum,item)=>sum+item[key],0)/regions.length;
+        return {
+          grid:'3x3 normalized image regions',
+          regions,
+          averages:{
+            luminanceDelta:Number(avg('luminanceDelta').toFixed(4)),
+            redGreenDelta:Number(avg('redGreenDelta').toFixed(4)),
+            blueYellowDelta:Number(avg('blueYellowDelta').toFixed(4)),
+            saturationDelta:Number(avg('saturationDelta').toFixed(4))
+          },
+          caution:'Regions are compared by normalized position, not semantic content. These values are diagnostic and must not be used as automatic local masks.'
+        };
+      }
+
+      function v122RenderRegionalDiagnostics(reference, target) {
+        const report=v122BuildRegionalDiagnostics(reference,target);
+        const host=document.getElementById('v122RegionalMatchStatus');
+        if(!host) return report;
+        if(!report){host.textContent='Regional analysis unavailable for these images.';return null;}
+        const a=report.averages;
+        host.textContent=`3×3 region diagnostics · Luma Δ ${a.luminanceDelta>=0?'+':''}${a.luminanceDelta} · R–G Δ ${a.redGreenDelta>=0?'+':''}${a.redGreenDelta} · B–Y Δ ${a.blueYellowDelta>=0?'+':''}${a.blueYellowDelta} · Saturation Δ ${a.saturationDelta>=0?'+':''}${a.saturationDelta}. Positional comparison only; not semantic object matching.`;
+        return report;
+      }
+
       function v118SampleRegion(event) {
         const stage=document.getElementById('v118WipeStage'), info=document.getElementById('v118RegionInfo');
         const ref=window.__aomsamutCompareReferenceImage,result=document.getElementById('previewCanvas');
@@ -6971,6 +7039,7 @@ ${curveNodes}
         drawComparisonImage('comparisonOriginalCanvas', original);
         drawComparisonImage('comparisonResultCanvas', result);
         v118InitComparison(); v118UpdateWipe();
+        v122RenderRegionalDiagnostics(ref, result);
         const a=comparisonCanvasStats('comparisonReferenceCanvas'), b=comparisonCanvasStats('comparisonResultCanvas');
         const metrics=document.getElementById('comparisonMetrics');
         if (a && b && metrics) {
@@ -6985,7 +7054,7 @@ ${curveNodes}
         const original=document.getElementById('originalCanvas');
         const result=document.getElementById('previewCanvas');
         if(!ref || !original?.width || !result?.width) { showToast('Load reference and original photos, then refresh comparison.'); return; }
-        const report={tool:'AOMSAMUT XMP STUDIO',version:'V12.1',createdAt:new Date().toISOString(),profile:'European 35mm Colour Match',reference:{width:ref.naturalWidth||ref.width,height:ref.naturalHeight||ref.height},original:{width:original.width,height:original.height},result:{width:result.width,height:result.height},sampledStats:{reference:comparisonCanvasStats('comparisonReferenceCanvas'),result:comparisonCanvasStats('comparisonResultCanvas')},limitations:'Image-wide RGB/luminance averages are diagnostic only and do not establish perceptual or pixel-identical matching.'};
+        const report={tool:'AOMSAMUT XMP STUDIO',version:'V12.2',createdAt:new Date().toISOString(),profile:'European 35mm Colour Match',reference:{width:ref.naturalWidth||ref.width,height:ref.naturalHeight||ref.height},original:{width:original.width,height:original.height},result:{width:result.width,height:result.height},sampledStats:{reference:comparisonCanvasStats('comparisonReferenceCanvas'),result:comparisonCanvasStats('comparisonResultCanvas')},limitations:'Image-wide RGB/luminance averages are diagnostic only and do not establish perceptual or pixel-identical matching.'};
         const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='AOMSAMUT_V9_8_Comparison_Report.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
       }
 
@@ -7261,6 +7330,13 @@ ${curveNodes}
 
           renderReferenceAnalysis(combined.referenceMetrics, combined.referenceCount || valid.length);
           state.lastMatchedFull = refinedLook;
+          state.lastReferenceMatchDiagnostics = {
+            referenceCount: valid.length,
+            targetAdapted: hasTarget,
+            createdAt: new Date().toISOString(),
+            method: 'image-wide reference analysis + bounded target adaptation + iterative refinement',
+            limitation: 'Not semantic object matching; regional positional diagnostics do not create local masks.'
+          };
           state.matchStrength = 100;
           const strengthSlider = document.getElementById('matchStrengthSlider');
           const strengthVal = document.getElementById('matchStrengthValue');
