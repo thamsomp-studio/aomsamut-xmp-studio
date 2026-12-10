@@ -141,7 +141,7 @@
     </div>
   </header>
 
-  <!-- Toast / Status Banner (replaces alert/confirm) -->
+  <!-- Toast Status Notification -->
   <div id="statusToast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl bg-lab-panel border border-lab-accent/60 px-4 py-3 text-xs text-lab-ink shadow-2xl flex items-start gap-2.5">
     <span class="mt-0.5 w-2 h-2 rounded-full bg-lab-accent shrink-0"></span>
     <span id="statusToastText" class="leading-relaxed"></span>
@@ -150,7 +150,7 @@
   <!-- Main 3-Column Darkroom Workspace -->
   <main class="flex-1 min-h-0 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:overflow-hidden">
 
-    <!-- LEFT COLUMN: Preset Library (Starters + 35mm Film Stocks + Saved Custom) -->
+    <!-- LEFT COLUMN: Preset Library -->
     <aside class="lg:col-span-3 min-h-0 lg:h-full rounded-2xl bg-lab-surface border border-lab-line p-4 flex flex-col gap-3.5 lg:overflow-y-auto overscroll-contain">
       <div class="flex items-center justify-between">
         <div>
@@ -181,7 +181,7 @@
         </div>
       </div>
 
-      <!-- Custom Presets Section (shown when saved) -->
+      <!-- Custom Presets Section -->
       <div id="customPresetsSection" class="hidden space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Saved Custom Presets</span>
@@ -242,7 +242,7 @@
             <button type="button" data-scene="mono" class="scene-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-lab-panel text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">Mono Study</button>
           </div>
           <div class="flex items-center gap-2">
-            <button id="filmFrameToggleBtn" type="button" title="Toggle subtle 35mm carrier frame & sprocket marks on preview" class="px-2 py-0.5 rounded-lg text-[10px] font-mono bg-lab-panel hover:bg-lab-card text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">
+            <button id="filmFrameToggleBtn" type="button" title="Toggle subtle 35mm carrier frame & metadata on preview & JPG export" class="px-2 py-0.5 rounded-lg text-[10px] font-mono bg-lab-panel hover:bg-lab-card text-lab-muted hover:text-lab-ink border border-lab-line transition whitespace-nowrap">
               35mm Frame: Off
             </button>
             <span class="text-[10px] font-mono text-lab-muted hidden xl:inline whitespace-nowrap">Space: Before/After · R: Reset</span>
@@ -251,35 +251,28 @@
 
         <!-- Interactive Split-Comparison Preview Stage -->
         <div id="dropStage" class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-lab-bg border border-lab-line select-none group">
-          <!-- Filtered (After) Canvas -->
           <canvas id="previewCanvas" class="w-full h-full object-cover block"></canvas>
 
-          <!-- Original (Before) Clipped Layer -->
           <div id="beforeClipLayer" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
             <canvas id="originalCanvas" class="w-full h-full object-cover block"></canvas>
           </div>
 
-          <!-- Optional 35mm Carrier Border Overlay -->
           <div id="filmCarrierOverlay" class="hidden pointer-events-none absolute inset-0 border-[10px] border-black/85 rounded-xl shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] z-10">
             <span class="absolute -top-2 left-3 px-1.5 py-0.2 rounded bg-black/90 text-[9px] font-mono tracking-widest text-lab-muted border border-white/10">
               35MM · 24×36
             </span>
           </div>
 
-          <!-- Film Grain Visual Overlay -->
           <div id="grainOverlay" class="absolute inset-0 checker-film-grain opacity-0"></div>
 
-          <!-- Split Divider Line & Handle -->
           <div id="splitHandle" role="slider" tabindex="0" aria-label="Before and after split comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 bg-lab-ink/90 shadow-[0_0_12px_rgba(0,0,0,0.85)] cursor-ew-resize z-10 touch-none">
             <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-lab-panel/95 border-2 border-lab-accent text-lab-ink flex items-center justify-center text-xs font-mono shadow-xl">
               ⇄
             </div>
           </div>
 
-          <!-- 4-Up Stock Comparison Grid Overlay -->
           <div id="grid4Overlay" class="hidden absolute inset-0 z-10 bg-lab-bg p-2 grid grid-cols-2 grid-rows-2 gap-2"></div>
 
-          <!-- Top Badges -->
           <span id="beforeBadge" class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-mono uppercase tracking-wider bg-black/70 text-lab-ink border border-white/10 pointer-events-none z-10">
             Before
           </span>
@@ -287,7 +280,6 @@
             Cine Still 35mm
           </span>
 
-          <!-- Bottom Caption & Drag-Drop Hint -->
           <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none z-10">
             <span id="sceneMetaLabel" class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-black/70 text-lab-muted border border-white/10 truncate">
               35mm · Kathu &amp; Andaman Coast · Drag slider or drop image
@@ -297,7 +289,6 @@
             </span>
           </div>
 
-          <!-- Drag & Drop Overlay -->
           <div id="dragOverlay" class="hidden absolute inset-0 z-20 bg-lab-bg/90 border-2 border-dashed border-lab-accent flex flex-col items-center justify-center p-4 text-center">
             <p class="text-xs font-semibold uppercase tracking-wider text-lab-accent">Drop Photo or .XMP Preset</p>
             <p class="text-[11px] text-lab-muted mt-1">Supports JPEG/PNG/WebP photos or Lightroom .XMP files locally</p>
@@ -375,7 +366,7 @@
         </button>
       </div>
 
-      <!-- Preset Identity & Monochrome Toggle -->
+      <!-- Preset Identity, Match Look & Monochrome Toggle -->
       <div class="space-y-3 bg-lab-panel/70 border border-lab-line rounded-xl p-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
@@ -401,7 +392,7 @@
           <input id="presetAmountSlider" type="range" min="0" max="100" step="1" value="100" class="lab-slider" />
         </div>
 
-        <!-- Match Look Strength Slider & Quick Save Custom Preset Bar -->
+        <!-- Match Look Engine Controls -->
         <div id="matchLookPanel" class="space-y-2 pt-2 border-t border-lab-line/70">
           <div class="flex items-center justify-between text-[11px]">
             <label for="matchStrengthSlider" class="text-lab-accent font-semibold">Match Look Strength</label>
@@ -463,7 +454,7 @@
         <div id="grainSlidersContainer" class="space-y-2.5"></div>
       </div>
 
-      <!-- Split Toning -->
+      <!-- Split Toning & Luminance Balance -->
       <div class="space-y-2.5 bg-lab-panel/70 border border-lab-line rounded-xl p-3">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-mono uppercase tracking-widest text-lab-accent">Split Toning &amp; Luminance Balance</span>
@@ -531,7 +522,7 @@
       const MAX_PREVIEW_DIM = 1280;
       const HSL_CHANNELS = ['red', 'orange', 'yellow', 'green', 'aqua', 'blue'];
 
-      // Complete catalog of 25 built-in 35mm presets (8 Starters + 17 Film Stocks)
+      // 25 built-in 35mm presets (8 Starters + 17 Film Stocks)
       const BUILTIN_PRESETS = [
         {
           id: 'starter_cine_still',
@@ -1424,6 +1415,36 @@
         }
       }
 
+      function selectPreset(presetId) {
+        const found = findPresetById(presetId);
+        if (!found) return;
+        pushUndoState();
+        const normalizedParams = normalizeParams(found.params);
+        const normalizedHsl = normalizeHsl(found.hsl);
+        const normalizedCurves = found.curves ? cloneData(found.curves) : createDefaultCurves(normalizedParams);
+
+        state.activePresetId = found.id;
+        state.baseSnapshot = normalizeParams(normalizedParams);
+        state.baseHsl = normalizeHsl(normalizedHsl);
+        state.baseCurves = cloneData(normalizedCurves);
+        state.baseMonochrome = Boolean(found.monochrome);
+
+        state.name = found.name;
+        state.group = found.group;
+        state.desc = found.desc;
+        state.monochrome = Boolean(found.monochrome);
+        state.amount = 100;
+        state.params = normalizeParams(normalizedParams);
+        state.hsl = normalizeHsl(normalizedHsl);
+        state.curves = cloneData(normalizedCurves);
+
+        syncIdentityInputsFromState();
+        syncSliderInputsFromState();
+        renderPresetButtons();
+        onParamsMutated({ skipHistory: true });
+        showToast(`Loaded "${found.name}"`);
+      }
+
       function computeEffectiveState(sourceState = state) {
         const t = Math.min(1, Math.max(0, (sourceState.amount ?? 100) / 100));
         const effParams = {};
@@ -2012,15 +2033,6 @@ ${curveXmlItems}
         ];
       }
 
-      function applyFilmicHighlightShoulder(val01, knee = 0.78, strength = 0.25) {
-        if (val01 <= knee || strength <= 0) return val01;
-        const span = Math.max(1e-4, 1 - knee);
-        const t = Math.min(1, (val01 - knee) / span);
-        const compressed = t / (1 + t * strength * 1.1);
-        return knee + compressed * span;
-      }
-
-      // Compute normalized shoulder roll-off so endpoint mapping stays smooth at 1.0
       function applyShoulderWithEndpoint(val01, knee = 0.84, strength = 0.18) {
         if (val01 <= knee || strength <= 0) return val01;
         const span = Math.max(1e-4, 1 - knee);
@@ -2067,15 +2079,14 @@ ${curveXmlItems}
           const h = (((hueDeg % 360) + 360) % 360) / 60;
           const i = Math.floor(h);
           const f = h - i;
-          const q = val * (1 - satFrac * f);
           const t = val * (1 - satFrac * (1 - f));
           const v = val;
           if (i === 0) return [v, t, val * (1 - satFrac)];
-          if (i === 1) return [q, v, val * (1 - satFrac)];
+          if (i === 1) return [val * (1 - satFrac * f), v, val * (1 - satFrac)];
           if (i === 2) return [val * (1 - satFrac), v, t];
-          if (i === 3) return [val * (1 - satFrac), q, v];
+          if (i === 3) return [val * (1 - satFrac), val * (1 - satFrac * f), v];
           if (i === 4) return [t, val * (1 - satFrac), v];
-          return [v, val * (1 - satFrac), q];
+          return [v, val * (1 - satFrac), val * (1 - satFrac * f)];
         };
 
         const shTint = hslToRgb(p.SplitToningShadowHue ?? 200, shSat, 1);
@@ -2702,12 +2713,6 @@ ${curveXmlItems}
         }
       }
 
-      // Trigger full preview & XMP sync cleanly after discrete actions
-      function commitFullStateUpdate() {
-        pendingFast = false;
-        onParamsMutated({ fast: false });
-      }
-
       function createPresetButton(preset) {
         const btn = document.createElement('div');
         const isSelected = preset.id === state.activePresetId;
@@ -3095,7 +3100,6 @@ ${curveXmlItems}
         let exportCanvas = srcCanvas;
 
         if (activeImg) {
-          // Render at full original resolution (with clipping warning temporarily off for clean export)
           const origW = Math.max(2, activeImg.naturalWidth || activeImg.width || 800);
           const origH = Math.max(2, activeImg.naturalHeight || activeImg.height || 600);
           const fullRaw = document.createElement('canvas');
@@ -3119,7 +3123,6 @@ ${curveXmlItems}
 
         if (!exportCanvas || !exportCanvas.width || !exportCanvas.height) return;
 
-        // Bake the 35mm carrier frame & frame metadata into the exported JPG when enabled
         if (state.filmFrameOverlay) {
           const framed = document.createElement('canvas');
           framed.width = exportCanvas.width;
@@ -3234,11 +3237,14 @@ ${curveXmlItems}
         }
       }
 
-      // Analyze a single reference image across tone, split tone, 6-band HSL, tone curve, grain & vignette
+      // Analyze a single reference photo across luminance quantiles, color casts, HSL bands, grain & vignette
       function analyzeSingleReferenceImage(img, sourceLabel = 'Reference') {
         const sampleCanvas = document.createElement('canvas');
-        sampleCanvas.width = 160;
-        sampleCanvas.height = 120;
+        const rawW = Math.max(1, img.naturalWidth || img.width || 160);
+        const rawH = Math.max(1, img.naturalHeight || img.height || 120);
+        const aspect = rawH / rawW;
+        sampleCanvas.width = 240;
+        sampleCanvas.height = Math.max(120, Math.min(240, Math.round(240 * aspect)));
         const sCtx = sampleCanvas.getContext('2d');
         sCtx.drawImage(img, 0, 0, sampleCanvas.width, sampleCanvas.height);
         const w = sampleCanvas.width;
@@ -3292,10 +3298,10 @@ ${curveXmlItems}
             sumL2 += l01 * l01;
             sumSat += sat;
 
-            if (l01 < 0.32) {
+            if (l01 < 0.34) {
               shL += l01; shCount++;
               shR += r; shG += g; shB += b; shColorCount++;
-            } else if (l01 > 0.68) {
+            } else if (l01 > 0.66) {
               hiL += l01; hiCount++;
               hiR += r; hiG += g; hiB += b; hiColorCount++;
             }
@@ -3314,7 +3320,7 @@ ${curveXmlItems}
               diffCount++;
             }
 
-            if (sat > 0.14 && maxC - minC > 8) {
+            if (sat > 0.12 && maxC - minC > 6) {
               const d = maxC - minC;
               let hueDeg = 0;
               if (maxC === r) hueDeg = ((g - b) / d + (g < b ? 6 : 0)) * 60;
@@ -3322,9 +3328,10 @@ ${curveXmlItems}
               else hueDeg = ((r - g) / d + 4) * 60;
               hueDeg = (((hueDeg % 360) + 360) % 360);
 
+              const midWt = 1 - Math.abs(l01 - 0.52) * 0.7;
               HSL_CHANNELS.forEach((ch) => {
-                const wt = hueWeight(hueDeg - hslCenters[ch], 42);
-                if (wt > 0.05) {
+                const wt = hueWeight(hueDeg - hslCenters[ch], 46) * (0.4 + sat * 1.4) * Math.max(0.35, midWt);
+                if (wt > 0.03) {
                   hslAcc[ch].wSum += wt;
                   hslAcc[ch].satSum += sat * wt;
                   hslAcc[ch].lumSum += l01 * wt;
@@ -3344,11 +3351,11 @@ ${curveXmlItems}
           const mx = Math.max(rr, gg, bb);
           const mn = Math.min(rr, gg, bb);
           const d = mx - mn;
-          if (d < 2) return 205;
+          if (d < 1.5) return 205;
           let hDeg = 0;
           if (mx === rr) hDeg = ((gg - bb) / d + (gg < bb ? 6 : 0)) * 60;
           else if (mx === gg) hDeg = ((bb - rr) / d + 2) * 60;
-          else hDeg = ((r - g) / d + 4) * 60;
+          else hDeg = ((rr - g) / d + 4) * 60;
           return Math.round((((hDeg % 360) + 360) % 360));
         };
 
@@ -3360,17 +3367,17 @@ ${curveXmlItems}
           const mx = Math.max(rAvg, gAvg, bAvg);
           const mn = Math.min(rAvg, gAvg, bAvg);
           if (mx <= 2) return 0;
-          return Math.round(Math.min(35, Math.max(0, ((mx - mn) / mx) * 80)));
+          return Math.round(Math.min(38, Math.max(0, ((mx - mn) / mx) * 95)));
         };
 
-        const Exposure2012 = Number(Math.min(1.5, Math.max(-1.5, (0.46 - meanL) * 1.8)).toFixed(2));
-        const Contrast2012 = Math.round(Math.min(50, Math.max(-35, (stdL - 0.18) * 165)));
-        const Shadows2012 = Math.round(Math.min(48, Math.max(-42, (avgShadowL - 0.16) * 175)));
-        const Highlights2012 = Math.round(Math.min(48, Math.max(-48, (0.82 - avgHighlightL) * 160)));
-        const Blacks2012 = Math.round(Math.min(28, Math.max(-28, (avgShadowL - 0.14) * 110)));
-        const Whites2012 = Math.round(Math.min(28, Math.max(-28, (avgHighlightL - 0.84) * 110)));
-        const Saturation = Math.round(Math.min(35, Math.max(-55, (meanSat - 0.24) * 130)));
-        const Vibrance = Math.round(Math.min(30, Math.max(-25, (0.28 - meanSat) * 85)));
+        const Exposure2012 = Number(Math.min(1.5, Math.max(-1.5, (0.46 - meanL) * 1.85)).toFixed(2));
+        const Contrast2012 = Math.round(Math.min(55, Math.max(-35, (stdL - 0.18) * 175)));
+        const Shadows2012 = Math.round(Math.min(50, Math.max(-45, (avgShadowL - 0.16) * 185)));
+        const Highlights2012 = Math.round(Math.min(50, Math.max(-50, (0.82 - avgHighlightL) * 170)));
+        const Blacks2012 = Math.round(Math.min(30, Math.max(-30, (avgShadowL - 0.14) * 120)));
+        const Whites2012 = Math.round(Math.min(30, Math.max(-30, (avgHighlightL - 0.84) * 120)));
+        const Saturation = Math.round(Math.min(38, Math.max(-60, (meanSat - 0.24) * 140)));
+        const Vibrance = Math.round(Math.min(32, Math.max(-28, (0.28 - meanSat) * 95)));
 
         const SplitToningShadowHue = shColorCount > 0 ? rgbToHueDeg(shR / shColorCount, shG / shColorCount, shB / shColorCount) : 205;
         const SplitToningHighlightHue = hiColorCount > 0 ? rgbToHueDeg(hiR / hiColorCount, hiG / hiColorCount, hiB / hiColorCount) : 42;
@@ -3378,26 +3385,26 @@ ${curveXmlItems}
         const SplitToningHighlightSaturation = rgbToSplitSat(hiR, hiG, hiB, hiColorCount);
 
         const avgDiff = diffCount > 0 ? diffSum / diffCount : 0.03;
-        const GrainAmount = Math.round(Math.min(55, Math.max(0, (avgDiff - 0.025) * 900)));
+        const GrainAmount = Math.round(Math.min(55, Math.max(0, (avgDiff - 0.024) * 920)));
         const GrainSize = Math.round(Math.min(55, Math.max(12, 20 + GrainAmount * 0.4)));
         const GrainFrequency = Math.round(Math.min(75, Math.max(35, 48 + GrainAmount * 0.35)));
 
         const avgCenter = centerN > 0 ? centerL / centerN : meanL;
         const avgCorner = cornerN > 0 ? cornerL / cornerN : meanL;
         const radialDiff = avgCorner - avgCenter;
-        const VignetteAmount = Math.round(Math.min(40, Math.max(-45, radialDiff * 190)));
+        const VignetteAmount = Math.round(Math.min(42, Math.max(-48, radialDiff * 195)));
         const VignetteMidpoint = Math.round(Math.min(68, Math.max(32, 50 - VignetteAmount * 0.25)));
 
         const hsl = createDefaultHsl();
         HSL_CHANNELS.forEach((ch) => {
           const acc = hslAcc[ch];
-          if (acc.wSum > 6) {
+          if (acc.wSum > 4) {
             const chSat = acc.satSum / acc.wSum;
             const chLum = acc.lumSum / acc.wSum;
             const skinGuard = (ch === 'red' || ch === 'orange') ? 0.65 : 1.0;
-            hsl[ch].sat = Math.round(Math.min(55, Math.max(-55, (chSat - meanSat) * 145 * skinGuard)));
-            hsl[ch].lum = Math.round(Math.min(50, Math.max(-50, (chLum - meanL) * 140 * skinGuard)));
-            hsl[ch].hue = Math.round(Math.min(25, Math.max(-25, (chSat - 0.35) * 35 * skinGuard)));
+            hsl[ch].sat = Math.round(Math.min(60, Math.max(-60, (chSat - meanSat) * 155 * skinGuard)));
+            hsl[ch].lum = Math.round(Math.min(55, Math.max(-55, (chLum - meanL) * 145 * skinGuard)));
+            hsl[ch].hue = Math.round(Math.min(28, Math.max(-28, (chSat - 0.34) * 38 * skinGuard)));
           }
         });
 
@@ -3406,26 +3413,32 @@ ${curveXmlItems}
           const idx = Math.min(copy.length - 1, Math.max(0, Math.floor(q * (copy.length - 1))));
           return copy[idx];
         };
-        const p20 = percentile(lumSamples, 0.2);
-        const p50 = percentile(lumSamples, 0.5);
-        const p80 = percentile(lumSamples, 0.8);
+        const p08 = percentile(lumSamples, 0.08);
+        const p22 = percentile(lumSamples, 0.22);
+        const p50 = percentile(lumSamples, 0.50);
+        const p78 = percentile(lumSamples, 0.78);
+        const p92 = percentile(lumSamples, 0.92);
 
-        const clampPt = (v, minV = 0.03, maxV = 0.97) => Number(Math.min(maxV, Math.max(minV, v)).toFixed(3));
+        const clampPt = (v, minV = 0.02, maxV = 0.98) => Number(Math.min(maxV, Math.max(minV, v)).toFixed(3));
         const rgbCurve = [
-          { x: 0, y: clampPt(Math.max(0, (avgShadowL - 0.14) * 0.25), 0, 0.12) },
-          { x: 0.22, y: clampPt(0.22 + (p20 - 0.22) * 0.35) },
-          { x: 0.5, y: clampPt(0.5 + (p50 - 0.5) * 0.3) },
-          { x: 0.78, y: clampPt(0.78 + (p80 - 0.78) * 0.35) },
-          { x: 1, y: clampPt(1 + (avgHighlightL - 0.86) * 0.2, 0.88, 1) }
+          { x: 0, y: clampPt(Math.max(0, (avgShadowL - 0.14) * 0.28), 0, 0.12) },
+          { x: 0.14, y: clampPt(0.14 + (p08 - 0.12) * 0.35) },
+          { x: 0.28, y: clampPt(0.28 + (p22 - 0.26) * 0.36) },
+          { x: 0.5, y: clampPt(0.5 + (p50 - 0.5) * 0.32) },
+          { x: 0.74, y: clampPt(0.74 + (p78 - 0.74) * 0.36) },
+          { x: 0.88, y: clampPt(0.88 + (p92 - 0.88) * 0.32) },
+          { x: 1, y: clampPt(1 + (avgHighlightL - 0.86) * 0.22, 0.88, 1) }
         ];
 
         const buildChannelCurve = (chArr) => {
           const c25 = percentile(chArr, 0.25);
+          const c50 = percentile(chArr, 0.50);
           const c75 = percentile(chArr, 0.75);
           return [
             { x: 0, y: 0 },
-            { x: 0.25, y: clampPt(0.25 + (c25 - 0.25) * 0.25) },
-            { x: 0.75, y: clampPt(0.75 + (c75 - 0.75) * 0.25) },
+            { x: 0.25, y: clampPt(0.25 + (c25 - 0.25) * 0.28) },
+            { x: 0.5, y: clampPt(0.5 + (c50 - 0.5) * 0.22) },
+            { x: 0.75, y: clampPt(0.75 + (c75 - 0.75) * 0.28) },
             { x: 1, y: 1 }
           ];
         };
@@ -3472,7 +3485,7 @@ ${curveXmlItems}
         };
       }
 
-      // Average 1 or more reference photo looks into a single cohesive look
+      // Combine 1 or more analyzed reference photos into a single look
       function combineReferenceLooks(analyses) {
         const count = analyses.length;
         const avgParams = { ...DEFAULT_PARAMS };
@@ -3520,7 +3533,7 @@ ${curveXmlItems}
         };
       }
 
-      // Blend a full matched look by state.matchStrength (0-100%) and state.matchMode
+      // Blend a full matched look by strength (0-100%) and transfer mode ('relative' vs 'absolute')
       function scaleMatchedLookByStrength(fullLook, strengthPct, mode = state.matchMode) {
         const t = Math.min(1, Math.max(0, Number(strengthPct ?? 100) / 100));
         const isRelative = mode !== 'absolute';
