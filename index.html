@@ -4147,7 +4147,7 @@ ${curveXmlItems}
     #matchLookPanel .mobile-match-pick { width:100%; min-height:42px; border-radius:10px; color:#fff; background:#e84b2e; border:1px solid #e84b2e; font:600 12px Inter,system-ui,sans-serif; margin-bottom:10px; }
     #xmpCodeOutput { height:42dvh !important; min-height:240px !important; font-size:10px !important; }
     #mobileExportActions { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-bottom:12px; }
-    #mobileExportActions button { min-height:46px; border-radius:12px; background:#222227; border:1px solid #393941; color:#f2f2f0; font:600 12px Inter,system-ui,sans-serif; }
+    #mobileExportActions button { width:100%; min-height:46px; display:flex; align-items:center; justify-content:center; padding:10px; touch-action:manipulation; cursor:pointer; border-radius:12px; background:#222227; border:1px solid #393941; color:#f2f2f0; font:600 12px Inter,system-ui,sans-serif; }
     #mobileExportActions button.primary { background:#e84b2e; border-color:#e84b2e; color:white; }
     #mobileAppNav { position:fixed !important; display:grid !important; grid-template-columns:repeat(4,1fr); left:0; right:0; bottom:0; z-index:2147483000 !important; width:100%; max-width:560px; margin:0 auto; padding:7px 8px calc(7px + var(--app-safe-bottom)); background:rgba(17,17,20,.97); border:1px solid #34343b; border-bottom:0; border-radius:18px 18px 0 0; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-sizing:border-box; isolation:isolate; }
     #mobileAppNav button { min-height:54px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:#92929b; background:transparent; border:0; border-radius:12px; font-family:Inter,system-ui,sans-serif; touch-action:manipulation; cursor:pointer; }
@@ -4220,7 +4220,24 @@ ${curveXmlItems}
     if (inspector && !document.getElementById('mobileExportActions')) {
       const actions = document.createElement('div');
       actions.id = 'mobileExportActions';
-      actions.innerHTML = '<button class="primary" data-action="exportXmpBtn">Download .XMP</button><button data-action="exportJpgBtn">Export graded JPG</button><button data-action="exportJsonBtn">Export recipe JSON</button><button data-action="exportZipBtn">Export preset ZIP</button><button data-action="saveCustomPresetBtn">Save custom preset</button>';
+      const exportButtons = [
+        ['exportXmpBtn', 'Download .XMP', true],
+        ['exportJpgBtn', 'Export graded JPG', false],
+        ['exportJsonBtn', 'Export recipe JSON', false],
+        ['exportZipBtn', 'Export preset ZIP', false],
+        ['saveCustomPresetBtn', 'Save custom preset', false]
+      ];
+      exportButtons.forEach(([id, label, primary]) => {
+        const button = document.getElementById(id);
+        if (!button) return;
+        // Move the original, already-wired control into the mobile export panel.
+        // This avoids synthetic click forwarding and preserves the browser's user gesture
+        // for Blob downloads, especially on Safari/iOS.
+        button.textContent = label;
+        button.removeAttribute('title');
+        button.className = primary ? 'primary' : '';
+        actions.appendChild(button);
+      });
       inspector.insertBefore(actions, inspector.firstChild);
     }
     showView('preview');
