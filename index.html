@@ -3043,20 +3043,44 @@ ${curveXmlItems}
         }, 'image/jpeg', 0.92);
       }
 
+      let currentXmpDownloadUrl = null;
       function exportCurrentXmp() {
-        const eff = computeEffectiveState(state);
-        const xml = buildXmpDocument(eff);
-        const filename = `${slugifyFilename(eff.name)}.xmp`;
-        const blob = new Blob([xml], { type: 'application/rdf+xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1200);
-        showToast(`Exported ${filename}`);
+        try {
+          const eff = computeEffectiveState(state);
+          const xml = buildXmpDocument(eff);
+          if (!xml || !xml.includes('<x:xmpmeta') || !xml.includes('</x:xmpmeta>')) {
+            throw new Error('The XMP document could not be generated.');
+          }
+          const filename = `${slugifyFilename(eff.name)}.xmp`;
+          const blob = new Blob([xml], { type: 'application/rdf+xml;charset=utf-8' });
+          if (!blob.size) throw new Error('The generated XMP file is empty.');
+
+          // Keep the object URL alive so a manual fallback link remains usable
+          // if the browser blocks the automatic download.
+          if (currentXmpDownloadUrl) URL.revokeObjectURL(currentXmpDownloadUrl);
+          currentXmpDownloadUrl = URL.createObjectURL(blob);
+
+          const host = document.getElementById('mobileExportActions') || document.getElementById('exportXmpBtn')?.parentElement;
+          let fallback = document.getElementById('xmpManualDownloadLink');
+          if (!fallback) {
+            fallback = document.createElement('a');
+            fallback.id = 'xmpManualDownloadLink';
+            fallback.style.cssText = 'display:block;grid-column:1/-1;margin-top:4px;padding:13px 12px;border-radius:12px;background:#174b3b;color:#fff;text-align:center;font:600 13px system-ui,sans-serif;text-decoration:none;';
+            fallback.textContent = 'Tap here to save the XMP file';
+            if (host) host.appendChild(fallback);
+          }
+          fallback.href = currentXmpDownloadUrl;
+          fallback.download = filename;
+          fallback.hidden = false;
+          fallback.setAttribute('aria-label', `Save ${filename}`);
+
+          // Trigger the download directly from the user's button gesture.
+          fallback.click();
+          showToast(`XMP ready: ${filename}. If it did not download, tap the green save link.`);
+        } catch (error) {
+          console.error('XMP export failed:', error);
+          showToast(`XMP export failed: ${error?.message || 'Unknown error'}`);
+        }
       }
 
       function exportCurrentJsonRecipe() {
