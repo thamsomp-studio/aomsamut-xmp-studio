@@ -411,8 +411,8 @@
           <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
             <span class="text-lab-muted uppercase">Transfer Mode:</span>
             <div class="inline-flex rounded-lg bg-lab-bg border border-lab-line p-0.5">
-              <button type="button" data-match-mode="relative" class="match-mode-btn px-2 py-0.5 rounded bg-lab-accent text-white transition">Relative Mood</button>
-              <button type="button" data-match-mode="absolute" class="match-mode-btn px-2 py-0.5 rounded text-lab-muted hover:text-lab-ink transition">Absolute</button>
+              <button type="button" data-match-mode="relative" class="match-mode-btn px-2 py-0.5 rounded text-lab-muted hover:text-lab-ink transition">Relative Mood</button>
+              <button type="button" data-match-mode="absolute" class="match-mode-btn px-2 py-0.5 rounded bg-lab-accent text-white transition">Full Reference</button>
             </div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-0.5">
@@ -1192,7 +1192,7 @@
         undoStack: [],
         redoStack: [],
         matchStrength: 100,
-        matchMode: 'relative',
+        matchMode: 'absolute',
         lastMatchedFull: null
       };
 
@@ -1496,15 +1496,21 @@
         const shadowsFinal = Math.round((p.Shadows2012 || 0) + shadowLumaAdj);
         const highlightsFinal = Math.round((p.Highlights2012 || 0) + hiLumaAdj);
 
-        const rgbPts = (eff.curves && eff.curves.rgb) || [{ x: 0, y: 0 }, { x: 1, y: 1 }];
-        const curveXmlItems = rgbPts
-          .map((pt) => `         <rdf:li>${Math.round(pt.x * 255)}, ${Math.round(pt.y * 255)}</rdf:li>`)
+        const curvePoints = (channel) =>
+          (eff.curves && eff.curves[channel]) || [{ x: 0, y: 0 }, { x: 1, y: 1 }];
+        const curveXml = (channel) => curvePoints(channel)
+          .slice().sort((a, b) => a.x - b.x)
+          .map((pt) => `     <rdf:li>${Math.round(Math.min(1, Math.max(0, pt.x)) * 255)}, ${Math.round(Math.min(1, Math.max(0, pt.y)) * 255)}</rdf:li>`)
           .join('\n');
 
         const hsl = eff.hsl || createDefaultHsl();
         const hueShifts = HSL_CHANNELS.map((c) => Math.round(hsl[c].hue)).join(', ');
         const satShifts = HSL_CHANNELS.map((c) => Math.round(hsl[c].sat)).join(', ');
         const lumShifts = HSL_CHANNELS.map((c) => Math.round(hsl[c].lum)).join(', ');
+        const hslXml = HSL_CHANNELS.map((c) => {
+          const title = c.charAt(0).toUpperCase() + c.slice(1);
+          return `    crs:HueAdjustment${title}="${Math.round(hsl[c].hue)}"\n    crs:SaturationAdjustment${title}="${Math.round(hsl[c].sat)}"\n    crs:LuminanceAdjustment${title}="${Math.round(hsl[c].lum)}"`;
+        }).join('\n');
 
         return `<?xml version="1.0" encoding="UTF-8"?>
 <x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="AOMSAMUT XMP STUDIO 2.4">
@@ -1546,10 +1552,20 @@
     crs:PostCropVignetteMidpoint="${fmt('VignetteMidpoint', 0)}">
    <crs:ToneCurvePV2012>
     <rdf:Seq>
-${curveXmlItems}
+${curveXml('rgb')}
     </rdf:Seq>
    </crs:ToneCurvePV2012>
+   <crs:ToneCurvePV2012Red><rdf:Seq>
+${curveXml('red')}
+    </rdf:Seq></crs:ToneCurvePV2012Red>
+   <crs:ToneCurvePV2012Green><rdf:Seq>
+${curveXml('green')}
+    </rdf:Seq></crs:ToneCurvePV2012Green>
+   <crs:ToneCurvePV2012Blue><rdf:Seq>
+${curveXml('blue')}
+    </rdf:Seq></crs:ToneCurvePV2012Blue>
    <xmp:CreatorTool>AOMSAMUT XMP STUDIO · 35mm Preset Builder</xmp:CreatorTool>
+   ${hslXml}
    <crs:AomsamutHslHue>${escapeXml(hueShifts)}</crs:AomsamutHslHue>
    <crs:AomsamutHslSat>${escapeXml(satShifts)}</crs:AomsamutHslSat>
    <crs:AomsamutHslLum>${escapeXml(lumShifts)}</crs:AomsamutHslLum>
@@ -1598,21 +1614,21 @@ ${curveXmlItems}
         const monochrome = monoRaw === 'true' || params.Saturation <= -95;
 
         const curves = createDefaultCurves(params);
-        const curveLis = Array.from(doc.querySelectorAll('ToneCurvePV2012 li'));
-        if (curveLis.length >= 2) {
-          const parsedPts = curveLis
-            .map((li) => {
-              const parts = (li.textContent || '').split(',').map((n) => Number(n.trim()));
-              if (parts.length < 2 || !Number.isFinite(parts[0]) || !Number.isFinite(parts[1])) return null;
-              return {
-                x: Math.min(1, Math.max(0, parts[0] / 255)),
-                y: Math.min(1, Math.max(0, parts[1] / 255))
-              };
-            })
-            .filter(Boolean)
-            .sort((a, b) => a.x - b.x);
-          if (parsedPts.length >= 2) curves.rgb = parsedPts;
-        }
+        const parseCurve = (tagName) => {
+          const container = Array.from(doc.getElementsByTagName('*')).find((el) => el.localName === tagName);
+          const nodes = Array.from(container?.getElementsByTagName('*') || []).filter((el) => el.localName === 'li');
+          const points = nodes.map((li) => {
+            const parts = (li.textContent || '').split(',').map((n) => Number(n.trim()));
+            if (parts.length < 2 || !Number.isFinite(parts[0]) || !Number.isFinite(parts[1])) return null;
+            return { x: Math.min(1, Math.max(0, parts[0] / 255)), y: Math.min(1, Math.max(0, parts[1] / 255)) };
+          }).filter(Boolean).sort((a, b) => a.x - b.x);
+          return points.length >= 2 ? points : null;
+        };
+        ['rgb', 'red', 'green', 'blue'].forEach((channel) => {
+          const tag = channel === 'rgb' ? 'ToneCurvePV2012' : `ToneCurvePV2012${channel[0].toUpperCase()}${channel.slice(1)}`;
+          const points = parseCurve(tag);
+          if (points) curves[channel] = points;
+        });
 
         const hsl = createDefaultHsl();
         const parseNums = (str) => (str || '').split(',').map((n) => Number(n.trim()));
@@ -1620,9 +1636,16 @@ ${curveXmlItems}
         const sArr = parseNums(getAttr('AomsamutHslSat'));
         const lArr = parseNums(getAttr('AomsamutHslLum'));
         HSL_CHANNELS.forEach((ch, i) => {
+          const title = ch[0].toUpperCase() + ch.slice(1);
+          const nh = getAttr(`HueAdjustment${title}`);
+          const ns = getAttr(`SaturationAdjustment${title}`);
+          const nl = getAttr(`LuminanceAdjustment${title}`);
           if (Number.isFinite(hArr[i])) hsl[ch].hue = Math.min(100, Math.max(-100, hArr[i]));
+          else if (nh !== null && Number.isFinite(Number(nh))) hsl[ch].hue = Math.min(100, Math.max(-100, Number(nh)));
           if (Number.isFinite(sArr[i])) hsl[ch].sat = Math.min(100, Math.max(-100, sArr[i]));
+          else if (ns !== null && Number.isFinite(Number(ns))) hsl[ch].sat = Math.min(100, Math.max(-100, Number(ns)));
           if (Number.isFinite(lArr[i])) hsl[ch].lum = Math.min(100, Math.max(-100, lArr[i]));
+          else if (nl !== null && Number.isFinite(Number(nl))) hsl[ch].lum = Math.min(100, Math.max(-100, Number(nl)));
         });
 
         return {
@@ -4086,7 +4109,7 @@ ${curveXmlItems}
               const scaled = scaleMatchedLookByStrength(state.lastMatchedFull, state.matchStrength, state.matchMode);
               applyScaledMatchedLookToState(scaled);
             }
-            showToast(`Match Mode: ${state.matchMode === 'relative' ? 'Relative Mood' : 'Absolute'}`);
+            showToast(`Match Mode: ${state.matchMode === 'relative' ? 'Relative Mood' : 'Full Reference'}`);
           });
         });
 
