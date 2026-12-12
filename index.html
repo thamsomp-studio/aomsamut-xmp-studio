@@ -3279,8 +3279,11 @@ ${curveXmlItems}
         const hslAcc = {};
         const hslCenters = { red: 0, orange: 32, yellow: 60, green: 125, aqua: 180, blue: 230 };
         HSL_CHANNELS.forEach((ch) => {
-          hslAcc[ch] = { wSum: 0, satSum: 0, lumSum: 0 };
+          hslAcc[ch] = { wSum: 0, satSum: 0, lumSum: 0, hueX: 0, hueY: 0 };
         });
+        // Low-saturation pixels provide a cautious estimate of the reference's
+        // warm/cool and green/magenta colour bias in three tonal regions.
+        const neutralBins = Array.from({ length: 3 }, () => ({ r: 0, g: 0, b: 0, n: 0 }));
 
         const lumSamples = new Float32Array(pixelCount);
         const rSamples = new Float32Array(pixelCount);
@@ -3316,6 +3319,14 @@ ${curveXmlItems}
             sumL += l01;
             sumL2 += l01 * l01;
             sumSat += sat;
+
+            if (sat < 0.20) {
+              const bin = l01 < 0.33 ? 0 : (l01 < 0.70 ? 1 : 2);
+              neutralBins[bin].r += r;
+              neutralBins[bin].g += g;
+              neutralBins[bin].b += b;
+              neutralBins[bin].n++;
+            }
 
             if (l01 < 0.32) {
               shL += l01; shCount++;
@@ -3353,6 +3364,8 @@ ${curveXmlItems}
                   hslAcc[ch].wSum += wt;
                   hslAcc[ch].satSum += sat * wt;
                   hslAcc[ch].lumSum += l01 * wt;
+                  hslAcc[ch].hueX += Math.cos(hueDeg * Math.PI / 180) * wt;
+                  hslAcc[ch].hueY += Math.sin(hueDeg * Math.PI / 180) * wt;
                 }
               });
             }
@@ -3373,7 +3386,7 @@ ${curveXmlItems}
           let hDeg = 0;
           if (mx === rr) hDeg = ((gg - bb) / d + (gg < bb ? 6 : 0)) * 60;
           else if (mx === gg) hDeg = ((bb - rr) / d + 2) * 60;
-          else hDeg = ((r - g) / d + 4) * 60;
+          else hDeg = ((rr - gg) / d + 4) * 60;
           return Math.round((((hDeg % 360) + 360) % 360));
         };
 
@@ -3402,10 +3415,57 @@ ${curveXmlItems}
         const SplitToningShadowSaturation = rgbToSplitSat(shR, shG, shB, shColorCount);
         const SplitToningHighlightSaturation = rgbToSplitSat(hiR, hiG, hiB, hiColorCount);
 
-        const avgDiff = diffCount > 0 ? diffSum / diffCount : 0.03;
-        const GrainAmount = Math.round(Math.min(55, Math.max(0, (avgDiff - 0.025) * 900)));
-        const GrainSize = Math.round(Math.min(55, Math.max(12, 20 + GrainAmount * 0.4)));
-        const GrainFrequency = Math.round(Math.min(75, Math.max(35, 48 + GrainAmount * 0.35)));
+        // Estimate photographic grain from high-frequency luminance residuals in
+        // locally flat areas. Adjacent-pixel difference alone mostly measures image
+        // detail/edges, so it is not a reliable grain detector.
+        let residualSq = 0, residualN = 0, residualAbs = 0;
+        let residualProduct = 0, residualPairSq = 0, residualPairN = 0;
+        const lumAt = (xx, yy) => {
+          const ii = (yy * w + xx) * 4;
+          return (0.2126 * data[ii] + 0.7152 * data[ii + 1] + 0.0722 * data[ii + 2]) / 255;
+        };
+        for (let yy = 1; yy < h - 1; yy++) {
+          for (let xx = 1; xx < w - 1; xx++) {
+            const center = lumAt(xx, yy);
+            let localMin = 1, localMax = 0, sum = 0, n = 0;
+            for (let oy = -1; oy <= 1; oy++) {
+              for (let ox = -1; ox <= 1; ox++) {
+                if (ox === 0 && oy === 0) continue;
+                const v = lumAt(xx + ox, yy + oy);
+                localMin = Math.min(localMin, v);
+                localMax = Math.max(localMax, v);
+                sum += v; n++;
+              }
+            }
+            // Ignore edges, foliage, hair and other strongly textured regions.
+            if (localMax - localMin > 0.085) continue;
+            const residual = center - sum / n;
+            residualSq += residual * residual;
+            residualAbs += Math.abs(residual);
+            residualN++;
+            if (xx + 1 < w - 1) {
+              const right = lumAt(xx + 1, yy);
+              let rSum = 0, rN = 0;
+              for (let oy = -1; oy <= 1; oy++) for (let ox = 0; ox <= 2; ox++) {
+                if (ox === 1 && oy === 0) continue;
+                rSum += lumAt(xx + ox, yy + oy); rN++;
+              }
+              const rightResidual = right - rSum / rN;
+              residualProduct += residual * rightResidual;
+              residualPairSq += residual * residual;
+              residualPairN++;
+            }
+          }
+        }
+        const grainSigma = residualN > 40 ? Math.sqrt(residualSq / residualN) : 0;
+        // A conservative mapping avoids mistaking JPEG texture or fine image detail
+        // for strong film grain. Strength is still blended by Match Look Strength.
+        const GrainAmount = Math.round(Math.min(65, Math.max(0, (grainSigma - 0.0018) * 3600)));
+        const grainCorrelation = residualPairN > 40 && residualPairSq > 1e-8
+          ? residualProduct / residualPairSq : 0;
+        const GrainSize = Math.round(Math.min(70, Math.max(12, 20 + grainCorrelation * 38)));
+        const GrainFrequency = Math.round(Math.min(80, Math.max(28,
+          42 + (grainSigma > 0 ? Math.min(18, grainSigma * 900) : 0) - grainCorrelation * 12)));
 
         const avgCenter = centerN > 0 ? centerL / centerN : meanL;
         const avgCorner = cornerN > 0 ? cornerL / cornerN : meanL;
@@ -3420,9 +3480,12 @@ ${curveXmlItems}
             const chSat = acc.satSum / acc.wSum;
             const chLum = acc.lumSum / acc.wSum;
             const skinGuard = (ch === 'red' || ch === 'orange') ? 0.65 : 1.0;
-            hsl[ch].sat = Math.round(Math.min(55, Math.max(-55, (chSat - meanSat) * 145 * skinGuard)));
-            hsl[ch].lum = Math.round(Math.min(50, Math.max(-50, (chLum - meanL) * 140 * skinGuard)));
-            hsl[ch].hue = Math.round(Math.min(25, Math.max(-25, (chSat - 0.35) * 35 * skinGuard)));
+            hsl[ch].sat = Math.round(Math.min(45, Math.max(-45, (chSat - meanSat) * 115 * skinGuard)));
+            hsl[ch].lum = Math.round(Math.min(40, Math.max(-40, (chLum - meanL) * 115 * skinGuard)));
+            // Use the actual circular mean hue, not saturation, to estimate hue bias.
+            const meanHue = (Math.atan2(acc.hueY, acc.hueX) * 180 / Math.PI + 360) % 360;
+            const hueDelta = ((meanHue - hslCenters[ch] + 540) % 360) - 180;
+            hsl[ch].hue = Math.round(Math.min(18, Math.max(-18, hueDelta * 0.18 * skinGuard)));
           }
         });
 
@@ -3444,15 +3507,19 @@ ${curveXmlItems}
           { x: 1, y: clampPt(1 + (avgHighlightL - 0.86) * 0.2, 0.88, 1) }
         ];
 
-        const buildChannelCurve = (chArr) => {
-          const c25 = percentile(chArr, 0.25);
-          const c75 = percentile(chArr, 0.75);
-          return [
-            { x: 0, y: 0 },
-            { x: 0.25, y: clampPt(0.25 + (c25 - 0.25) * 0.25) },
-            { x: 0.75, y: clampPt(0.75 + (c75 - 0.75) * 0.25) },
-            { x: 1, y: 1 }
-          ];
+        const buildChannelCurve = (channel) => {
+          // Encode measured neutral colour bias by tonal zone. This is a restrained
+          // white-balance transfer, not a blind per-channel histogram stretch.
+          const offsets = neutralBins.map((bin) => {
+            if (bin.n < 8) return 0;
+            const rr = bin.r / bin.n, gg = bin.g / bin.n, bb = bin.b / bin.n;
+            const neutral = (rr + gg + bb) / 3;
+            const value = channel === 'red' ? rr - neutral : channel === 'green' ? gg - neutral : bb - neutral;
+            return value / 255 * 0.34;
+          });
+          const xs = [0, 0.22, 0.50, 0.78, 1];
+          const ys = [0, 0.22 + offsets[0], 0.50 + offsets[1], 0.78 + offsets[2], 1];
+          return xs.map((x, i) => ({ x, y: clampPt(ys[i], 0, 1) }));
         };
 
         const params = normalizeParams({
@@ -3490,9 +3557,9 @@ ${curveXmlItems}
           hsl,
           curves: {
             rgb: rgbCurve,
-            red: buildChannelCurve(rSamples),
-            green: buildChannelCurve(gSamples),
-            blue: buildChannelCurve(bSamples)
+            red: buildChannelCurve('red'),
+            green: buildChannelCurve('green'),
+            blue: buildChannelCurve('blue')
           }
         };
       }
@@ -3613,10 +3680,14 @@ ${curveXmlItems}
 
         Promise.all(
           list.map((file) => new Promise((resolve) => {
-            loadImageFromFile(file, (img) => {
-              const cleanLabel = file.name.replace(/\.[^/.]+$/, '').trim() || 'Reference';
-              resolve(analyzeSingleReferenceImage(img, cleanLabel));
-            });
+            try {
+              loadImageFromFile(file, (img) => {
+                try {
+                  const cleanLabel = file.name.replace(/\.[^/.]+$/, '').trim() || 'Reference';
+                  resolve(analyzeSingleReferenceImage(img, cleanLabel));
+                } catch (err) { resolve(null); }
+              });
+            } catch (err) { resolve(null); }
           }))
         ).then((analyses) => {
           const valid = analyses.filter(Boolean);
