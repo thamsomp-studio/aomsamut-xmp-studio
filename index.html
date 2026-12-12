@@ -3052,7 +3052,7 @@ ${curveXmlItems}
             throw new Error('The XMP document could not be generated.');
           }
           const filename = `${slugifyFilename(eff.name)}.xmp`;
-          const blob = new Blob([xml], { type: 'application/rdf+xml;charset=utf-8' });
+          const blob = new Blob([xml], { type: 'application/octet-stream' });
           if (!blob.size) throw new Error('The generated XMP file is empty.');
 
           // Keep the object URL alive so a manual fallback link remains usable
@@ -3074,9 +3074,10 @@ ${curveXmlItems}
           fallback.hidden = false;
           fallback.setAttribute('aria-label', `Save ${filename}`);
 
-          // Trigger the download directly from the user's button gesture.
-          fallback.click();
-          showToast(`XMP ready: ${filename}. If it did not download, tap the green save link.`);
+          // Do not auto-open RDF/XML: iOS may interpret it as an RSS feed.
+          // Let the user tap the visible .xmp download link explicitly.
+          fallback.textContent = `Save ${filename}`;
+          showToast(`XMP file ready. Tap the green Save link to download ${filename}.`);
         } catch (error) {
           console.error('XMP export failed:', error);
           showToast(`XMP export failed: ${error?.message || 'Unknown error'}`);
