@@ -83,6 +83,7 @@
       transition: opacity 0.15s ease;
     }
   </style>
+  <meta name="application-version" content="Final Adaptive Reference Build 1.0">
 </head>
 <body class="bg-lab-bg text-lab-ink font-sans antialiased selection:bg-lab-accent selection:text-white min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
   <!-- Top Darkroom Header -->
@@ -118,8 +119,8 @@
           <span>Import .XMP</span>
         </button>
         <input id="importXmpInput" type="file" accept=".xmp,application/rdf+xml,text/xml,.xml" class="hidden" />
-        <button id="matchLookBtn" type="button" title="Match look from 1 or more reference photos (HSL, tone curve, grain/vignette, strength)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-accent border border-lab-accent/40 transition flex items-center gap-1.5 whitespace-nowrap">
-          <span>Match Look</span>
+        <button id="matchLookBtn" type="button" title="Match the current target photo to the ten-photo AOMSAMUT Summer 35mm reference collection" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-accent border border-lab-accent/40 transition flex items-center gap-1.5 whitespace-nowrap">
+          <span>Summer Reference Match</span>
         </button>
         <input id="matchLookPhotoInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif" multiple class="hidden" />
         <button id="exportJsonBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-lab-panel hover:bg-lab-card text-lab-ink border border-lab-line transition flex items-center gap-1.5 whitespace-nowrap">
@@ -416,7 +417,7 @@
             </div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-0.5">
-            <span id="matchLookStatusLabel" class="text-[10px] font-mono text-lab-muted truncate">Ready · Pick 1+ reference photos</span>
+            <span id="matchLookStatusLabel" class="text-[10px] font-mono text-lab-muted truncate">Ready · Load a target photo</span>
             <button id="quickSaveMatchedPresetBtn" type="button" class="px-2 py-1 rounded-lg text-[10px] font-mono font-semibold bg-lab-bg hover:bg-lab-card text-lab-accent border border-lab-accent/40 transition shrink-0">
               Save Match Preset
             </button>
@@ -1498,9 +1499,17 @@
 
         const curvePoints = (channel) =>
           (eff.curves && eff.curves[channel]) || [{ x: 0, y: 0 }, { x: 1, y: 1 }];
+        const curveShoulder = (channel, y) => {
+          if (channel === 'rgb') return applyShoulderWithEndpoint(y, 0.85, 0.16);
+          return applyShoulderWithEndpoint(y, 0.88, 0.10);
+        };
         const curveXml = (channel) => curvePoints(channel)
           .slice().sort((a, b) => a.x - b.x)
-          .map((pt) => `     <rdf:li>${Math.round(Math.min(1, Math.max(0, pt.x)) * 255)}, ${Math.round(Math.min(1, Math.max(0, pt.y)) * 255)}</rdf:li>`)
+          .map((pt) => {
+            const x = Math.min(1, Math.max(0, pt.x));
+            const y = Math.min(1, Math.max(0, curveShoulder(channel, Math.min(1, Math.max(0, pt.y)))));
+            return `     <rdf:li>${Math.round(x * 255)}, ${Math.round(y * 255)}</rdf:li>`;
+          })
           .join('\n');
 
         const hsl = eff.hsl || createDefaultHsl();
@@ -1525,6 +1534,11 @@
     crs:Description="${escapeXml(eff.desc)}"
     crs:Version="16.0"
     crs:ProcessVersion="15.4"
+    crs:HasSettings="True"
+    crs:WhiteBalance="As Shot"
+    crs:ToneCurveName2012="Custom"
+    crs:Texture="0"
+    crs:Dehaze="0"
     crs:ConvertToGrayscale="${eff.monochrome ? 'True' : 'False'}"
     crs:Exposure2012="${exposureFinal}"
     crs:Contrast2012="${fmt('Contrast2012', 0)}"
@@ -1545,11 +1559,26 @@
     crs:SplitToningHighlightHue="${fmt('SplitToningHighlightHue', 0)}"
     crs:SplitToningHighlightSaturation="${fmt('SplitToningHighlightSaturation', 0)}"
     crs:SplitToningBalance="${fmt('SplitToningBalance', 0)}"
+    crs:ColorGradeShadowHue="${fmt('SplitToningShadowHue', 0)}"
+    crs:ColorGradeShadowSat="${fmt('SplitToningShadowSaturation', 0)}"
+    crs:ColorGradeShadowLum="0"
+    crs:ColorGradeMidtoneHue="0"
+    crs:ColorGradeMidtoneSat="0"
+    crs:ColorGradeMidtoneLum="0"
+    crs:ColorGradeHighlightHue="${fmt('SplitToningHighlightHue', 0)}"
+    crs:ColorGradeHighlightSat="${fmt('SplitToningHighlightSaturation', 0)}"
+    crs:ColorGradeHighlightLum="0"
+    crs:ColorGradeGlobalHue="0"
+    crs:ColorGradeGlobalSat="0"
+    crs:ColorGradeGlobalLum="0"
+    crs:ColorGradeBlending="50"
+    crs:ColorGradeBalance="${fmt('SplitToningBalance', 0)}"
     crs:GrainAmount="${fmt('GrainAmount', 0)}"
     crs:GrainSize="${fmt('GrainSize', 0)}"
     crs:GrainFrequency="${fmt('GrainFrequency', 0)}"
     crs:PostCropVignetteAmount="${fmt('VignetteAmount', 0)}"
-    crs:PostCropVignetteMidpoint="${fmt('VignetteMidpoint', 0)}">
+    crs:PostCropVignetteMidpoint="${fmt('VignetteMidpoint', 0)}"
+${hslXml}>
    <crs:ToneCurvePV2012>
     <rdf:Seq>
 ${curveXml('rgb')}
@@ -1565,7 +1594,6 @@ ${curveXml('green')}
 ${curveXml('blue')}
     </rdf:Seq></crs:ToneCurvePV2012Blue>
    <xmp:CreatorTool>AOMSAMUT XMP STUDIO · 35mm Preset Builder</xmp:CreatorTool>
-   ${hslXml}
    <crs:AomsamutHslHue>${escapeXml(hueShifts)}</crs:AomsamutHslHue>
    <crs:AomsamutHslSat>${escapeXml(satShifts)}</crs:AomsamutHslSat>
    <crs:AomsamutHslLum>${escapeXml(lumShifts)}</crs:AomsamutHslLum>
@@ -2050,7 +2078,9 @@ ${curveXml('blue')}
         const t = Math.min(1, (val01 - knee) / span);
         const k = strength * 1.15;
         const raw = t / (1 + t * k);
-        const norm = raw / (1 + k);
+        // Normalize by the curve's value at t=1 so the shoulder rolls off smoothly
+        // while preserving the white endpoint at exactly 1.0.
+        const norm = raw * (1 + k);
         return knee + norm * span;
       }
 
@@ -3283,6 +3313,161 @@ ${curveXml('blue')}
       }
 
       // Analyze a single reference image across tone, split tone, 6-band HSL, tone curve, grain & vignette
+
+
+
+      // Equal-weight reference distribution learned from the ten supplied Summer 35mm photographs.
+      // Target curves are calculated per image; this is not a fixed slider recipe.
+      const SUMMER_REFERENCE_QUANTILES = {"r":[4.5,13.29,16.8,19.5,21.89,24.15,26.54,28.62,30.84,33.26,35.96,38.96,42.26,45.85,49.08,51.53,53.66,55.81,57.9,59.84,61.71,63.62,65.5,67.2,68.99,70.73,72.54,74.36,76.25,78.24,80.29,82.31,84.25,86.29,88.27,90.2,92.2,94.27,96.42,98.66,100.96,103.37,105.73,107.99,110.24,112.41,114.56,116.49,118.36,120.46,122.47,124.53,126.51,128.47,130.33,132.07,133.8,135.48,137.1,138.66,140.19,141.69,143.17,144.63,146.02,147.38,148.66,149.96,151.29,152.57,153.8,155.05,156.24,157.48,158.64,159.72,160.84,161.91,163.03,164.38,166.1,167.57,168.87,170.08,171.34,172.46,173.68,174.84,176.02,177.22,178.44,179.59,180.76,181.89,183.16,184.41,185.66,186.78,187.95,189.26,190.5,191.76,193.04,194.37,195.87,197.42,198.84,200.38,202.07,203.66,205.2,206.74,208.04,209.68,211.61,213.47,214.97,216.19,217.33,218.41,219.46,220.5,221.95,223.2,224.68,226.13,227.52,229.14,255.0],"g":[5.2,13.56,16.4,18.69,20.97,23.33,25.63,27.92,30.24,32.54,34.77,37.18,40.16,43.59,46.72,49.33,51.51,53.63,55.52,57.43,59.26,61.1,62.96,64.77,66.6,68.41,70.14,71.91,73.65,75.46,77.28,79.17,81.2,83.27,85.44,87.54,89.46,91.33,93.28,95.2,97.03,98.97,100.77,102.62,104.43,106.19,107.92,109.66,111.36,113.17,114.9,116.63,118.44,120.25,122.03,123.79,125.58,127.34,129.16,130.97,132.71,134.5,136.28,138.01,139.63,141.21,142.83,144.63,146.35,147.99,149.54,150.95,152.28,153.58,154.89,156.38,157.95,159.42,160.71,161.97,163.19,164.32,165.51,166.81,168.35,169.86,171.23,172.48,173.62,174.7,175.87,177.22,178.72,180.13,181.97,183.77,185.44,186.8,188.05,189.3,190.62,192.0,193.27,194.45,195.65,196.84,198.05,199.24,200.54,201.78,203.13,204.48,205.77,206.99,209.0,211.06,212.69,213.82,214.76,215.61,216.45,217.41,218.77,219.72,220.71,221.97,223.42,225.16,255.0],"b":[0.8,8.41,11.02,12.95,14.64,16.27,17.9,19.63,21.44,23.32,25.13,27.37,29.84,32.37,35.22,38.08,40.64,42.97,44.71,46.43,48.09,49.76,51.31,52.82,54.27,55.73,57.21,58.66,60.12,61.62,63.16,64.76,66.34,67.94,69.56,71.2,72.78,74.4,76.11,77.82,79.62,81.4,83.23,84.97,86.63,88.29,89.99,91.69,93.36,94.98,96.64,98.19,99.75,101.31,102.86,104.37,105.9,107.49,109.25,111.01,112.8,114.44,116.15,117.96,119.75,121.54,123.38,125.15,126.82,128.48,130.08,131.65,133.22,134.76,136.38,138.1,139.87,141.71,143.7,145.55,147.45,149.3,151.13,152.95,154.69,156.42,158.09,159.74,161.2,162.84,164.45,166.04,167.7,169.62,171.55,173.87,176.57,178.93,180.64,182.27,183.9,185.53,187.19,188.83,190.47,192.11,193.77,195.29,196.76,198.43,200.41,202.52,204.47,206.19,208.28,210.11,211.98,213.24,214.14,215.05,216.0,217.0,218.11,218.87,219.64,220.57,222.2,223.89,255.0]};
+      const SUMMER_REFERENCE_COUNT = 10;
+
+      function getCanvasRgbHistograms(canvas) {
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const hist = { r: new Uint32Array(256), g: new Uint32Array(256), b: new Uint32Array(256) };
+        let count = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i + 3] < 16) continue;
+          hist.r[pixels[i]]++;
+          hist.g[pixels[i + 1]]++;
+          hist.b[pixels[i + 2]]++;
+          count++;
+        }
+        return { hist, count };
+      }
+
+      function buildAdaptiveChannelCurve(hist, count, channel, blend = 0.62) {
+        const cdf = new Float64Array(256);
+        let acc = 0;
+        for (let i = 0; i < 256; i++) {
+          acc += hist[i];
+          cdf[i] = acc / Math.max(1, count);
+        }
+        const ref = SUMMER_REFERENCE_QUANTILES[channel];
+        const pts = [];
+        let lastY = 0;
+        // More points preserve the shape of the reference distribution in Lightroom.
+        for (let i = 0; i <= 32; i++) {
+          const x = i / 32;
+          const xByte = x * 255;
+          const lo = Math.floor(xByte);
+          const hi = Math.min(255, lo + 1);
+          const f = xByte - lo;
+          const q = cdf[lo] * (1 - f) + cdf[hi] * f;
+          const qp = q * (ref.length - 1);
+          const qi = Math.floor(qp);
+          const qf = qp - qi;
+          const refByte = ref[qi] * (1 - qf) + ref[Math.min(ref.length - 1, qi + 1)] * qf;
+          let y = (xByte * (1 - blend) + refByte * blend) / 255;
+
+          // Protect deep shadows and bright detail; don't force target endpoints to reference endpoints.
+          const endpointGuard = Math.min(1, Math.min(xByte / 18, (255 - xByte) / 18));
+          y = x + (y - x) * (0.45 + 0.55 * endpointGuard);
+          y = Math.max(lastY, Math.min(1, y));
+          if (i === 0) y = 0;
+          if (i === 32) y = 1;
+          lastY = y;
+          pts.push({ x: Number(x.toFixed(4)), y: Number(y.toFixed(4)) });
+        }
+        return pts;
+      }
+
+      function applySummerReferenceCollectionMatch() {
+        const sourceImage = getActiveSourceImage();
+        if (!sourceImage) {
+          showToast('Load a target photo first, then apply the Summer Reference Match.');
+          return;
+        }
+        pushUndoState();
+        try {
+          renderOriginalLayer();
+          const targetCanvas = document.getElementById('originalCanvas');
+          if (!targetCanvas || !targetCanvas.width || !targetCanvas.height) {
+            showToast('Could not read the target photo.');
+            return;
+          }
+          const analysis = getCanvasRgbHistograms(targetCanvas);
+          if (analysis.count < 100) {
+            showToast('Not enough image data to analyse this photograph.');
+            return;
+          }
+
+          const curves = {
+            // Master curve supplies a restrained film toe and shoulder.
+            rgb: [
+              { x: 0, y: 0.012 }, { x: 0.12, y: 0.125 },
+              { x: 0.35, y: 0.355 }, { x: 0.65, y: 0.655 },
+              { x: 0.88, y: 0.885 }, { x: 1, y: 1 }
+            ],
+            red: buildAdaptiveChannelCurve(analysis.hist.r, analysis.count, 'r'),
+            green: buildAdaptiveChannelCurve(analysis.hist.g, analysis.count, 'g'),
+            blue: buildAdaptiveChannelCurve(analysis.hist.b, analysis.count, 'b')
+          };
+
+          // Keep non-curve controls restrained so the adaptive channel curves do the main transfer.
+          const params = normalizeParams({
+            ...DEFAULT_PARAMS,
+            Contrast2012: -5,
+            Highlights2012: -8,
+            Shadows2012: 7,
+            Whites2012: -4,
+            Blacks2012: 5,
+            Vibrance: -3,
+            Saturation: -4,
+            GrainAmount: 10,
+            GrainSize: 24,
+            GrainFrequency: 46,
+            VignetteAmount: -4,
+            VignetteMidpoint: 48,
+            SplitToningShadowHue: 42,
+            SplitToningShadowSaturation: 3,
+            SplitToningHighlightHue: 44,
+            SplitToningHighlightSaturation: 4,
+            SplitToningBalance: 6
+          });
+          const hsl = createDefaultHsl();
+          hsl.orange = { hue: -1, sat: 1, lum: 2 };
+          hsl.yellow = { hue: -3, sat: -6, lum: 1 };
+          hsl.green = { hue: -2, sat: -12, lum: -1 };
+          hsl.aqua = { hue: -1, sat: -5, lum: 0 };
+
+          const fullLook = {
+            name: 'AOMSAMUT Summer 35mm · Adaptive Match',
+            group: 'AOMSAMUT Reference Collection',
+            desc: 'Target-adaptive RGB distribution transfer based on ten reference photographs, with a restrained Summer 35mm film response.',
+            monochrome: false,
+            params,
+            hsl,
+            curves
+          };
+          state.lastMatchedFull = fullLook;
+          state.matchStrength = 100;
+          state.matchMode = 'absolute';
+          const strengthSlider = document.getElementById('matchStrengthSlider');
+          const strengthValue = document.getElementById('matchStrengthValue');
+          const status = document.getElementById('matchLookStatusLabel');
+          if (strengthSlider) strengthSlider.value = '100';
+          if (strengthValue) strengthValue.textContent = '100%';
+          if (status) status.textContent = `Adaptive Match · ${SUMMER_REFERENCE_COUNT} refs · target analysed`;
+          document.querySelectorAll('.match-mode-btn').forEach((btn) => {
+            const active = btn.dataset.matchMode === 'absolute';
+            btn.className = active
+              ? 'match-mode-btn px-2 py-0.5 rounded bg-lab-accent text-white transition'
+              : 'match-mode-btn px-2 py-0.5 rounded text-lab-muted hover:text-lab-ink transition';
+          });
+          state.activePresetId = `summer_adaptive_${Date.now()}`;
+          state.baseSnapshot = normalizeParams(params);
+          state.baseHsl = normalizeHsl(hsl);
+          state.baseCurves = cloneData(curves);
+          state.baseMonochrome = false;
+          applyScaledMatchedLookToState(scaleMatchedLookByStrength(fullLook, 100, 'absolute'));
+          showToast('Adaptive Summer Reference Match applied to this photograph.');
+        } catch (err) {
+          console.error('Adaptive reference matching failed:', err);
+          showToast('Reference matching failed. Please try another image.');
+        }
+      }
+
       function analyzeSingleReferenceImage(img, sourceLabel = 'Reference') {
         const sampleCanvas = document.createElement('canvas');
         sampleCanvas.width = 160;
@@ -4070,12 +4255,7 @@ ${curveXml('blue')}
         document.getElementById('exportZipBtn')?.addEventListener('click', exportPresetPackZip);
 
         const matchLookInput = document.getElementById('matchLookPhotoInput');
-        document.getElementById('matchLookBtn')?.addEventListener('click', () => {
-          if (matchLookInput) {
-            matchLookInput.value = '';
-            matchLookInput.click();
-          }
-        });
+        document.getElementById('matchLookBtn')?.addEventListener('click', applySummerReferenceCollectionMatch);
         matchLookInput?.addEventListener('change', (e) => {
           const files = e.target.files;
           if (files && files.length) applyReferenceLookFromFiles(files);
@@ -4211,7 +4391,7 @@ ${curveXml('blue')}
   <div id="mobileQuickBar" aria-label="Quick actions">
     <button type="button" data-action="uploadPhotoTriggerBtn">＋ Photo</button>
     <button type="button" data-action="importXmpBtn">Import XMP</button>
-    <button type="button" data-action="matchLookBtn">Match Look</button>
+    <button type="button" data-action="matchLookBtn">Summer Match</button>
     <button type="button" data-action="undoBtn">↶ Undo</button>
     <button type="button" data-action="redoBtn">↷ Redo</button>
   </div>
